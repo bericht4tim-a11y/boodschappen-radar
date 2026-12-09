@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T19:25:50+00:00",
+ "generated_at": "2026-12-09T19:41:10+00:00",
  "window": [
   "2026-12-07",
   "2026-12-13"
@@ -13,6 +13,10 @@
  },
  "errors": {},
  "de_errors": 0,
+ "de_hits": {
+  "rewe": 1,
+  "kaufland": 1
+ },
  "ok": true,
  "degraded": []
 }
