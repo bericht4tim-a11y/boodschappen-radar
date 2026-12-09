@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boodschappen-radar</title>
+<meta name="claude:search" content="Wekelijkse boodschappenlijst samengesteld uit supermarktaanbiedingen, gegroepeerd per winkel. Je vinkt producten af, markeert producten als altijd of nooit tonen, en ziet of een rit naar een Duitse supermarkt deze week de moeite waard is. Lijkt op een afvinkbaar kassabonnetje met een weekoverzicht.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, calm and quick to scan in the shop
+   IDEA a ticked-off paper shopping list, one torn strip per store
+   PICTURE the list itself, opening with the week's saving and store strips
+   COLOUR white ground, deep leaf green band, tomato red for savings
+   TYPE Archivo wide 800 for figures and titles, Archivo for text
+   LAYOUT laptop: list left, week summary and Germany right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111513);--ink:light-dark(#121614,#eef2ef);--mute:light-dark(#5d6762,#9aa6a0);--line:light-dark(#e3e8e5,#26302b);--leaf:light-dark(#0f3d2e,#0f3d2e);--leafink:#eaf5ef;--tom:light-dark(#d93a22,#ff6a50);--paper:light-dark(#f6f8f7,#181e1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--leaf);color:var(--leafink)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{margin:6px 0 0;opacity:.85}
+.save{text-align:right}
+.save b{display:block;font-size:clamp(40px,7vw,72px);font-stretch:118%;font-weight:800;line-height:1;color:#ffd7cd}
+.save span{opacity:.85}
+.weeksel{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.weeksel select{font:16px Archivo,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #ffffff55;background:#ffffff14;color:inherit;min-height:44px}
+.weeksel select option{color:#111}
+.ghost{border:1px solid #ffffff66;background:none;color:inherit;border-radius:8px;padding:8px 14px;min-height:44px}
+.note{font-size:14px;margin-top:10px;padding:8px 12px;border-radius:8px;background:#ffffff18;display:none}
+@media(max-width:600px){.top .wrap{grid-template-columns:1fr}.save{text-align:left}}
+</style>
+<header class="top band">
+  <div class="wrap">
+    <div>
+      <h1 id="title">Boodschappen deze week</h1>
+      <p id="sub">Laden…</p>
+      <div class="weeksel">
+        <label for="week" class="vh" style="position:absolute;left:-9999px">Week</label>
+        <select id="week" aria-label="Kies week"></select>
+        <button class="ghost" id="copy" type="button">Kopieer lijst</button>
+      </div>
+      <div class="note" id="health"></div>
+    </div>
+    <div class="save"><b class="num" id="total">€ –</b><span id="totlbl">geschat voordeel</span></div>
+  </div>
+</header>
+
+<style>
+.main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.main .wrap{grid-template-columns:1fr}}
+.sample{font-size:13px;color:var(--mute);margin:0 0 12px}
+.store{border-top:4px solid var(--ink);padding-top:12px;margin-bottom:28px}
+.store header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.store h2{font-size:28px}
+.store .why{color:var(--mute);font-size:15px;margin:4px 0 8px}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:start}
+.item input{width:24px;height:24px;margin:10px;accent-color:var(--leaf)}
+.item .nm{font-weight:650}
+.item .meta{font-size:14px;color:var(--mute)}
+.item .why2{font-size:14px;margin-top:2px}
+.item .px{text-align:right}
+.item .px b{font-size:18px;font-stretch:112%}
+.item .px s{display:block;font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--tom)}
+.item.done .nm,.item.done .why2{text-decoration:line-through;opacity:.55}
+.fb{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.fb button{border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:4px 12px;font-size:13px;min-height:32px}
+.fb button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:12px;color:var(--mute)}
+</style>
+<main class="main band">
+  <div class="wrap">
+    <section aria-label="Lijst per winkel">
+      <p class="sample" id="samplenote" hidden>Voorbeeldweek: je eerste echte lijst verschijnt na de eerste wekelijkse run.</p>
+      <div id="stores"></div>
+      <div id="regularBox"></div>
+    </section>
+
+<style>
+.side>section{background:var(--paper);border-radius:14px;padding:18px;margin-bottom:20px}
+.side h3{font-size:22px;margin-bottom:8px}
+.verdict{display:flex;gap:12px;align-items:center;margin:4px 0 10px}
+.verdict b{font-size:30px;font-stretch:118%}
+.go b{color:var(--tom)}
+.de{list-style:none;padding:0;margin:0}
+.de li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.de li small{color:var(--mute);grid-column:1/-1}
+.small{font-size:14px;color:var(--mute)}
+.ex li{grid-template-columns:minmax(0,1fr) auto}
+.foot{font-size:13px;color:var(--mute);padding-top:0}
+.foot a{color:inherit}
+</style>
+    <aside class="side">
+      <section id="deBox" aria-label="Duitsland"></section>
+      <section id="exBox" aria-label="Andere kansen"></section>
+      <section aria-label="Feedback">
+        <h3>Jouw voorkeuren</h3>
+        <p class="small" id="prefsum">De wekelijkse taak leest deze mee: “altijd” zet een product bovenaan, “nooit” sluit het uit.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="band foot"><div class="wrap" id="attrib">Aanbiedingen via <a href="https://www.prijsprofeet.nl">PrijsProfeet</a> · Duitsland via marktguru. Prijzen kunnen per filiaal afwijken.</div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = v => v == null || v === '' || isNaN(+v) ? '' : '€ ' + (+v).toFixed(2).replace('.', ',');
+const dmy = s => { if (!s) return ''; const [y,m,d] = String(s).slice(0,10).split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString('nl-NL', {weekday:'short', day:'numeric', month:'short'}); };
+const slug = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80) || 'x';
+
+const SAMPLE = {week:'voorbeeld', window:['2026-12-14','2026-12-20'], total_saving_eur:14.6,
+  summary:'2 winkels: Jumbo voor vlees en kattenvoer, Lidl voor zuivel.',
+  health:{ok:true,degraded:[]},
+  stores:[
+    {chain:'jumbo',label:'Jumbo',why:'Kipfilet per kilo het goedkoopst en kattenvoer 2 voor €9.',items:[
+      {id:'s1',name:'Jumbo Kipfilet 500 g',staple:'Kipfilet',price:4.2,was:5.99,mechanism:'30% korting',unit_price:8.4,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 stuks, 1 invriezen',reason:'Laagste kiloprijs van de week',saving_eur:3.58},
+      {id:'s2',name:'Felix kattenvoer 12×85 g',staple:'Kattenvoer',price:4.5,was:7.99,mechanism:'2 voor €9,00',valid_until:'2026-12-20',qty_advice:'2 dozen',reason:'Houdbaar, goed moment om in te slaan',saving_eur:6.98}]},
+    {chain:'lidl',label:'Lidl',why:'Skyr en kwark met Lidl Plus.',items:[
+      {id:'s3',name:'Milbona Skyr naturel 450 g',staple:'Skyr',price:0.99,was:1.49,mechanism:'Lidl Plus €0,89',loyalty:true,valid_until:'2026-12-20',qty_advice:'4 bakjes',reason:'Eiwitrijk en flink afgeprijsd',saving_eur:2.0}]}],
+  regular:[{name:'Eieren',note:'Geen actie; Lidl is meestal het voordeligst'},{name:'Havermout',note:'Voorraad check'}],
+  extras:[{label:'PLUS',name:'Diepvries broccoli 2 voor €3',reason:'Past bij je groente'}],
+  germany:{verdict:'skip',reason:'Twee mega deals, samen ±€16 voordeel: onder je drempel van €25.',est_saving_eur:16,items:[
+    {chain:'REWE',name:'Hähnchenbrust 1 kg',price:6.99,was:12.99,discount_pct:46,valid_until:'2026-12-19'}]}};
+
+let db = null, weeks = [], cur = null, checks = new Set(), prefs = {};
+
+function render(w, sample) {
+  cur = w;
+  $('#samplenote').hidden = !sample;
+  $('#title').textContent = sample ? 'Boodschappen deze week' : 'Boodschappen ' + (w.week || '').replace('-W', ' · week ');
+  $('#sub').textContent = (w.window ? dmy(w.window[0]) + ' – ' + dmy(w.window[1]) + '. ' : '') + (w.summary || '');
+  $('#total').textContent = w.total_saving_eur != null ? eur(w.total_saving_eur) : '€ –';
+  const h = w.health || {};
+  const hn = $('#health');
+  hn.style.display = h.ok === false ? 'block' : 'none';
+  hn.textContent = h.ok === false ? 'Let op: weinig of geen data van ' + (h.degraded || []).join(', ') + '. Die winkels kunnen ontbreken.' : '';
+
+  const stores = w.stores || [];
+  $('#stores').innerHTML = stores.length ? stores.map(s => `
+    <article class="store">
+      <header><h2>${esc(s.label || s.chain)}</h2><span class="num small">${(s.items||[]).length} producten</span></header>
+      ${s.why ? `<p class="why">${esc(s.why)}</p>` : ''}
+      ${(s.items||[]).map(it => itemHTML(it)).join('')}
+    </article>`).join('') : '<div class="empty">Deze week niets dat de moeite waard is. Koop je basis gewoon waar het jou uitkomt.</div>';
+
+  const reg = w.regular || [];
+  $('#regularBox').innerHTML = reg.length ? `<article class="store"><header><h2>Zonder actie</h2></header>
+    <p class="why">Basisproducten die deze week nergens in de aanbieding zijn.</p>
+    ${reg.map(r => `<div class="item" data-id="reg-${esc(slug(r.name))}"><input type="checkbox" aria-label="${esc(r.name)} afvinken" ${checks.has('reg-'+slug(r.name))?'checked':''}><div><div class="nm">${esc(r.name)}</div>${r.note?`<div class="meta">${esc(r.note)}</div>`:''}</div><div></div></div>`).join('')}</article>` : '';
+  for (const el of document.querySelectorAll('.item')) el.classList.toggle('done', checks.has(el.dataset.id));
+
+  const g = w.germany || {};
+  const gi = g.items || [];
+  const vtxt = {go:'Rijden', skip:'Niet rijden', none:'Niets gevonden'}[g.verdict] || 'Geen check';
+  $('#deBox').innerHTML = `<h3>Duitsland</h3>
+    <div class="verdict ${g.verdict==='go'?'go':''}"><b>${esc(vtxt)}</b>${g.est_saving_eur!=null?`<span class="num small">± ${esc(eur(g.est_saving_eur))} voordeel</span>`:''}</div>
+    ${g.reason?`<p class="small" style="margin:0 0 8px">${esc(g.reason)}</p>`:''}
+    ${gi.length?`<ul class="de">${gi.map(d=>`<li><span>${esc(d.chain)}: ${esc(d.name)}</span><span class="num"><b>${esc(eur(d.price))}</b>${d.discount_pct?` <span class="tag">−${esc(Math.round(d.discount_pct))}%</span>`:''}</span><small>${d.was?'was '+esc(eur(d.was))+' · ':''}${d.valid_until?'t/m '+esc(dmy(d.valid_until)):''}${d.advice?' · '+esc(d.advice):''}</small></li>`).join('')}</ul>`:''}`;
+
+  const ex = w.extras || [];
+  $('#exBox').innerHTML = `<h3>Andere kansen</h3>` + (ex.length ? `<ul class="de ex">${ex.map(e=>`<li><span><b>${esc(e.label||e.chain)}</b> ${esc(e.name)}</span><span class="num">${esc(eur(e.price))}</span>${e.reason?`<small>${esc(e.reason)}</small>`:''}</li>`).join('')}</ul>` : '<p class="small">Geen extra kansen buiten je lijst.</p>');
+  if (w.attribution) $('#attrib').textContent = w.attribution + ' Prijzen kunnen per filiaal afwijken.';
+  renderPrefSum();
+}
+
+function itemHTML(it) {
+  const key = slug(it.staple || it.name);
+  const p = prefs[key]?.verdict;
+  return `<div class="item" data-id="${esc(it.id)}">
+    <input type="checkbox" aria-label="${esc(it.name)} afvinken" ${checks.has(it.id)?'checked':''}>
+    <div>
+      <div class="nm">${esc(it.name)}${it.brand?` <span class="meta">${esc(it.brand)}</span>`:''}</div>
+      <div class="meta"><span class="tag">${esc(it.mechanism||'actie')}</span>${it.unit_price?` · ${esc(eur(it.unit_price))}/${esc(it.unit||'')}`:''}${it.valid_until?` · t/m ${esc(dmy(it.valid_until))}`:''}${it.qty_advice?` · ${esc(it.qty_advice)}`:''}</div>
+      ${it.reason?`<div class="why2">${esc(it.reason)}</div>`:''}
+      <div class="fb" data-key="${esc(key)}" data-name="${esc(it.staple||it.name)}">
+        <button type="button" data-v="always" aria-pressed="${p==='always'}">Altijd</button>
+        <button type="button" data-v="never" aria-pressed="${p==='never'}">Nooit</button>
+      </div>
+    </div>
+    <div class="px"><b class="num">${esc(eur(it.price))}</b>${it.was?`<s class="num">${esc(eur(it.was))}</s>`:''}</div>
+  </div>`;
+}
+
+function renderPrefSum() {
+  const a = Object.values(prefs).filter(p => p.verdict==='always').map(p=>p.name);
+  const n = Object.values(prefs).filter(p => p.verdict==='never').map(p=>p.name);
+  if (!a.length && !n.length) return;
+  $('#prefsum').textContent = (a.length?'Altijd: '+a.join(', ')+'. ':'') + (n.length?'Nooit: '+n.join(', ')+'.':'');
+}
+
+function listText() {
+  if (!cur) return '';
+  const lines = [];
+  for (const s of cur.stores||[]) { lines.push((s.label||s.chain).toUpperCase()); for (const it of s.items||[]) lines.push(`${checks.has(it.id)?'[x]':'[ ]'} ${it.name}${it.qty_advice?' ('+it.qty_advice+')':''} ${eur(it.price)} ${it.mechanism||''}`.trim()); lines.push(''); }
+  if ((cur.regular||[]).length) { lines.push('ZONDER ACTIE'); for (const r of cur.regular) lines.push('[ ] ' + r.name); }
+  return lines.join('\n');
+}
+
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(listText()); $('#copy').textContent = 'Gekopieerd'; }
+  catch { $('#copy').textContent = 'Kopiëren lukt niet'; }
+  setTimeout(() => $('#copy').textContent = 'Kopieer lijst', 1800);
+});
+
+document.addEventListener('change', async e => {
+  const box = e.target.closest('.item input[type=checkbox]');
+  if (!box) return;
+  const id = box.closest('.item').dataset.id;
+  box.checked ? checks.add(id) : checks.delete(id);
+  box.closest('.item').classList.toggle('done', box.checked);
+  if (db && cur?.week && cur.week !== 'voorbeeld') {
+    try { await db.doc('checks/' + cur.week).set({ids:[...checks], updated:new Date().toISOString()}); } catch (err) { console.warn(err); }
+  }
+});
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.fb button');
+  if (!b) return;
+  const wrap = b.parentElement, key = wrap.dataset.key, name = wrap.dataset.name;
+  const v = prefs[key]?.verdict === b.dataset.v ? null : b.dataset.v;
+  if (v) prefs[key] = {name, verdict:v}; else delete prefs[key];
+  for (const x of document.querySelectorAll(`.fb[data-key="${CSS.escape(key)}"] button`)) x.setAttribute('aria-pressed', x.dataset.v === v);
+  renderPrefSum();
+  if (!db) return;
+  try { v ? await db.doc('prefs/' + key).set({name, verdict:v, updated:new Date().toISOString()}) : await db.doc('prefs/' + key).delete(); }
+  catch (err) { console.warn(err); }
+});
+
+async function loadWeek(id) {
+  const snap = await db.doc('weeks/' + id).get();
+  if (!snap.exists) return;
+  const c = await db.doc('checks/' + id).get();
+  checks = new Set(c.exists ? (c.data().ids || []) : []);
+  render(snap.data(), false);
+}
+
+$('#week').addEventListener('change', e => loadWeek(e.target.value).catch(console.warn));
+
+render(SAMPLE, true);
+$('#sub').textContent = 'Laden… ' + $('#sub').textContent;
+
+(async () => {
+  const timer = setTimeout(() => { $('#sub').textContent = $('#sub').textContent.replace('Laden… ', ''); }, 10000);
+  try {
+    db = await window.claude?.use?.('db');
+    if (!db) { clearTimeout(timer); render(SAMPLE, true); return; }
+    const [ws, ps] = await Promise.all([db.collection('weeks').get(), db.collection('prefs').get()]);
+    clearTimeout(timer);
+    for (const d of ps.docs) prefs[d.id] = d.data();
+    weeks = ws.docs.map(d => d.id).sort().reverse();
+    $('#week').innerHTML = weeks.map(w => `<option value="${esc(w)}">${esc(w.replace('-W',' · week '))}</option>`).join('');
+    if (weeks.length) await loadWeek(weeks[0]); else render(SAMPLE, true);
+  } catch (err) {
+    clearTimeout(timer); console.warn(err); render(SAMPLE, true);
+  }
+})();
+}
+</script>
+</body>
+</html>

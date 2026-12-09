@@ -1,0 +1,59 @@
+# Boodschappen-radar profiel
+# Dit bestand stuurt de voorselectie (scripts/pipeline.py) én de wekelijkse Claude-taak.
+# Alles onder `staples` is een STARTVOORBEELD: vervang dit door je eigen productlijst.
+
+household:
+  persons: 1
+  pets: [kat]
+
+stores:
+  nl:            # PrijsProfeet retailer keys
+    - albert_heijn
+    - jumbo
+    - lidl
+    - aldi
+    - plus
+  max_stores_per_week: 2        # meer winkels is zelden de moeite waard
+  de:
+    enabled: true
+    zip: "47533"                # Kleve; alternatief 46446 (Emmerich)
+    retailers: [REWE, Kaufland]
+    min_discount_pct: 40        # alleen echte mega deals
+    min_trip_saving_eur: 25     # onder dit totaal: niet rijden
+    trip_cost_eur: 12           # tijd + stroom, ruwe schatting heen en terug
+
+goals:
+  focus: "vetverlies met behoud/opbouw van spiermassa; eiwitrijk, weinig ultra-bewerkt"
+  prefer_protein_per_euro: true
+  avoid_unified_categories:     # PrijsProfeet unified_category slugs
+    - snoep-chips
+    - frisdrank-sappen
+    - alcohol
+  avoid_keywords: [chips, snoep, koek, frisdrank, bier, wijn, chocolade]
+
+shopping:
+  min_discount_pct_nonstaple: 35  # niet-basisproducten alleen bij flinke korting
+  stockpile_ok:                   # houdbaar: mag je bij een goede deal inslaan
+    - kattenvoer
+    - koffie
+    - wasmiddel
+    - tonijn
+    - rijst
+
+# Basisproducten. name = jouw naam; nl/de = zoektermen (lowercase, deelstring-match).
+# priority: 1 = koop ik elke week, 2 = regelmatig, 3 = af en toe
+staples:
+  - {name: Kipfilet,        nl: [kipfilet, kippenborst],        de: [hähnchenbrust],     priority: 1}
+  - {name: Magere kwark,    nl: [magere kwark, kwark],          de: [magerquark, quark], priority: 1}
+  - {name: Skyr,            nl: [skyr],                         de: [skyr],              priority: 1}
+  - {name: Eieren,          nl: [eieren],                       de: [eier],              priority: 1}
+  - {name: Rundergehakt,    nl: [rundergehakt, mager gehakt],   de: [rinderhack],        priority: 2}
+  - {name: Tonijn,          nl: [tonijn],                       de: [thunfisch],         priority: 2}
+  - {name: Havermout,       nl: [havermout],                    de: [haferflocken],      priority: 2}
+  - {name: Rijst,           nl: [rijst],                        de: [reis],              priority: 2}
+  - {name: Diepvriesgroente, nl: [diepvries groente, roerbakgroente, broccoli], de: [tiefkühlgemüse, brokkoli], priority: 2}
+  - {name: Koffie,          nl: [koffiebonen, koffie],          de: [kaffee],            priority: 2}
+  - {name: Kattenvoer,      nl: [kattenvoer, felix, whiskas, sheba], de: [katzenfutter, felix, whiskas, sheba], priority: 1}
+  - {name: Wasmiddel,       nl: [wasmiddel],                    de: [waschmittel],       priority: 3}
+
+excluded_brands: []
