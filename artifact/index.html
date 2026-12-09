@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boodschappen-radar</title>
-<meta name="claude:search" content="Wekelijkse boodschappenlijst samengesteld uit supermarktaanbiedingen, gegroepeerd per winkel. Je vinkt producten af, markeert producten als altijd of nooit tonen, en ziet of een rit naar een Duitse supermarkt deze week de moeite waard is. Lijkt op een afvinkbaar kassabonnetje met een weekoverzicht.">
+<meta name="claude:search" content="Wekelijkse boodschappenlijst samengesteld uit supermarktaanbiedingen, gegroepeerd per winkel, met recepten van de week en een kookboek. Je vinkt producten af, beoordeelt recepten met sterren en een oordeel, en bouwt zo een eigen receptenverzameling op. Ook een check of een rit naar een Duitse supermarkt de moeite waard is. Lijkt op een afvinkbaar kassabonnetje met een receptenboekje.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday tool, calm and quick to scan in the shop
-   IDEA a ticked-off paper shopping list, one torn strip per store
-   PICTURE the list itself, opening with the week's saving and store strips
-   COLOUR white ground, deep leaf green band, tomato red for savings
+/* VOICE everyday tool, calm and quick to scan in the shop or kitchen
+   IDEA a ticked-off paper shopping list plus a recipe card box
+   PICTURE the list itself; recipes as index cards with stars
+   COLOUR white ground, deep leaf green band, tomato red for savings and stars
    TYPE Archivo wide 800 for figures and titles, Archivo for text
-   LAYOUT laptop: list left, week summary and Germany right; phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111513);--ink:light-dark(#121614,#eef2ef);--mute:light-dark(#5d6762,#9aa6a0);--line:light-dark(#e3e8e5,#26302b);--leaf:light-dark(#0f3d2e,#0f3d2e);--leafink:#eaf5ef;--tom:light-dark(#d93a22,#ff6a50);--paper:light-dark(#f6f8f7,#181e1b)}
+   LAYOUT tabs under the green header; list left + side column; cards in a grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111513);--ink:light-dark(#121614,#eef2ef);--mute:light-dark(#5d6762,#9aa6a0);--line:light-dark(#e3e8e5,#26302b);--leaf:#0f3d2e;--leafink:#eaf5ef;--tom:light-dark(#d93a22,#ff6a50);--paper:light-dark(#f6f8f7,#181e1b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -23,16 +23,17 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:14px;color:var(--mute)}
 button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--leaf);color:var(--leafink)}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+.top{background:var(--leaf);color:var(--leafink);padding-bottom:0}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
 .top h1{font-size:clamp(32px,5vw,48px)}
 .top p{margin:6px 0 0;opacity:.85}
 .save{text-align:right}
@@ -43,7 +44,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .weeksel select option{color:#111}
 .ghost{border:1px solid #ffffff66;background:none;color:inherit;border-radius:8px;padding:8px 14px;min-height:44px}
 .note{font-size:14px;margin-top:10px;padding:8px 12px;border-radius:8px;background:#ffffff18;display:none}
-@media(max-width:600px){.top .wrap{grid-template-columns:1fr}.save{text-align:left}}
+.tabs{grid-column:1/-1;display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+.tabs a{flex:none;color:var(--leafink);text-decoration:none;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:700;opacity:.8;min-height:44px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs a span{font-weight:500;opacity:.7;margin-left:4px}
+@media(max-width:600px){.top .wrap{grid-template-columns:1fr}.save{text-align:left}.tabs a{padding:12px 12px}}
 </style>
 <header class="top band">
   <div class="wrap">
@@ -51,20 +56,26 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <h1 id="title">Boodschappen deze week</h1>
       <p id="sub">Laden…</p>
       <div class="weeksel">
-        <label for="week" class="vh" style="position:absolute;left:-9999px">Week</label>
         <select id="week" aria-label="Kies week"></select>
         <button class="ghost" id="copy" type="button">Kopieer lijst</button>
       </div>
       <div class="note" id="health"></div>
     </div>
-    <div class="save"><b class="num" id="total">€ –</b><span id="totlbl">geschat voordeel</span></div>
+    <div class="save"><b class="num" id="total">€ –</b><span>geschat voordeel</span></div>
+    <nav class="tabs" aria-label="Onderdelen">
+      <a href="#lijst" data-tab="lijst">Boodschappen</a>
+      <a href="#recepten" data-tab="recepten">Recepten <span id="rcount"></span></a>
+      <a href="#kookboek" data-tab="kookboek">Kookboek <span id="kcount"></span></a>
+    </nav>
   </div>
 </header>
 
+<p class="sample band" id="samplenote" hidden style="padding-block:12px 0;margin:0;font-size:13px;color:var(--mute)">Voorbeeldweek: je eerste echte lijst en recepten verschijnen na de eerste wekelijkse run.</p>
+
 <style>
+.view[hidden]{display:none}
 .main .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:860px){.main .wrap{grid-template-columns:1fr}}
-.sample{font-size:13px;color:var(--mute);margin:0 0 12px}
 .store{border-top:4px solid var(--ink);padding-top:12px;margin-bottom:28px}
 .store header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
 .store h2{font-size:28px}
@@ -72,27 +83,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:start}
 .item input{width:24px;height:24px;margin:10px;accent-color:var(--leaf)}
 .item .nm{font-weight:650}
-.item .meta{font-size:14px;color:var(--mute)}
-.item .why2{font-size:14px;margin-top:2px}
-.item .px{text-align:right}
-.item .px b{font-size:18px;font-stretch:112%}
-.item .px s{display:block;font-size:13px;color:var(--mute)}
+.meta{font-size:14px;color:var(--mute)}
+.why2{font-size:14px;margin-top:2px}
+.px{text-align:right}
+.px b{font-size:18px;font-stretch:112%}
+.px s{display:block;font-size:13px;color:var(--mute)}
 .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--tom)}
+.forr{display:inline-block;font-size:13px;font-weight:600;color:var(--leaf);background:color-mix(in srgb,var(--leaf) 12%,transparent);padding:1px 8px;border-radius:999px;margin-top:4px}
+:root[data-theme=dark] .forr{color:#9fe0bf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .forr{color:#9fe0bf}}
 .item.done .nm,.item.done .why2{text-decoration:line-through;opacity:.55}
 .fb{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.fb button{border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:4px 12px;font-size:13px;min-height:32px}
-.fb button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill{border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:4px 12px;font-size:13px;min-height:32px}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .empty{padding:28px;border:2px dashed var(--line);border-radius:12px;color:var(--mute)}
-</style>
-<main class="main band">
-  <div class="wrap">
-    <section aria-label="Lijst per winkel">
-      <p class="sample" id="samplenote" hidden>Voorbeeldweek: je eerste echte lijst verschijnt na de eerste wekelijkse run.</p>
-      <div id="stores"></div>
-      <div id="regularBox"></div>
-    </section>
-
-<style>
 .side>section{background:var(--paper);border-radius:14px;padding:18px;margin-bottom:20px}
 .side h3{font-size:22px;margin-bottom:8px}
 .verdict{display:flex;gap:12px;align-items:center;margin:4px 0 10px}
@@ -101,22 +105,75 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .de{list-style:none;padding:0;margin:0}
 .de li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
 .de li small{color:var(--mute);grid-column:1/-1}
-.small{font-size:14px;color:var(--mute)}
-.ex li{grid-template-columns:minmax(0,1fr) auto}
-.foot{font-size:13px;color:var(--mute);padding-top:0}
-.foot a{color:inherit}
 </style>
+<main class="main band view" id="v-lijst">
+  <div class="wrap">
+    <section aria-label="Lijst per winkel">
+      <div id="stores"></div>
+      <div id="regularBox"></div>
+    </section>
     <aside class="side">
       <section id="deBox" aria-label="Duitsland"></section>
       <section id="exBox" aria-label="Andere kansen"></section>
-      <section aria-label="Feedback">
+      <section aria-label="Voorkeuren">
         <h3>Jouw voorkeuren</h3>
         <p class="small" id="prefsum">De wekelijkse taak leest deze mee: “altijd” zet een product bovenaan, “nooit” sluit het uit.</p>
       </section>
     </aside>
   </div>
 </main>
-<footer class="band foot"><div class="wrap" id="attrib">Aanbiedingen via <a href="https://www.prijsprofeet.nl">PrijsProfeet</a> · Duitsland via marktguru. Prijzen kunnen per filiaal afwijken.</div></footer>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-top:6px solid var(--leaf);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card.fav{border-top-color:var(--tom)}
+.card.never{opacity:.6}
+.card h3{font-size:24px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);font-variant-numeric:tabular-nums}
+.badge{font-size:12px;font-weight:700;color:var(--tom);border:1px solid currentColor;border-radius:999px;padding:1px 8px;align-self:flex-start}
+.ing{list-style:none;padding:0;margin:0;font-size:15px}
+.ing li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dotted var(--line)}
+.ing li span:last-child{color:var(--mute);white-space:nowrap}
+.ing li.home span:first-child::after{content:" · thuis";color:var(--mute);font-size:13px}
+details summary{cursor:pointer;font-weight:700;min-height:32px;padding-top:4px}
+ol.steps{margin:6px 0 0;padding-left:20px;font-size:15px}
+ol.steps li{margin-bottom:6px}
+.rate{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px;margin-top:auto}
+.stars{display:flex;gap:2px}
+.stars button{border:0;background:none;font-size:28px;line-height:1;color:var(--line);padding:4px;min-width:40px;min-height:40px}
+.stars button.on{color:var(--tom)}
+.rate textarea{width:100%;font:15px Archivo,sans-serif;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);min-height:44px;resize:vertical}
+.cooked{display:flex;align-items:center;gap:8px;font-size:15px}
+.cooked input{width:22px;height:22px;accent-color:var(--leaf)}
+.saved{font-size:13px;color:var(--mute);min-height:1em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.tools input{font:16px Archivo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-height:44px;flex:1 1 220px;background:var(--bg);color:var(--ink)}
+.intro{max-width:70ch;margin:0 0 18px;color:var(--mute)}
+</style>
+<section class="band view" id="v-recepten" hidden aria-label="Recepten van deze week">
+  <div class="wrap">
+    <p class="intro" id="rintro">Recepten bij de aanbiedingen van deze week. Beoordeel ze nadat je ze gekookt hebt: favorieten komen terug, “nooit meer” niet.</p>
+    <div class="cards" id="rcards"></div>
+  </div>
+</section>
+
+<section class="band view" id="v-kookboek" hidden aria-label="Kookboek">
+  <div class="wrap">
+    <div class="tools">
+      <input id="ksearch" type="search" placeholder="Zoek recept of ingrediënt" aria-label="Zoek in kookboek">
+      <div class="fb" id="kfilter" role="group" aria-label="Filter">
+        <button class="pill" type="button" data-f="all" aria-pressed="true">Alles</button>
+        <button class="pill" type="button" data-f="favorite" aria-pressed="false">Favorieten</button>
+        <button class="pill" type="button" data-f="again" aria-pressed="false">Nog eens</button>
+        <button class="pill" type="button" data-f="never" aria-pressed="false">Nooit meer</button>
+      </div>
+    </div>
+    <div class="cards" id="kcards"></div>
+  </div>
+</section>
+
+<footer class="band" style="font-size:13px;color:var(--mute);padding-top:0"><div class="wrap" id="attrib">Aanbiedingen via <a href="https://www.prijsprofeet.nl" style="color:inherit">PrijsProfeet</a> · Duitsland via marktguru. Prijzen kunnen per filiaal afwijken. Voedingswaarden per portie zijn schattingen.</div></footer>
 
 <script>
 {
@@ -125,6 +182,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const eur = v => v == null || v === '' || isNaN(+v) ? '' : '€ ' + (+v).toFixed(2).replace('.', ',');
 const dmy = s => { if (!s) return ''; const [y,m,d] = String(s).slice(0,10).split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString('nl-NL', {weekday:'short', day:'numeric', month:'short'}); };
 const slug = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80) || 'x';
+const VERDICT = {favorite:'Favoriet', again:'Nog eens', never:'Nooit meer'};
 
 const SAMPLE = {week:'voorbeeld', window:['2026-12-14','2026-12-20'], total_saving_eur:39.54,
   summary:'4 winkels: AH voor je vaste kwark en kipfilet, Jumbo voor Active Fit, Lidl voor Red Bull en eieren, PLUS voor groente. Duitsland loont deze week.',
@@ -132,53 +190,82 @@ const SAMPLE = {week:'voorbeeld', window:['2026-12-14','2026-12-20'], total_savi
   stores:[
     {chain:'albert_heijn',label:'Albert Heijn',why:'Vaste kwark, en kipfilet is hier per kilo het goedkoopst.',items:[
       {id:'s1',name:'Zaanse Hoeve magere kwark 500 g',staple:'Magere kwark',price:1.69,mechanism:'2e halve prijs',valid_until:'2026-12-20',qty_advice:'14 bakken: 2 per dag',reason:'Vast item; deze week ook in de bonus (7× de actie)',saving_eur:5.92},
-      {id:'s2',name:'AH Kipfilet 1 kg',staple:'Kipfilet',price:8.99,was:12.99,mechanism:'30% korting',unit_price:8.99,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 kg, 1 kg invriezen',reason:'Laagste kiloprijs van alle ketens',saving_eur:8.0},
-      {id:'s3',name:'AH Rundergehakt mager 500 g',staple:'Rundergehakt',price:3.99,was:5.29,mechanism:'25% korting',unit_price:7.98,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 stuks',reason:'Goedkoper dan Jumbo (€ 9,38/kg)',saving_eur:2.6}]},
+      {id:'s2',name:'AH Kipfilet 1 kg',staple:'Kipfilet',price:8.99,was:12.99,mechanism:'30% korting',unit_price:8.99,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 kg, 1 kg invriezen',reason:'Laagste kiloprijs van alle ketens',saving_eur:8.0,recipes:['Kip teriyaki met roerbakgroente']},
+      {id:'s3',name:'AH Rundergehakt mager 500 g',staple:'Rundergehakt',price:3.99,was:5.29,mechanism:'25% korting',unit_price:7.98,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 stuks',reason:'Goedkoper dan Jumbo (€ 9,38/kg)',saving_eur:2.6,recipes:['Magere chili con carne']},
+      {id:'s3b',name:'AH Kidneybonen 400 g',price:0.79,mechanism:'geen actie',qty_advice:'1 blik',reason:'Ingrediënt',recipes:['Magere chili con carne']}]},
     {chain:'jumbo',label:'Jumbo',why:'Active Fit kattenvoer 2 voor € 9: goed moment om in te slaan.',items:[
       {id:'s4',name:'Active Fit kattenvoer 12×85 g',staple:'Kattenvoer',price:4.5,was:7.99,mechanism:'2 voor € 9,00',valid_until:'2026-12-20',qty_advice:'4 dozen (2× de actie)',reason:'Houdbaar; voorraad voor ±4 weken',saving_eur:13.96}]},
     {chain:'lidl',label:'Lidl',why:'Red Bull 4-pack met Lidl Plus en de goedkoopste eieren.',items:[
       {id:'s5',name:'Red Bull Energy Drink 4×250 ml',staple:'Energiedrank',price:3.99,was:5.49,mechanism:'Lidl Plus € 3,79',loyalty:true,valid_until:'2026-12-17',qty_advice:'3 packs',reason:'Voor deze week; voor voorraad is Duitsland per tray goedkoper',saving_eur:5.1},
-      {id:'s6',name:'Scharreleieren 10 stuks',staple:'Eieren',price:2.29,was:2.89,mechanism:'21% korting',unit_price:0.23,unit:'stuk',valid_until:'2026-12-20',qty_advice:'2 doosjes',reason:'Eiwit per euro het hoogst deze week',saving_eur:1.2}]},
-    {chain:'plus',label:'PLUS',why:'Alleen de moeite als je er toch langs rijdt.',items:[
-      {id:'s7',name:'PLUS Roerbakgroente Oosters 400 g',staple:'Diepvriesgroente',price:1.5,was:2.19,mechanism:'2 voor € 3,00',unit_price:3.75,unit:'kg',valid_until:'2026-12-20',qty_advice:'4 zakken',reason:'Diepvries, dus inslaan kan',saving_eur:2.76}]}],
+      {id:'s6',name:'Scharreleieren 10 stuks',staple:'Eieren',price:2.29,was:2.89,mechanism:'21% korting',unit_price:0.23,unit:'stuk',valid_until:'2026-12-20',qty_advice:'2 doosjes',reason:'Eiwit per euro het hoogst deze week',saving_eur:1.2,recipes:['Shakshuka met feta']}]},
+    {chain:'plus',label:'PLUS',why:'Groente voor twee recepten.',items:[
+      {id:'s7',name:'PLUS Roerbakgroente Oosters 400 g',staple:'Diepvriesgroente',price:1.5,was:2.19,mechanism:'2 voor € 3,00',unit_price:3.75,unit:'kg',valid_until:'2026-12-20',qty_advice:'4 zakken',reason:'Diepvries, dus inslaan kan',saving_eur:2.76,recipes:['Kip teriyaki met roerbakgroente']}]}],
   regular:[{name:'Havermout',note:'Nergens in de aanbieding; AH-huismerk is meestal het voordeligst'}],
   extras:[
     {label:'AH',name:'Magere Griekse yoghurt 1 kg',price:2.49,reason:'Eiwitrijk alternatief voor de kwark, 25% korting'},
-    {label:'Jumbo',name:'Tonijn in water 3-pack',price:3.29,reason:'Houdbaar, 2 voor € 5'},
-    {label:'PLUS',name:'Bananen 1 kg',price:0.99,reason:'Fruit bij het ontbijt'}],
+    {label:'Jumbo',name:'Tonijn in water 3-pack',price:3.29,reason:'Houdbaar, 2 voor € 5'}],
   germany:{verdict:'go',reason:'Red Bull (2 trays) en Monster (1 tray) samen ± € 38 goedkoper dan NL, statiegeld meegerekend; na € 12 rit blijft ± € 26 over, boven je drempel van € 25.',est_saving_eur:38,items:[
     {chain:'Kaufland',name:'Red Bull Energy Drink 24×0,25 l',price:16.99,was:29.76,discount_pct:43,valid_until:'2026-12-16',advice:'2 trays; + € 6 statiegeld per tray'},
-    {chain:'REWE',name:'Monster Energy 0,5 l',price:0.99,was:1.69,discount_pct:41,valid_until:'2026-12-19',advice:'1 tray van 24; + € 6 statiegeld'},
-    {chain:'REWE',name:'Active Fit Katzenfutter 12×85 g',price:5.49,was:7.99,discount_pct:31,valid_until:'2026-12-19',advice:'Niet nodig: Jumbo is deze week goedkoper'}]}};
-let db = null, weeks = [], cur = null, checks = new Set(), prefs = {};
+    {chain:'REWE',name:'Monster Energy 0,5 l',price:0.99,was:1.69,discount_pct:41,valid_until:'2026-12-19',advice:'1 tray van 24; + € 6 statiegeld'}]},
+  recipes:[
+    {id:'kip-teriyaki-roerbak',title:'Kip teriyaki met roerbakgroente',servings:2,time_min:25,kcal_pp:560,protein_pp:52,tags:['wok','doordeweeks'],
+     uses_offers:['Kipfilet (AH)','Roerbakgroente (PLUS)'],
+     ingredients:[{name:'Kipfilet',qty:'400 g'},{name:'Roerbakgroente Oosters',qty:'400 g'},{name:'Zilvervliesrijst',qty:'150 g',home:true},{name:'Sojasaus, honing, gember',qty:'naar smaak',home:true}],
+     steps:['Kook de rijst.','Snijd de kip in reepjes en bak 5 min op hoog vuur.','Voeg de groente toe en roerbak 4 min.','Meng 3 el sojasaus, 1 el honing en geraspte gember; laat 1 min indikken.']},
+    {id:'magere-chili',title:'Magere chili con carne',servings:4,time_min:40,kcal_pp:480,protein_pp:41,tags:['meal prep','invriezen'],from_cookbook:true,
+     uses_offers:['Rundergehakt (AH)'],
+     ingredients:[{name:'Mager rundergehakt',qty:'500 g'},{name:'Kidneybonen',qty:'1 blik'},{name:'Tomatenblokjes',qty:'2 blikken',home:true},{name:'Ui, paprika, knoflook',qty:'1 + 1 + 2',home:true},{name:'Chilipoeder, komijn',qty:'2 tl'}],
+     steps:['Fruit ui en knoflook, bak het gehakt rul.','Voeg paprika en kruiden toe.','Tomaat en bonen erbij, 25 min laten pruttelen.','Helft invriezen voor later deze week.']},
+    {id:'shakshuka-feta',title:'Shakshuka met feta',servings:2,time_min:20,kcal_pp:390,protein_pp:28,tags:['vegetarisch','snel'],
+     uses_offers:['Eieren (Lidl)'],
+     ingredients:[{name:'Eieren',qty:'6 stuks'},{name:'Tomatenblokjes',qty:'1 blik',home:true},{name:'Paprika',qty:'1'},{name:'Feta light',qty:'75 g'}],
+     steps:['Bak paprika zacht, voeg tomaat en kruiden toe.','Maak kuiltjes en breek de eieren erin.','Deksel erop, 6–8 min op laag vuur.','Feta erover verkruimelen.']},
+    {id:'kwark-ontbijtbowl',title:'Kwark-ontbijtbowl',servings:1,time_min:3,kcal_pp:330,protein_pp:38,tags:['ontbijt','dagelijks'],
+     uses_offers:['Magere kwark (AH)'],
+     ingredients:[{name:'Zaanse Hoeve magere kwark',qty:'½ bak (250 g)'},{name:'Havermout',qty:'40 g',home:true},{name:'Blauwe bessen (diepvries)',qty:'75 g'}],
+     steps:['Kwark in een kom, havermout en bessen erover.']}]};
 
-function render(w, sample) {
+const SAMPLE_BOOK = {
+  'magere-chili':{title:'Magere chili con carne',servings:4,time_min:40,kcal_pp:480,protein_pp:41,tags:['meal prep'],score:5,verdict:'favorite',note:'Dubbele portie maken, ideaal voor lunch.',cooked_weeks:['2026-W48','2026-W50'],ingredients:SAMPLE.recipes[1].ingredients,steps:SAMPLE.recipes[1].steps},
+  'zalm-pasta-pesto':{title:'Zalm pasta pesto',servings:2,time_min:20,kcal_pp:720,protein_pp:38,tags:['pasta'],score:2,verdict:'never',note:'Te zwaar, pesto overheerst.',cooked_weeks:['2026-W49'],ingredients:[{name:'Zalmfilet',qty:'250 g'},{name:'Volkorenpasta',qty:'160 g'},{name:'Groene pesto',qty:'3 el'}],steps:['Pasta koken.','Zalm bakken en in stukjes.','Alles mengen met pesto.']},
+  'kip-teriyaki-roerbak':{title:'Kip teriyaki met roerbakgroente',servings:2,time_min:25,kcal_pp:560,protein_pp:52,tags:['wok'],score:4,verdict:'again',note:'',cooked_weeks:['2026-W47'],ingredients:SAMPLE.recipes[0].ingredients,steps:SAMPLE.recipes[0].steps}};
+
+let db = null, sample = true, weeks = [], cur = null, checks = new Set(), prefs = {}, book = {}, kfilter = 'all';
+
+/* ---------- tabs ---------- */
+function showTab() {
+  const t = ['lijst','recepten','kookboek'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'lijst';
+  for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + t;
+  for (const a of document.querySelectorAll('.tabs a')) a.dataset.tab === t ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
+}
+addEventListener('hashchange', showTab);
+
+/* ---------- boodschappen ---------- */
+function render(w) {
   cur = w;
   $('#samplenote').hidden = !sample;
   $('#title').textContent = sample ? 'Boodschappen deze week' : 'Boodschappen ' + (w.week || '').replace('-W', ' · week ');
   $('#sub').textContent = (w.window ? dmy(w.window[0]) + ' – ' + dmy(w.window[1]) + '. ' : '') + (w.summary || '');
   $('#total').textContent = w.total_saving_eur != null ? eur(w.total_saving_eur) : '€ –';
   const h = w.health || {};
-  const hn = $('#health');
-  hn.style.display = h.ok === false ? 'block' : 'none';
-  hn.textContent = h.ok === false ? 'Let op: weinig of geen data van ' + (h.degraded || []).join(', ') + '. Die winkels kunnen ontbreken.' : '';
+  $('#health').style.display = h.ok === false ? 'block' : 'none';
+  $('#health').textContent = h.ok === false ? 'Let op: weinig of geen data van ' + (h.degraded || []).join(', ') + '. Die winkels kunnen ontbreken.' : '';
 
   const stores = w.stores || [];
   $('#stores').innerHTML = stores.length ? stores.map(s => `
     <article class="store">
       <header><h2>${esc(s.label || s.chain)}</h2><span class="num small">${(s.items||[]).length} producten</span></header>
       ${s.why ? `<p class="why">${esc(s.why)}</p>` : ''}
-      ${(s.items||[]).map(it => itemHTML(it)).join('')}
-    </article>`).join('') : '<div class="empty">Deze week niets dat de moeite waard is. Koop je basis gewoon waar het jou uitkomt.</div>';
+      ${(s.items||[]).map(itemHTML).join('')}
+    </article>`).join('') : '<div class="empty">Deze week niets dat de moeite waard is.</div>';
 
   const reg = w.regular || [];
   $('#regularBox').innerHTML = reg.length ? `<article class="store"><header><h2>Zonder actie</h2></header>
     <p class="why">Basisproducten die deze week nergens in de aanbieding zijn.</p>
-    ${reg.map(r => `<div class="item" data-id="reg-${esc(slug(r.name))}"><input type="checkbox" aria-label="${esc(r.name)} afvinken" ${checks.has('reg-'+slug(r.name))?'checked':''}><div><div class="nm">${esc(r.name)}</div>${r.note?`<div class="meta">${esc(r.note)}</div>`:''}</div><div></div></div>`).join('')}</article>` : '';
-  for (const el of document.querySelectorAll('.item')) el.classList.toggle('done', checks.has(el.dataset.id));
+    ${reg.map(r => `<div class="item" data-id="reg-${esc(slug(r.name))}"><input type="checkbox" aria-label="${esc(r.name)} afvinken"><div><div class="nm">${esc(r.name)}</div>${r.note?`<div class="meta">${esc(r.note)}</div>`:''}</div><div></div></div>`).join('')}</article>` : '';
+  for (const el of document.querySelectorAll('#v-lijst .item')) { const on = checks.has(el.dataset.id); el.classList.toggle('done', on); el.querySelector('input').checked = on; }
 
-  const g = w.germany || {};
-  const gi = g.items || [];
+  const g = w.germany || {}, gi = g.items || [];
   const vtxt = {go:'Rijden', skip:'Niet rijden', none:'Niets gevonden'}[g.verdict] || 'Geen check';
   $('#deBox').innerHTML = `<h3>Duitsland</h3>
     <div class="verdict ${g.verdict==='go'?'go':''}"><b>${esc(vtxt)}</b>${g.est_saving_eur!=null?`<span class="num small">± ${esc(eur(g.est_saving_eur))} voordeel</span>`:''}</div>
@@ -186,24 +273,23 @@ function render(w, sample) {
     ${gi.length?`<ul class="de">${gi.map(d=>`<li><span>${esc(d.chain)}: ${esc(d.name)}</span><span class="num"><b>${esc(eur(d.price))}</b>${d.discount_pct?` <span class="tag">−${esc(Math.round(d.discount_pct))}%</span>`:''}</span><small>${d.was?'was '+esc(eur(d.was))+' · ':''}${d.valid_until?'t/m '+esc(dmy(d.valid_until)):''}${d.advice?' · '+esc(d.advice):''}</small></li>`).join('')}</ul>`:''}`;
 
   const ex = w.extras || [];
-  $('#exBox').innerHTML = `<h3>Andere kansen</h3>` + (ex.length ? `<ul class="de ex">${ex.map(e=>`<li><span><b>${esc(e.label||e.chain)}</b> ${esc(e.name)}</span><span class="num">${esc(eur(e.price))}</span>${e.reason?`<small>${esc(e.reason)}</small>`:''}</li>`).join('')}</ul>` : '<p class="small">Geen extra kansen buiten je lijst.</p>');
-  if (w.attribution) $('#attrib').textContent = w.attribution + ' Prijzen kunnen per filiaal afwijken.';
+  $('#exBox').innerHTML = `<h3>Andere kansen</h3>` + (ex.length ? `<ul class="de">${ex.map(e=>`<li><span><b>${esc(e.label||e.chain)}</b> ${esc(e.name)}</span><span class="num">${esc(eur(e.price))}</span>${e.reason?`<small>${esc(e.reason)}</small>`:''}</li>`).join('')}</ul>` : '<p class="small">Geen extra kansen buiten je lijst.</p>');
   renderPrefSum();
+  renderRecipes();
 }
 
 function itemHTML(it) {
-  const key = slug(it.staple || it.name);
-  const p = prefs[key]?.verdict;
+  const key = slug(it.staple || it.name), p = prefs[key]?.verdict;
   return `<div class="item" data-id="${esc(it.id)}">
-    <input type="checkbox" aria-label="${esc(it.name)} afvinken" ${checks.has(it.id)?'checked':''}>
+    <input type="checkbox" aria-label="${esc(it.name)} afvinken">
     <div>
       <div class="nm">${esc(it.name)}${it.brand?` <span class="meta">${esc(it.brand)}</span>`:''}</div>
       <div class="meta"><span class="tag">${esc(it.mechanism||'actie')}</span>${it.unit_price?` · ${esc(eur(it.unit_price))}/${esc(it.unit||'')}`:''}${it.valid_until?` · t/m ${esc(dmy(it.valid_until))}`:''}${it.qty_advice?` · ${esc(it.qty_advice)}`:''}</div>
       ${it.reason?`<div class="why2">${esc(it.reason)}</div>`:''}
-      <div class="fb" data-key="${esc(key)}" data-name="${esc(it.staple||it.name)}">
-        <button type="button" data-v="always" aria-pressed="${p==='always'}">Altijd</button>
-        <button type="button" data-v="never" aria-pressed="${p==='never'}">Nooit</button>
-      </div>
+      ${(it.recipes||[]).map(r=>`<span class="forr">voor: ${esc(r)}</span> `).join('')}
+      ${it.staple?`<div class="fb" data-key="${esc(key)}" data-name="${esc(it.staple)}">
+        <button class="pill" type="button" data-v="always" aria-pressed="${p==='always'}">Altijd</button>
+        <button class="pill" type="button" data-v="never" aria-pressed="${p==='never'}">Nooit</button></div>`:''}
     </div>
     <div class="px"><b class="num">${esc(eur(it.price))}</b>${it.was?`<s class="num">${esc(eur(it.was))}</s>`:''}</div>
   </div>`;
@@ -212,10 +298,112 @@ function itemHTML(it) {
 function renderPrefSum() {
   const a = Object.values(prefs).filter(p => p.verdict==='always').map(p=>p.name);
   const n = Object.values(prefs).filter(p => p.verdict==='never').map(p=>p.name);
-  if (!a.length && !n.length) return;
-  $('#prefsum').textContent = (a.length?'Altijd: '+a.join(', ')+'. ':'') + (n.length?'Nooit: '+n.join(', ')+'.':'');
+  if (a.length || n.length) $('#prefsum').textContent = (a.length?'Altijd: '+a.join(', ')+'. ':'') + (n.length?'Nooit: '+n.join(', ')+'.':'');
 }
 
+/* ---------- recepten ---------- */
+function cardHTML(r, id, rated, ctx) {
+  const v = rated?.verdict, score = rated?.score || 0;
+  const cooked = (rated?.cooked_weeks || []).includes(cur?.week);
+  return `<article class="card ${v==='favorite'?'fav':''} ${v==='never'?'never':''}" data-rid="${esc(id)}" data-ctx="${ctx}">
+    ${r.from_cookbook||v==='favorite'?`<span class="badge">${v==='favorite'?'Favoriet':'Uit je kookboek'}</span>`:''}
+    <h3>${esc(r.title)}</h3>
+    <div class="facts"><span><b>${esc(r.time_min??'–')}</b> min</span><span><b>${esc(r.servings??2)}</b> porties</span>${r.kcal_pp?`<span><b>${esc(r.kcal_pp)}</b> kcal p.p.</span>`:''}${r.protein_pp?`<span><b>${esc(r.protein_pp)} g</b> eiwit p.p.</span>`:''}</div>
+    ${(r.uses_offers||[]).length?`<div class="small">Aanbieding: ${esc(r.uses_offers.join(', '))}</div>`:''}
+    ${ctx==='book'&&(rated?.cooked_weeks||[]).length?`<div class="small">${rated.cooked_weeks.length}× gekookt, laatst ${esc(rated.cooked_weeks.slice().sort().pop().replace('-W',' week '))}</div>`:''}
+    <ul class="ing">${(r.ingredients||[]).map(i=>`<li class="${i.home?'home':''}"><span>${esc(i.name)}</span><span>${esc(i.qty||'')}</span></li>`).join('')}</ul>
+    <details><summary>Bereiding</summary><ol class="steps">${(r.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
+    <div class="rate">
+      ${ctx==='week'?`<label class="cooked"><input type="checkbox" data-act="cooked" ${cooked?'checked':''}> Gekookt deze week</label>`:''}
+      <div class="stars" role="group" aria-label="Beoordeling">${[1,2,3,4,5].map(n=>`<button type="button" data-act="star" data-n="${n}" class="${n<=score?'on':''}" aria-label="${n} ster${n>1?'ren':''}" aria-pressed="${n===score}">★</button>`).join('')}</div>
+      <div class="fb">${Object.entries(VERDICT).map(([k,l])=>`<button class="pill" type="button" data-act="verdict" data-v="${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>
+      <textarea data-act="note" rows="2" placeholder="Notitie, bijv. minder zout of dubbele portie" aria-label="Notitie">${esc(rated?.note||'')}</textarea>
+      <div class="saved" aria-live="polite"></div>
+    </div>
+  </article>`;
+}
+
+function renderRecipes() {
+  const rs = cur?.recipes || [];
+  $('#rcount').textContent = rs.length ? `(${rs.length})` : '';
+  $('#rcards').innerHTML = rs.length ? rs.map(r => cardHTML(r, r.id || slug(r.title), book[r.id || slug(r.title)], 'week')).join('')
+    : '<div class="empty">Deze week nog geen recepten. Ze komen mee met de wekelijkse lijst.</div>';
+  renderBook();
+}
+
+function renderBook() {
+  const q = $('#ksearch').value.trim().toLowerCase();
+  const list = Object.entries(book).filter(([,r]) => r.verdict || r.score)
+    .filter(([,r]) => kfilter === 'all' || r.verdict === kfilter)
+    .filter(([,r]) => !q || (r.title + ' ' + (r.ingredients||[]).map(i=>i.name).join(' ') + ' ' + (r.tags||[]).join(' ')).toLowerCase().includes(q))
+    .sort(([,a],[,b]) => (b.verdict==='favorite') - (a.verdict==='favorite') || (b.score||0) - (a.score||0) || (a.title||'').localeCompare(b.title||''));
+  const n = Object.values(book).filter(r => r.verdict || r.score).length;
+  $('#kcount').textContent = n ? `(${n})` : '';
+  $('#kcards').innerHTML = list.length ? list.map(([id,r]) => cardHTML(r, id, r, 'book')).join('')
+    : `<div class="empty">${n ? 'Geen recepten voor dit filter.' : 'Nog leeg. Beoordeel recepten bij “Recepten” en ze verschijnen hier.'}</div>`;
+}
+
+async function saveRating(id, patch, card) {
+  const base = book[id] || stripRecipe((cur?.recipes||[]).find(r => (r.id||slug(r.title)) === id) || {});
+  const next = {...base, ...patch, updated: new Date().toISOString()};
+  book[id] = next;
+  const msg = card?.querySelector('.saved');
+  if (sample || !db) { if (msg) msg.textContent = sample ? 'Voorbeeld: niet opgeslagen' : ''; return; }
+  try { await db.doc('recipes/' + id).set(next); if (msg) msg.textContent = 'Opgeslagen'; }
+  catch (e) { console.warn(e); if (msg) msg.textContent = 'Opslaan mislukt'; }
+}
+function stripRecipe(r) {
+  const {id, from_cookbook, ...rest} = r;
+  return {...rest, cooked_weeks: [], first_week: cur?.week || null};
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b && b.tagName === 'BUTTON') {
+    const card = b.closest('.card'), id = card.dataset.rid, act = b.dataset.act;
+    const r = book[id] || {};
+    if (act === 'star') saveRating(id, {score: +b.dataset.n}, card);
+    if (act === 'verdict') saveRating(id, {verdict: r.verdict === b.dataset.v ? null : b.dataset.v}, card);
+    const keep = card.dataset.ctx; renderRecipes(); if (keep) focusCard(id, keep, act);
+    return;
+  }
+  const p = e.target.closest('#v-lijst .fb button');
+  if (p) {
+    const wrap = p.parentElement, key = wrap.dataset.key, name = wrap.dataset.name;
+    const v = prefs[key]?.verdict === p.dataset.v ? null : p.dataset.v;
+    if (v) prefs[key] = {name, verdict:v}; else delete prefs[key];
+    for (const x of document.querySelectorAll(`.fb[data-key="${CSS.escape(key)}"] button`)) x.setAttribute('aria-pressed', x.dataset.v === v);
+    renderPrefSum();
+    if (db && !sample) (v ? db.doc('prefs/' + key).set({name, verdict:v, updated:new Date().toISOString()}) : db.doc('prefs/' + key).delete()).catch(console.warn);
+    return;
+  }
+  const f = e.target.closest('#kfilter button');
+  if (f) { kfilter = f.dataset.f; for (const x of document.querySelectorAll('#kfilter button')) x.setAttribute('aria-pressed', x === f); renderBook(); }
+});
+function focusCard(id, ctx, act) {
+  const c = document.querySelector(`.card[data-rid="${CSS.escape(id)}"][data-ctx="${ctx}"]`);
+  c?.querySelector(act === 'star' ? '.stars button.on:last-of-type, .stars button' : '.fb button[aria-pressed=true], .fb button')?.focus();
+}
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.matches('#v-lijst .item input[type=checkbox]')) {
+    const id = t.closest('.item').dataset.id;
+    t.checked ? checks.add(id) : checks.delete(id);
+    t.closest('.item').classList.toggle('done', t.checked);
+    if (db && !sample && cur?.week) db.doc('checks/' + cur.week).set({ids:[...checks], updated:new Date().toISOString()}).catch(console.warn);
+  }
+  if (t.dataset.act === 'cooked') {
+    const card = t.closest('.card'), id = card.dataset.rid;
+    const weeksCooked = new Set(book[id]?.cooked_weeks || []);
+    t.checked ? weeksCooked.add(cur.week) : weeksCooked.delete(cur.week);
+    saveRating(id, {cooked_weeks:[...weeksCooked].sort()}, card).then(renderBook);
+  }
+  if (t.dataset.act === 'note') { const card = t.closest('.card'); saveRating(card.dataset.rid, {note: t.value.trim()}, card).then(renderBook); }
+});
+$('#ksearch').addEventListener('input', renderBook);
+
+/* ---------- export ---------- */
 function listText() {
   if (!cur) return '';
   const lines = [];
@@ -223,64 +411,44 @@ function listText() {
   if ((cur.regular||[]).length) { lines.push('ZONDER ACTIE'); for (const r of cur.regular) lines.push('[ ] ' + r.name); }
   return lines.join('\n');
 }
-
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(listText()); $('#copy').textContent = 'Gekopieerd'; }
   catch { $('#copy').textContent = 'Kopiëren lukt niet'; }
   setTimeout(() => $('#copy').textContent = 'Kopieer lijst', 1800);
 });
 
-document.addEventListener('change', async e => {
-  const box = e.target.closest('.item input[type=checkbox]');
-  if (!box) return;
-  const id = box.closest('.item').dataset.id;
-  box.checked ? checks.add(id) : checks.delete(id);
-  box.closest('.item').classList.toggle('done', box.checked);
-  if (db && cur?.week && cur.week !== 'voorbeeld') {
-    try { await db.doc('checks/' + cur.week).set({ids:[...checks], updated:new Date().toISOString()}); } catch (err) { console.warn(err); }
-  }
-});
-
-document.addEventListener('click', async e => {
-  const b = e.target.closest('.fb button');
-  if (!b) return;
-  const wrap = b.parentElement, key = wrap.dataset.key, name = wrap.dataset.name;
-  const v = prefs[key]?.verdict === b.dataset.v ? null : b.dataset.v;
-  if (v) prefs[key] = {name, verdict:v}; else delete prefs[key];
-  for (const x of document.querySelectorAll(`.fb[data-key="${CSS.escape(key)}"] button`)) x.setAttribute('aria-pressed', x.dataset.v === v);
-  renderPrefSum();
-  if (!db) return;
-  try { v ? await db.doc('prefs/' + key).set({name, verdict:v, updated:new Date().toISOString()}) : await db.doc('prefs/' + key).delete(); }
-  catch (err) { console.warn(err); }
-});
-
+/* ---------- data laden ---------- */
 async function loadWeek(id) {
   const snap = await db.doc('weeks/' + id).get();
   if (!snap.exists) return;
   const c = await db.doc('checks/' + id).get();
   checks = new Set(c.exists ? (c.data().ids || []) : []);
-  render(snap.data(), false);
+  render(snap.data());
 }
-
 $('#week').addEventListener('change', e => loadWeek(e.target.value).catch(console.warn));
 
-render(SAMPLE, true);
+function useSample() { sample = true; book = JSON.parse(JSON.stringify(SAMPLE_BOOK)); checks = new Set(); render(SAMPLE); }
+
+showTab();
+useSample();
 $('#sub').textContent = 'Laden… ' + $('#sub').textContent;
 
 (async () => {
   const timer = setTimeout(() => { $('#sub').textContent = $('#sub').textContent.replace('Laden… ', ''); }, 10000);
   try {
     db = await window.claude?.use?.('db');
-    if (!db) { clearTimeout(timer); render(SAMPLE, true); return; }
-    const [ws, ps] = await Promise.all([db.collection('weeks').get(), db.collection('prefs').get()]);
     clearTimeout(timer);
+    if (!db) { useSample(); return; }
+    const [ws, ps, rs] = await Promise.all([db.collection('weeks').get(), db.collection('prefs').get(), db.collection('recipes').get()]);
     for (const d of ps.docs) prefs[d.id] = d.data();
     weeks = ws.docs.map(d => d.id).sort().reverse();
+    if (!weeks.length) { useSample(); return; }
+    sample = false;
+    book = {};
+    for (const d of rs.docs) book[d.id] = {...d.data()};
     $('#week').innerHTML = weeks.map(w => `<option value="${esc(w)}">${esc(w.replace('-W',' · week '))}</option>`).join('');
-    if (weeks.length) await loadWeek(weeks[0]); else render(SAMPLE, true);
-  } catch (err) {
-    clearTimeout(timer); console.warn(err); render(SAMPLE, true);
-  }
+    await loadWeek(weeks[0]);
+  } catch (err) { clearTimeout(timer); console.warn(err); useSample(); }
 })();
 }
 </script>
