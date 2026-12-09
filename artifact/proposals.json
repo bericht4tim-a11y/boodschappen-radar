@@ -1,0 +1,510 @@
+{
+ "1": {
+  "summary": "Dit artefact groeit uit tot het huishoud-artefact. Boodschappen, recepten en kookboek blijven; nieuwe onderdelen komen er als tabbladen bij, met één Vandaag-scherm als startpunt.",
+  "setup": [
+   "Eén database met per onderdeel een eigen deel (boodschappen/, voorraad/, kat/, huis/, taken/).",
+   "Navigatie: Vandaag als eerste tab, daarna onderdelen; op de telefoon een onderbalk met 5 knoppen.",
+   "Eén wekelijkse taak die alle onderdelen langsloopt; ophaalwerk blijft in GitHub Actions.",
+   "Volgorde: Vandaag + Voorraad → Maaltijdplanning → Kat, Taken, Afval → Huis, Vaste lasten."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Huishouden</div><div class=\"mk-tabs\"><span class=\"on\">Vandaag</span><span>Boodschappen</span><span>Recepten</span><span>Voorraad</span><span>Kat</span><span>Huis</span></div><div class=\"mk-grid2\"><div class=\"mk-card\"><b>Vanavond</b><br>Kip teriyaki</div><div class=\"mk-card\"><b>Morgen</b><br>GFT aan de straat</div><div class=\"mk-card\"><b>Taak</b><br>Badkamer · Tim</div><div class=\"mk-card\"><b>Boodschappen</b><br>7 open · 3 winkels</div></div></div>",
+  "questions": [
+   {
+    "id": "naam",
+    "q": "Hoe moet het artefact gaan heten?",
+    "options": [
+     "Huishouden",
+     "Ons huis",
+     "Thuisbasis"
+    ]
+   },
+   {
+    "id": "vriendin",
+    "q": "Gaat je vriendin het artefact ook gebruiken?",
+    "options": [
+     "Ja, vanaf het begin",
+     "Later",
+     "Nee, alleen ik"
+    ]
+   },
+   {
+    "id": "telefoon",
+    "q": "Gebruik je het vooral op je telefoon of op je laptop?",
+    "options": [
+     "Telefoon",
+     "Laptop",
+     "Beide evenveel"
+    ]
+   }
+  ]
+ },
+ "2": {
+  "summary": "Eén scherm dat in vijf seconden laat zien wat er vandaag speelt, zonder dat je door tabbladen hoeft.",
+  "setup": [
+   "Blokken: Vanavond eten, Afval morgen, Taak van vandaag, Boodschappen open, Kat.",
+   "Elk blok is klikbaar naar het onderdeel zelf.",
+   "Blokken zonder inhoud verdwijnen (geen lege kaarten).",
+   "De volgorde past zich aan het moment aan: 's avonds eerst 'afval morgen'."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-sub\">Woensdag 10 december</div><div class=\"mk-h\">Vandaag</div><div class=\"mk-row mk-card\"><span><b>Vanavond</b> · Kip teriyaki</span><span class=\"mk-chip\">25 min</span></div><div class=\"mk-row mk-card\"><span><b>Morgen</b> · GFT aan de straat</span><span class=\"mk-chip on\">morgen</span></div><div class=\"mk-row mk-card\"><span><b>Taak</b> · Badkamer schoonmaken</span><span class=\"mk-chip\">Tim</span></div><div class=\"mk-row mk-card\"><span><b>Boodschappen</b> · 7 open</span><span class=\"mk-chip\">AH · Lidl</span></div></div>",
+  "questions": [
+   {
+    "id": "blokken",
+    "q": "Welke blokken wil je zeker zien?",
+    "options": [
+     "Eten + boodschappen",
+     "Alles uit het voorstel",
+     "Ook agenda/verjaardagen"
+    ]
+   },
+   {
+    "id": "start",
+    "q": "Moet Vandaag het startscherm worden?",
+    "options": [
+     "Ja",
+     "Nee, Boodschappen blijft start"
+    ]
+   }
+  ]
+ },
+ "3": {
+  "summary": "Per product alleen een status (ruim, bijna op, op), zodat de lijst en de recepten weten wat er thuis ligt, zonder dat je moet tellen.",
+  "setup": [
+   "Tabblad Voorraad met producten gegroepeerd per kast (voorraadkast, koelkast, vriezer, kat).",
+   "Eén tik wisselt de status: ruim → bijna op → op.",
+   "Wekelijkse taak: 'ruim' komt niet op de lijst; 'bijna op' alleen bij een actie; 'op' altijd.",
+   "Afvinken op de boodschappenlijst zet het product terug op 'ruim'.",
+   "Eenmalig samen invoeren met een startlijst van ±30 producten."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Voorraad</div><div class=\"mk-sub\">Voorraadkast</div><div class=\"mk-row\"><span>Rijst</span><span class=\"mk-chip on\">ruim</span></div><div class=\"mk-row\"><span>Pasta</span><span class=\"mk-chip on\">ruim</span></div><div class=\"mk-row\"><span>Havermout</span><span class=\"mk-chip warn\">bijna op</span></div><div class=\"mk-sub\">Kat</div><div class=\"mk-row\"><span>Perfect Fit</span><span class=\"mk-chip bad\">op</span></div><div class=\"mk-btn\">+ Product toevoegen</div></div>",
+  "questions": [
+   {
+    "id": "plekken",
+    "q": "Welke plekken wil je onderscheiden?",
+    "options": [
+     "Kast, koelkast, vriezer",
+     "Alleen één lijst",
+     "Ook badkamer/schoonmaak"
+    ]
+   },
+   {
+    "id": "vers",
+    "q": "Moeten verse producten (melk, groente) erin, of alleen houdbaar?",
+    "options": [
+     "Alleen houdbaar",
+     "Ook vers"
+    ]
+   },
+   {
+    "id": "invoeren",
+    "q": "Wanneer zullen we de startlijst samen invoeren?",
+    "text": true
+   }
+  ]
+ },
+ "4": {
+  "summary": "De recepten van de week krijgen een dag, rekening houdend met houdbaarheid en jullie agenda.",
+  "setup": [
+   "Weekbalk ma–zo met per dag één gerecht; slepen of tikken om te wisselen.",
+   "Kip en vis vroeg in de week, meal prep op zondag.",
+   "Dagen markeren als 'uit eten' of 'geen tijd': dan komen er minder recepten.",
+   "Het gerecht van vandaag verschijnt op het Vandaag-scherm."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Deze week</div><div class=\"mk-row\"><span><b>ma</b> Kip teriyaki</span><span class=\"mk-chip\">25 min</span></div><div class=\"mk-row\"><span><b>di</b> Shakshuka</span><span class=\"mk-chip\">20 min</span></div><div class=\"mk-row mk-muted\"><span><b>wo</b> uit eten</span><span></span></div><div class=\"mk-row\"><span><b>do</b> Chili (meal prep)</span><span class=\"mk-chip\">restje</span></div><div class=\"mk-row\"><span><b>vr</b> —</span><span class=\"mk-btn sm\">kies</span></div></div>",
+  "questions": [
+   {
+    "id": "dagen",
+    "q": "Op hoeveel avonden per week kook je meestal?",
+    "options": [
+     "3",
+     "4",
+     "5",
+     "6+"
+    ]
+   },
+   {
+    "id": "lunch",
+    "q": "Wil je lunch ook laten plannen?",
+    "options": [
+     "Nee",
+     "Ja, meal prep",
+     "Ja, elke dag"
+    ]
+   }
+  ]
+ },
+ "5": {
+  "summary": "Terugkerende huishoudtaken met een vast ritme, eerlijk verdeeld tussen jullie twee.",
+  "setup": [
+   "Elke taak heeft een interval (wekelijks, 2-wekelijks, maandelijks) en wie aan de beurt is.",
+   "Afvinken zet de volgende datum en geeft de beurt aan de ander (of vast, als je dat kiest).",
+   "Achterstallige taken bovenaan in rood.",
+   "Een kleine score per persoon per maand, voor de gein."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Taken</div><div class=\"mk-row\"><span>☐ Badkamer</span><span class=\"mk-chip bad\">2 dagen te laat</span></div><div class=\"mk-row\"><span>☐ Stofzuigen</span><span class=\"mk-chip\">vandaag · Tim</span></div><div class=\"mk-row\"><span>☐ Bedden verschonen</span><span class=\"mk-chip\">za · vriendin</span></div><div class=\"mk-row mk-muted\"><span>☑ Koelkast</span><span>klaar</span></div><div class=\"mk-sub\">December: Tim 6 · vriendin 7</div></div>",
+  "questions": [
+   {
+    "id": "verdeling",
+    "q": "Hoe moeten taken verdeeld worden?",
+    "options": [
+     "Om en om",
+     "Vaste eigenaar per taak",
+     "Wie tijd heeft"
+    ]
+   },
+   {
+    "id": "score",
+    "q": "Wil je de score per persoon zien?",
+    "options": [
+     "Ja",
+     "Nee"
+    ]
+   }
+  ]
+ },
+ "6": {
+  "summary": "Alles van de kat op één plek: voer, terugkerende behandelingen en een klein logboek.",
+  "setup": [
+   "Herinneringen met interval: ontworming, vlooienmiddel, vaccinatie/dierenarts.",
+   "Voerstatus gekoppeld aan de kattenvoer-countdown (#15).",
+   "Logboek: gewicht en bijzonderheden met datum.",
+   "Meldingen verschijnen op het Vandaag-scherm een paar dagen van tevoren."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Kat</div><div class=\"mk-row mk-card\"><span>Perfect Fit</span><span class=\"mk-chip warn\">nog ±9 dagen</span></div><div class=\"mk-row\"><span>Ontworming</span><span class=\"mk-chip\">over 12 dagen</span></div><div class=\"mk-row\"><span>Vlooienmiddel</span><span class=\"mk-chip bad\">vandaag</span></div><div class=\"mk-row\"><span>Dierenarts</span><span class=\"mk-chip\">maart</span></div><div class=\"mk-sub\">Gewicht: 4,6 kg (okt) · 4,5 kg (aug)</div></div>",
+  "questions": [
+   {
+    "id": "naam",
+    "q": "Hoe heet de kat?",
+    "text": true
+   },
+   {
+    "id": "behandelingen",
+    "q": "Welke behandelingen wil je bijhouden?",
+    "options": [
+     "Ontworming + vlo",
+     "Ook vaccinatie",
+     "Ook medicatie"
+    ]
+   }
+  ]
+ },
+ "7": {
+  "summary": "Een jaarplanning voor het onderhoud van het huis, met per onderdeel wanneer het laatst is gedaan.",
+  "setup": [
+   "Lijst met onderhoudsitems: vloerverwarming, ventilatiefilters, rookmelders, afvoeren, dakgoot, ramen.",
+   "Per item: interval, laatst gedaan, volgende keer, notities en kosten.",
+   "Seizoensblok: wat staat er deze maand gepland.",
+   "Contactpersonen per item (elektricien, glazenwasser)."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Huis</div><div class=\"mk-sub\">December</div><div class=\"mk-row\"><span>Rookmelders testen</span><span class=\"mk-chip warn\">deze maand</span></div><div class=\"mk-row\"><span>Ventilatiefilters</span><span class=\"mk-chip\">jan</span></div><div class=\"mk-row\"><span>Vloerverwarming check</span><span class=\"mk-chip\">laatst: nov</span></div><div class=\"mk-row\"><span>Dakgoot</span><span class=\"mk-chip\">voorjaar</span></div></div>",
+  "questions": [
+   {
+    "id": "items",
+    "q": "Welke onderhoudsitems heb je nog meer?",
+    "text": true
+   },
+   {
+    "id": "kosten",
+    "q": "Wil je kosten per beurt bijhouden?",
+    "options": [
+     "Ja",
+     "Nee"
+    ]
+   }
+  ]
+ },
+ "8": {
+  "summary": "Ophaaldagen automatisch ophalen en de dag ervoor laten zien welke container aan de straat moet.",
+  "setup": [
+   "GitHub Action haalt de ophaalkalender voor jullie adres op (bron nog uitzoeken).",
+   "Op het Vandaag-scherm: 'morgen GFT' vanaf 17:00 de dag ervoor.",
+   "Maandoverzicht met kleur per containersoort.",
+   "Risico: niet elke afvalkalender is vanuit GitHub Actions bereikbaar; eerst testen."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Afval</div><div class=\"mk-row mk-card\"><span><b>Morgen</b> · GFT</span><span class=\"mk-chip on\">groen</span></div><div class=\"mk-row\"><span>ma 15 dec</span><span class=\"mk-chip\">PMD</span></div><div class=\"mk-row\"><span>wo 24 dec</span><span class=\"mk-chip\">Rest</span></div><div class=\"mk-row\"><span>ma 29 dec</span><span class=\"mk-chip on\">GFT</span></div></div>",
+  "questions": [
+   {
+    "id": "postcode",
+    "q": "Welke postcode en huisnummer horen erbij? (alleen nodig voor de ophaalbron)",
+    "text": true
+   },
+   {
+    "id": "melding",
+    "q": "Wil je naast het Vandaag-scherm ook een pushmelding de avond ervoor?",
+    "options": [
+     "Ja",
+     "Nee"
+    ]
+   }
+  ]
+ },
+ "9": {
+  "summary": "Overzicht van vaste lasten en abonnementen, met een seintje voordat iets automatisch verlengt.",
+  "setup": [
+   "Per post: naam, bedrag, interval, opzegtermijn en einddatum.",
+   "Totaal per maand en per jaar, verdeeld over categorieën.",
+   "Signaal een paar weken voor verlenging of prijswijziging.",
+   "Bewust geen rekeningnummers of inloggegevens."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-row\"><span class=\"mk-h\">Vaste lasten</span><span class=\"mk-big\">€ 1.284/mnd</span></div><div class=\"mk-row\"><span>Energie</span><span>€ 148</span></div><div class=\"mk-row\"><span>Streaming (3)</span><span>€ 34</span></div><div class=\"mk-row\"><span>Verzekeringen</span><span>€ 96</span></div><div class=\"mk-row mk-card\"><span>Telefoon verlengt 1 feb</span><span class=\"mk-chip warn\">opzeggen vóór 1 jan</span></div></div>",
+  "questions": [
+   {
+    "id": "gedeeld",
+    "q": "Zijn dit gedeelde lasten of alleen die van jou?",
+    "options": [
+     "Gedeeld",
+     "Alleen van mij",
+     "Beide, gescheiden"
+    ]
+   },
+   {
+    "id": "verdelen",
+    "q": "Wil je zien wie wat betaalt?",
+    "options": [
+     "Ja",
+     "Nee"
+    ]
+   }
+  ]
+ },
+ "10": {
+  "summary": "Laten zien of een aanbieding echt goedkoop is, door de prijs te vergelijken met de afgelopen weken.",
+  "setup": [
+   "De wekelijkse data wordt al bewaard in data/weeks/; daaruit per basisproduct de laagste prijs van 8 weken.",
+   "Label bij een item: 'laagste in 8 weken', 'normaal' of 'geen echte deal'.",
+   "Mini-prijslijn per product bij openklikken.",
+   "Werkt beter naarmate er meer weken data zijn."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-row\"><span><b>AH Kipfilet 1 kg</b></span><span>€ 8,99</span></div><div class=\"mk-row\"><span class=\"mk-chip on\">laagste in 8 weken</span><span class=\"mk-muted\">was € 12,99</span></div><div class=\"mk-spark\"><i style=\"height:60%\"></i><i style=\"height:80%\"></i><i style=\"height:75%\"></i><i style=\"height:90%\"></i><i style=\"height:70%\"></i><i style=\"height:85%\"></i><i style=\"height:80%\"></i><i class=\"on\" style=\"height:45%\"></i></div><div class=\"mk-row\"><span><b>Jumbo Red Bull 12-pack</b></span><span>€ 14,95</span></div><div class=\"mk-row\"><span class=\"mk-chip bad\">geen echte deal</span><span class=\"mk-muted\">vaak € 14,95</span></div></div>",
+  "questions": [
+   {
+    "id": "periode",
+    "q": "Over hoeveel weken wil je vergelijken?",
+    "options": [
+     "4 weken",
+     "8 weken",
+     "13 weken"
+    ]
+   },
+   {
+    "id": "verbergen",
+    "q": "Nepkortingen helemaal van de lijst halen of alleen markeren?",
+    "options": [
+     "Markeren",
+     "Weghalen"
+    ]
+   }
+  ]
+ },
+ "11": {
+  "summary": "Voorspellen wanneer jouw vaste kwark weer in de AH-bonus komt, zodat je op het goede moment inslaat.",
+  "setup": [
+   "Elke week vastleggen of Zaanse Hoeve magere kwark in de bonus zit.",
+   "Na ±8 weken een patroon: 'gemiddeld elke X weken in de bonus'.",
+   "Advies op de lijst: 'nu inslaan' (bonus) of 'normaal kopen, bonus verwacht over ±2 weken'.",
+   "Inslaan is beperkt door de houdbaarheid (±2–3 weken)."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Kwark-ritme</div><div class=\"mk-weeks\"><span>W45</span><span class=\"on\">W46</span><span>W47</span><span>W48</span><span>W49</span><span class=\"on\">W50</span><span>W51</span><span class=\"maybe\">W52?</span></div><div class=\"mk-card\">Bonus gemiddeld elke <b>4 weken</b>. Volgende verwacht: <b>week 54</b>. Nu: <b>gewoon 14 bakken</b>.</div></div>",
+  "questions": [
+   {
+    "id": "houdbaar",
+    "q": "Hoe lang is de kwark bij jullie meestal houdbaar na aankoop?",
+    "options": [
+     "1 week",
+     "2 weken",
+     "3+ weken"
+    ]
+   },
+   {
+    "id": "meer",
+    "q": "Ook voor andere producten het bonusritme bijhouden?",
+    "options": [
+     "Alleen kwark",
+     "Alle basisproducten"
+    ]
+   }
+  ]
+ },
+ "12": {
+  "summary": "Producten per winkel in de volgorde van je looproute, zodat je niet heen en weer loopt.",
+  "setup": [
+   "Standaardvolgorde op categorie: groente/fruit → brood → vlees/vis → zuivel → houdbaar → diepvries → non-food.",
+   "Per winkel aan te passen in profile.yaml als jouw filiaal anders is ingedeeld.",
+   "In de lijst subkopjes per afdeling."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Albert Heijn</div><div class=\"mk-sub\">Groente &amp; fruit</div><div class=\"mk-row\"><span>☐ Paprika</span><span></span></div><div class=\"mk-sub\">Vlees</div><div class=\"mk-row\"><span>☐ Kipfilet 1 kg</span><span>€ 8,99</span></div><div class=\"mk-sub\">Zuivel</div><div class=\"mk-row\"><span>☐ Zaanse Hoeve kwark ×14</span><span>€ 23,66</span></div></div>",
+  "questions": [
+   {
+    "id": "filiaal",
+    "q": "Welke filialen bezoek je (voor de volgorde)?",
+    "text": true
+   }
+  ]
+ },
+ "13": {
+  "summary": "Een vereenvoudigde weergave voor in de winkel: één winkel, grote letters, afvinken met één tik.",
+  "setup": [
+   "Knop 'Winkelmodus' boven de lijst; kiest de winkel waar je bent.",
+   "Afgevinkte items schuiven naar onderen.",
+   "Grote tikvlakken, geen prijzen of uitleg, alleen product en aantal.",
+   "Terug naar volledige lijst met één knop."
+  ],
+  "mock": "<div class=\"mk mk-phone\"><div class=\"mk-row\"><span class=\"mk-h\">AH</span><span class=\"mk-chip\">5 van 8</span></div><div class=\"mk-bar\"><i style=\"width:62%\"></i></div><div class=\"mk-big-row\">☐ Kipfilet 1 kg ×2</div><div class=\"mk-big-row\">☐ Paprika ×3</div><div class=\"mk-big-row\">☐ Kwark ×14</div><div class=\"mk-big-row done\">☑ Eieren</div></div>",
+  "questions": [
+   {
+    "id": "aantal",
+    "q": "Wil je in winkelmodus toch prijzen zien?",
+    "options": [
+     "Nee",
+     "Alleen de actieprijs",
+     "Ja, alles"
+    ]
+   }
+  ]
+ },
+ "14": {
+  "summary": "Bijhouden hoeveel de Duitse ritten opleveren en hoeveel blikjes met Duits statiegeld er nog terug moeten.",
+  "setup": [
+   "Na een rit: één knop 'Rit gedaan', met wat je kocht en het werkelijke bedrag.",
+   "Teller: bespaard dit jaar, aantal ritten, gemiddelde per rit.",
+   "Statiegeldzak: blikjes met €0,25 statiegeld die nog mee moeten; het advies telt dat mee bij de volgende rit."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Duitsland</div><div class=\"mk-grid2\"><div class=\"mk-card\"><span class=\"mk-big\">€ 142</span><br>bespaard in 2026</div><div class=\"mk-card\"><span class=\"mk-big\">6</span><br>ritten</div></div><div class=\"mk-row mk-card\"><span>Statiegeldzak</span><span class=\"mk-chip warn\">38 blikjes · € 9,50</span></div><div class=\"mk-btn\">Rit gedaan</div></div>",
+  "questions": [
+   {
+    "id": "registreren",
+    "q": "Hoe wil je een rit registreren?",
+    "options": [
+     "Snel: alleen bedrag",
+     "Per product",
+     "Bonnetje-foto"
+    ]
+   }
+  ]
+ },
+ "15": {
+  "summary": "Schatten hoe lang het kattenvoer nog meegaat, zodat je op tijd en bij een actie inslaat.",
+  "setup": [
+   "Bij 'gekocht' de hoeveelheid vastleggen; verbruik per dag één keer instellen.",
+   "Countdown in dagen op het Kat-blok en het Vandaag-scherm.",
+   "Op de lijst als er een actie is én de voorraad binnen 2 weken op is; altijd als hij binnen 4 dagen op is."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Perfect Fit</div><div class=\"mk-bar\"><i style=\"width:30%\" class=\"warn\"></i></div><div class=\"mk-row\"><span>nog ±9 dagen</span><span class=\"mk-muted\">2 zakjes per dag</span></div><div class=\"mk-card\">Actie bij Jumbo: 2 voor € 9 → <b>inslaan</b></div></div>",
+  "questions": [
+   {
+    "id": "verbruik",
+    "q": "Hoeveel Perfect Fit gaat er per dag doorheen?",
+    "text": true
+   },
+   {
+    "id": "soort",
+    "q": "Nat, droog of beide?",
+    "options": [
+     "Nat",
+     "Droog",
+     "Beide"
+    ]
+   }
+  ]
+ },
+ "16": {
+  "summary": "Een ranglijst van de goedkoopste eiwitbronnen van de week, als hulp bij keuzes en recepten.",
+  "setup": [
+   "Eiwit per 100 g uit productdata (waar beschikbaar) of een standaardwaarde per producttype.",
+   "Ranglijst: gram eiwit per euro.",
+   "De recepten van de week gebruiken bij voorkeur de top 3.",
+   "Schattingen zijn gemarkeerd."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Eiwit per euro</div><div class=\"mk-rank\"><span>Kwark (AH)</span><i style=\"width:100%\"></i><b>62 g</b></div><div class=\"mk-rank\"><span>Kipfilet (Aldi)</span><i style=\"width:78%\"></i><b>48 g</b></div><div class=\"mk-rank\"><span>Eieren (Lidl)</span><i style=\"width:70%\"></i><b>43 g</b></div><div class=\"mk-rank\"><span>Tonijn (Jumbo)</span><i style=\"width:55%\"></i><b>34 g</b></div></div>",
+  "questions": [
+   {
+    "id": "waar",
+    "q": "Waar wil je de ranglijst zien?",
+    "options": [
+     "Op de boodschappenlijst",
+     "Alleen bij recepten",
+     "Op het Vandaag-scherm"
+    ]
+   }
+  ]
+ },
+ "17": {
+  "summary": "Samen dezelfde lijst gebruiken: live afvinken en verdelen wie naar welke winkel gaat.",
+  "setup": [
+   "Artefact delen met je vriendin; afvinkjes zijn direct bij beiden zichtbaar.",
+   "Per winkel een knop 'ik ga': naam verschijnt bij de winkel.",
+   "Optioneel: beoordelingen in het kookboek per persoon.",
+   "Vereist dat zij een Claude-account heeft."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-row\"><span class=\"mk-h\">Albert Heijn</span><span class=\"mk-chip on\">Tim gaat</span></div><div class=\"mk-row\"><span>☑ Kipfilet</span><span class=\"mk-muted\">door Tim</span></div><div class=\"mk-row\"><span class=\"mk-h\">Lidl</span><span class=\"mk-chip\">vriendin gaat</span></div><div class=\"mk-row\"><span>☐ Eieren</span><span></span></div></div>",
+  "questions": [
+   {
+    "id": "account",
+    "q": "Heeft je vriendin een Claude-account?",
+    "options": [
+     "Ja",
+     "Nee",
+     "Weet ik niet"
+    ]
+   },
+   {
+    "id": "rating",
+    "q": "Beoordelingen in het kookboek per persoon of samen?",
+    "options": [
+     "Samen",
+     "Per persoon"
+    ]
+   }
+  ]
+ },
+ "18": {
+  "summary": "De voorbeeldproducten in het profiel vervangen door wat jullie echt kopen, met goede zoektermen.",
+  "setup": [
+   "Jij levert een lijst (mag rommelig: een bonnetjesfoto, een export of gewoon tekst).",
+   "Ik zet die om naar profile.yaml: zoektermen, categorieën, uitsluitwoorden, prioriteit.",
+   "Daarna één testrun en samen de treffers nalopen."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Profiel</div><div class=\"mk-row\"><span>Magere kwark</span><span class=\"mk-chip on\">vast · AH</span></div><div class=\"mk-row\"><span>Energiedrank</span><span class=\"mk-chip\">NL + DE</span></div><div class=\"mk-row\"><span>Kattenvoer</span><span class=\"mk-chip\">NL + DE</span></div><div class=\"mk-row mk-muted\"><span>Kipfilet, eieren, …</span><span>voorbeeld</span></div></div>",
+  "questions": [
+   {
+    "id": "bron",
+    "q": "Hoe lever je de lijst aan?",
+    "options": [
+     "Typ ik in de chat",
+     "Bonnetjes-foto's",
+     "AH-app export"
+    ]
+   }
+  ]
+ },
+ "19": {
+  "summary": "De drempels voor een Duitse rit afstemmen op wat de rit jullie echt kost.",
+  "setup": [
+   "Rit-kosten: afstand × stroom + een bedrag voor je tijd.",
+   "Drempel: minimaal voordeel na aftrek van de rit.",
+   "Eventueel per seizoen anders (zomer combineren met een uitje)."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Duitsland-drempels</div><div class=\"mk-row\"><span>Ritkosten</span><span>€ 12</span></div><div class=\"mk-row\"><span>Minimaal voordeel</span><span>€ 25</span></div><div class=\"mk-row mk-muted\"><span>Postcode</span><span>47533 (Kleve)</span></div></div>",
+  "questions": [
+   {
+    "id": "winkel",
+    "q": "Naar welke Duitse plaats rij je meestal?",
+    "options": [
+     "Kleve",
+     "Emmerich",
+     "Goch",
+     "Anders"
+    ]
+   },
+   {
+    "id": "drempel",
+    "q": "Vanaf welk voordeel vind je een rit de moeite waard?",
+    "options": [
+     "€ 15",
+     "€ 25",
+     "€ 40"
+    ]
+   }
+  ]
+ }
+}

@@ -236,6 +236,68 @@ ol.steps li{margin-bottom:6px}
   </div>
 </section>
 
+<style>
+.dback{display:inline-block;color:var(--leaf);font-weight:700;text-decoration:none;padding:8px 0;min-height:44px}
+:root[data-theme=dark] .dback{color:#9fe0bf}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.dgrid h2{font-size:clamp(28px,4vw,42px);margin:4px 0 10px}
+.dgrid h3{font-size:20px;margin:22px 0 8px}
+.dsum{font-size:18px;max-width:62ch}
+.dsetup{margin:0;padding-left:20px}
+.dsetup li{margin-bottom:6px}
+.qs{display:grid;gap:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px}
+.q p{margin:0 0 8px;font-weight:650}
+.q.done{border-color:var(--leaf)}
+.q input{width:100%;font:16px Archivo,sans-serif;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.mockwrap{position:sticky;top:16px}
+.mockwrap .cap{font-size:13px;color:var(--mute);margin:8px 0 0}
+.qbadge{font-size:12px;font-weight:700;color:var(--tom);margin-left:8px}
+.open-d{border:1px solid var(--leaf);color:var(--leaf);background:var(--bg);border-radius:8px;padding:8px 12px;font-weight:700;min-height:44px;margin-top:8px}
+:root[data-theme=dark] .open-d{color:#9fe0bf;border-color:#9fe0bf}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr}.mockwrap{position:static}}
+/* mockup-bouwstenen */
+.mk{background:light-dark(#fbfcfb,#1b221f);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line);display:grid;gap:8px;font-size:14px;max-width:380px}
+.mk-phone{max-width:300px;border-width:6px;border-color:light-dark(#222,#444);border-radius:28px}
+.mk-h{font-weight:800;font-stretch:112%;font-size:18px}
+.mk-sub{font-size:12px;color:var(--mute);font-weight:700;margin-top:4px}
+.mk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dotted var(--line)}
+.mk-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mk-row.mk-card{border-bottom:1px solid var(--line)}
+.mk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mk-chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--mute);white-space:nowrap}
+.mk-chip.on{background:color-mix(in srgb,var(--leaf) 18%,transparent);color:var(--leaf)}
+.mk-chip.warn{background:#fff1c2;color:#7a5a00}
+.mk-chip.bad{background:color-mix(in srgb,var(--tom) 16%,transparent);color:var(--tom)}
+.mk-btn{background:var(--leaf);color:#fff;border-radius:8px;padding:8px;text-align:center;font-weight:700}
+.mk-btn.sm{padding:2px 8px;font-size:12px}
+.mk-muted{color:var(--mute)}
+.mk-big{font-size:22px;font-weight:800;font-stretch:112%}
+.mk-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.mk-bar i{display:block;height:100%;background:var(--leaf)}
+.mk-bar i.warn{background:#d9a400}
+.mk-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.mk-tabs span{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--paper)}
+.mk-tabs span.on{background:var(--leaf);color:#fff}
+.mk-spark{display:flex;align-items:flex-end;gap:4px;height:40px}
+.mk-spark i{flex:1;background:var(--line);border-radius:3px 3px 0 0}
+.mk-spark i.on{background:var(--leaf)}
+.mk-weeks{display:flex;gap:4px;flex-wrap:wrap}
+.mk-weeks span{font-size:11px;padding:4px 6px;border-radius:6px;background:var(--paper);color:var(--mute)}
+.mk-weeks span.on{background:var(--leaf);color:#fff}
+.mk-weeks span.maybe{outline:2px dashed var(--leaf)}
+.mk-big-row{font-size:18px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.mk-big-row.done{opacity:.45;text-decoration:line-through}
+.mk-rank{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center}
+.mk-rank i{height:10px;border-radius:99px;background:var(--leaf)}
+</style>
+<section class="band view" id="v-idee" hidden aria-label="Uitwerking van een idee">
+  <div class="wrap">
+    <a class="dback" href="#ideeen">← Alle ideeën</a>
+    <div id="ddetail"></div>
+  </div>
+</section>
+
 <footer class="band" style="font-size:13px;color:var(--mute);padding-top:0"><div class="wrap" id="attrib">Aanbiedingen via <a href="https://www.prijsprofeet.nl" style="color:inherit">PrijsProfeet</a> · Duitsland via marktguru. Prijzen kunnen per filiaal afwijken. Voedingswaarden per portie zijn schattingen.</div></footer>
 
 <script>
@@ -297,9 +359,13 @@ let db = null, sample = true, weeks = [], cur = null, checks = new Set(), prefs 
 
 /* ---------- tabs ---------- */
 function showTab() {
-  const t = ['lijst','recepten','kookboek','ideeen'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'lijst';
+  const h = location.hash.slice(1);
+  const t = /^idee-\d+$/.test(h) ? 'idee' : ['lijst','recepten','kookboek','ideeen'].includes(h) ? h : 'lijst';
+  if (t === 'idee' && typeof renderDetail === 'function') renderDetail(+h.split('-')[1]);
   for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + t;
-  for (const a of document.querySelectorAll('.tabs a')) a.dataset.tab === t ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
+  const tt = t === 'idee' ? 'ideeen' : t;
+  for (const a of document.querySelectorAll('.tabs a')) a.dataset.tab === tt ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
+  if (t === 'idee') scrollTo(0, 0);
 }
 addEventListener('hashchange', showTab);
 
@@ -533,10 +599,11 @@ function ideaHTML(i) {
   const url = `https://github.com/${REPO.owner}/${REPO.repo}/issues/${i.number}`;
   return `<article class="idea" data-n="${esc(i.number)}" data-d="${esc(s.decision||'')}">
     <div>
-      <h3><a href="${esc(url)}" target="_blank" rel="noopener"><span class="inum">#${esc(i.number)}</span>${esc(i.title)}</a></h3>
+      <h3><a href="#idee-${esc(i.number)}"><span class="inum">#${esc(i.number)}</span>${esc(i.title)}</a>${openQ(i.number) ? `<span class="qbadge">${openQ(i.number)} vra${openQ(i.number)>1?'gen':'ag'} open</span>` : ''}</h3>
       <div class="chips">${i.labels.filter(l => l !== 'idee').map(l => `<span class="chip">${esc(l)}</span>`).join('')}</div>
       <p class="ibody ${long && !openBodies.has(i.number) ? 'clamp' : ''}">${esc(body)}</p>
       ${long ? `<button class="more" type="button" data-act="more">${openBodies.has(i.number) ? 'Minder' : 'Meer lezen'}</button>` : ''}
+      ${props[i.number] ? `<div><a class="open-d" href="#idee-${esc(i.number)}" style="display:inline-block;text-decoration:none">Uitwerking en mockup →</a></div>` : ''}
     </div>
     <div class="decide">
       <div class="seg" role="group" aria-label="Besluit">${Object.entries(DLABEL).map(([k,l]) => `<button type="button" data-act="decide" data-v="${k}" aria-pressed="${s.decision===k}">${l}</button>`).join('')}</div>
@@ -568,16 +635,73 @@ $('#v-ideeen').addEventListener('change', e => {
 $('#icopy').addEventListener('click', async () => {
   const line = k => issues.filter(i => ideas[i.number]?.decision === k).sort((a,b)=>(ideas[a.number].priority||9)-(ideas[b.number].priority||9))
     .map(i => `#${i.number} ${i.title}${ideas[i.number].priority?` (${PLABEL[ideas[i.number].priority]})`:''}${ideas[i.number].note?` – ${ideas[i.number].note}`:''}`);
-  const txt = ['OPPAKKEN', ...line('go'), '', 'LATER', ...line('later'), '', 'NEE', ...line('no')].join('\n');
+  const ansLines = issues.filter(i => Object.keys(ideas[i.number]?.answers||{}).length).map(i => `#${i.number}: ` + Object.entries(ideas[i.number].answers).map(([k,v]) => `${k}=${v}`).join('; '));
+  const txt = ['OPPAKKEN', ...line('go'), '', 'LATER', ...line('later'), '', 'NEE', ...line('no'), '', 'ANTWOORDEN', ...ansLines].join('\n');
   try { await navigator.clipboard.writeText(txt); $('#icopy').textContent = 'Gekopieerd'; } catch { $('#icopy').textContent = 'Kopiëren lukt niet'; }
   setTimeout(() => $('#icopy').textContent = 'Kopieer besluiten', 1800);
 });
 
+
+let props = {};
+const openQ = n => { const q = props[n]?.questions || []; const a = ideas[n]?.answers || {}; return q.filter(x => !a[x.id]).length; };
+function decideHTML(n) {
+  const s = ideas[n] || {};
+  return `<div class="decide" data-n="${esc(n)}">
+      <div class="seg" role="group" aria-label="Besluit">${Object.entries(DLABEL).map(([k,l]) => `<button type="button" data-act="decide" data-v="${k}" aria-pressed="${s.decision===k}">${l}</button>`).join('')}</div>
+      <div class="prio">Prioriteit ${[1,2,3].map(x => `<button class="pill" type="button" data-act="prio" data-v="${x}" aria-pressed="${s.priority===x}">${PLABEL[x]}</button>`).join('')}</div>
+      <textarea data-act="inote" rows="2" placeholder="Opmerking" aria-label="Opmerking">${esc(s.note||'')}</textarea>
+    </div>`;
+}
+function renderDetail(n) {
+  const i = issues.find(x => x.number === n), pr = props[n];
+  const box = $('#ddetail');
+  if (!i) { box.innerHTML = '<div class="empty">Dit idee bestaat niet (meer).</div>'; return; }
+  const ans = ideas[n]?.answers || {};
+  const url = `https://github.com/${REPO.owner}/${REPO.repo}/issues/${n}`;
+  box.innerHTML = `<div class="dgrid idea-d" data-n="${esc(n)}">
+    <div>
+      <div class="chips">${i.labels.filter(l => l !== 'idee').map(l => `<span class="chip">${esc(l)}</span>`).join('')}<a class="chip" href="${esc(url)}" target="_blank" rel="noopener">#${esc(n)} op GitHub</a></div>
+      <h2>${esc(i.title)}</h2>
+      ${pr ? `<p class="dsum">${esc(pr.summary)}</p>
+      <h3>Inrichting</h3><ul class="dsetup">${pr.setup.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>Vragen aan jou</h3>
+      <div class="qs">${pr.questions.map(q => `<div class="q ${ans[q.id] ? 'done' : ''}" data-q="${esc(q.id)}"><p>${esc(q.q)}</p>${q.options
+        ? `<div class="fb">${q.options.map(o => `<button class="pill" type="button" data-act="answer" data-v="${esc(o)}" aria-pressed="${ans[q.id]===o}">${esc(o)}</button>`).join('')}</div>`
+        : `<input type="text" data-act="answertext" value="${esc(ans[q.id]||'')}" placeholder="Jouw antwoord" aria-label="${esc(q.q)}">`}</div>`).join('')}</div>`
+      : `<p class="dsum">${esc(cleanBody(i.body))}</p><p class="small">Nog geen uitwerking. Vraag in de chat om dit idee uit te werken.</p>`}
+      <h3>Jouw besluit</h3>${decideHTML(n)}
+    </div>
+    <div class="mockwrap">${pr ? `<h3 style="margin-top:0">Mockup</h3>${pr.mock}<p class="cap">Schets met voorbeelddata; definitieve vormgeving volgt bij het bouwen.</p>` : ''}</div>
+  </div>`;
+}
+async function saveAnswer(n, qid, v) {
+  const answers = {...(ideas[n]?.answers || {})};
+  if (v) answers[qid] = v; else delete answers[qid];
+  await saveIdea(n, {answers});
+}
+$('#v-idee').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const n = +b.closest('[data-n]')?.dataset.n;
+  if (b.dataset.act === 'answer') { const qid = b.closest('.q').dataset.q; const cur = ideas[n]?.answers?.[qid]; saveAnswer(n, qid, cur === b.dataset.v ? null : b.dataset.v); renderDetail(n); renderIdeas(); }
+  if (b.dataset.act === 'decide') { const v = ideas[n]?.decision === b.dataset.v ? null : b.dataset.v; saveIdea(n, {decision:v}); renderDetail(n); renderIdeas(); }
+  if (b.dataset.act === 'prio') { const v = ideas[n]?.priority === +b.dataset.v ? null : +b.dataset.v; saveIdea(n, {priority:v}); renderDetail(n); renderIdeas(); }
+});
+$('#v-idee').addEventListener('change', e => {
+  const n = +e.target.closest('[data-n]')?.dataset.n;
+  if (e.target.dataset.act === 'answertext') { saveAnswer(n, e.target.closest('.q').dataset.q, e.target.value.trim()); e.target.closest('.q').classList.toggle('done', !!e.target.value.trim()); renderIdeas(); }
+  if (e.target.dataset.act === 'inote') saveIdea(n, {note:e.target.value.trim()});
+});
+async function loadProps() {
+  try { const r = await fetch('proposals.json', {cache:'no-cache'}); if (r.ok) { props = await r.json(); renderIdeas(); const h = location.hash.slice(1); if (/^idee-\d+$/.test(h)) renderDetail(+h.split('-')[1]); } }
+  catch (e) { console.warn(e); }
+}
+
 async function loadIdeas() {
+  loadProps();
   renderIdeas();
   $('#isrc').textContent = 'Momentopname van de issues. Live laden via GitHub…';
   try {
-    if (db) { const snap = await db.collection('ideas').get(); for (const d of snap.docs) ideas[+d.id] = d.data(); renderIdeas(); }
+    if (db) { const snap = await db.collection('ideas').get(); for (const d of snap.docs) ideas[+d.id] = d.data(); renderIdeas(); const h = location.hash.slice(1); if (/^idee-\d+$/.test(h)) renderDetail(+h.split('-')[1]); }
   } catch (e) { console.warn(e); }
   try {
     const mcp = await window.claude?.use?.('mcp');
@@ -585,7 +709,7 @@ async function loadIdeas() {
     mcp.watchTool('Github', 'list_issues', {...REPO, state:'OPEN', perPage:100, fields:['number','title','body','labels']}, ev => {
       if (ev.type === 'data') {
         const got = parseIssues(ev.result?.payload);
-        if (got && got.length) { issues = got; live = true; renderIdeas(); }
+        if (got && got.length) { issues = got; live = true; renderIdeas(); const h = location.hash.slice(1); if (/^idee-\d+$/.test(h)) renderDetail(+h.split('-')[1]); }
         const t = ev.result?.cache?.storedAt;
         $('#isrc').textContent = 'Live uit GitHub' + (t ? ', bijgewerkt ' + new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}) : '') + '. Klik een titel om het issue te openen.';
       } else if (ev.type === 'error') {
