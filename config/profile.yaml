@@ -13,12 +13,11 @@ stores:
     - lidl
     - aldi
     - plus
-  max_stores_per_week: 2        # meer winkels is zelden de moeite waard
   de:
     enabled: true
     zip: "47533"                # Kleve; alternatief 46446 (Emmerich)
     retailers: [REWE, Kaufland]
-    min_discount_pct: 40        # alleen echte mega deals
+    min_discount_pct: 25        # alleen merken uit `de` zoektermen; die worden per tray/doos ingeslagen
     min_trip_saving_eur: 25     # onder dit totaal: niet rijden
     trip_cost_eur: 12           # tijd + stroom, ruwe schatting heen en terug
 
@@ -35,6 +34,7 @@ shopping:
   min_discount_pct_nonstaple: 35  # niet-basisproducten alleen bij flinke korting
   stockpile_ok:                   # houdbaar: mag je bij een goede deal inslaan
     - kattenvoer
+    - energiedrank
     - koffie
     - wasmiddel
     - tonijn
@@ -42,18 +42,23 @@ shopping:
 
 # Basisproducten. name = jouw naam; nl/de = zoektermen (lowercase, deelstring-match).
 # priority: 1 = koop ik elke week, 2 = regelmatig, 3 = af en toe
+# store: vaste winkel (alleen acties van die keten tellen). always: altijd op de lijst, ook zonder actie.
+# de: alleen invullen voor producten waarvoor je naar Duitsland zou rijden.
 staples:
-  - {name: Kipfilet,        nl: [kipfilet, kippenborst],        de: [hähnchenbrust],     priority: 1}
-  - {name: Magere kwark,    nl: [magere kwark, kwark],          de: [magerquark, quark], priority: 1}
-  - {name: Skyr,            nl: [skyr],                         de: [skyr],              priority: 1}
-  - {name: Eieren,          nl: [eieren],                       de: [eier],              priority: 1}
-  - {name: Rundergehakt,    nl: [rundergehakt, mager gehakt],   de: [rinderhack],        priority: 2}
-  - {name: Tonijn,          nl: [tonijn],                       de: [thunfisch],         priority: 2}
-  - {name: Havermout,       nl: [havermout],                    de: [haferflocken],      priority: 2}
-  - {name: Rijst,           nl: [rijst],                        de: [reis],              priority: 2}
-  - {name: Diepvriesgroente, nl: [diepvries groente, roerbakgroente, broccoli], de: [tiefkühlgemüse, brokkoli], priority: 2}
-  - {name: Koffie,          nl: [koffiebonen, koffie],          de: [kaffee],            priority: 2}
-  - {name: Kattenvoer,      nl: [kattenvoer, felix, whiskas, sheba], de: [katzenfutter, felix, whiskas, sheba], priority: 1}
-  - {name: Wasmiddel,       nl: [wasmiddel],                    de: [waschmittel],       priority: 3}
+  - name: Magere kwark
+    product: Zaanse Hoeve magere kwark 500 g
+    nl: [zaanse hoeve magere kwark]
+    store: albert_heijn
+    always: true
+    weekly_qty: 14              # 2 bakken per dag (voor 2 personen)
+    priority: 1
+  - {name: Energiedrank, nl: [red bull, monster energy], de: [red bull, monster energy], priority: 2}
+  - {name: Kattenvoer, nl: [active fit], de: [active fit], priority: 1}
+  # --- Hieronder nog voorbeelden: vervangen zodra de productlijst er is ---
+  - {name: Kipfilet,        nl: [kipfilet, kippenborst],        priority: 1}
+  - {name: Eieren,          nl: [eieren],                       priority: 1}
+  - {name: Rundergehakt,    nl: [rundergehakt, mager gehakt],   priority: 2}
+  - {name: Havermout,       nl: [havermout],                    priority: 2}
+  - {name: Diepvriesgroente, nl: [roerbakgroente, diepvries broccoli], priority: 2}
 
 excluded_brands: []

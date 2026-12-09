@@ -10,7 +10,8 @@ Controleer eerst of `candidates.week` gelijk is aan de huidige ISO-week (maandag
 
 ## Regels voor de lijst
 - Producten met `verdict: never` gaan eruit. Producten met `verdict: always` komen erin als ze in de aanbieding zijn; anders komen ze onder `regular`.
-- Kies maximaal `max_stores_per_week` winkels (uit profile). Kies de combinatie met het meeste voordeel op basisproducten met prioriteit 1 en 2. Een winkel die er maar één klein voordeel bij levert, valt af; het product komt dan bij de winkel die je wel bezoekt of onder `regular`.
+- Er is geen maximum aantal winkels. Zet elk basisproduct bij de winkel met de laagste effectieve prijs deze week.
+- `fixed_items` staan ALTIJD op de lijst, bij hun vaste `store` en met `weekly_qty` als `qty_advice` (bijv. "14 bakken: 2 per dag"). Met een `offer` gebruik je die prijs en mechaniek en reken je het voordeel over het hele aantal uit. Zonder `offer` laat je `price` leeg en zet je `mechanism` op "geen actie". Een basisproduct met een vaste `store` nooit bij een andere winkel zetten.
 - Vergelijk op eenheidsprijs (`unit_price`), niet op kortingspercentage. Let op `multi_qty`/`multi_price`: geef in `qty_advice` aan hoeveel je moet kopen om het voordeel te krijgen. Inslaan alleen voor producten in `shopping.stockpile_ok`.
 - `loyalty_price` geldt alleen met Lidl Plus/bonuskaart: vermeld het in `mechanism` en zet `loyalty: true`.
 - Doel: eiwitrijk, weinig ultra-bewerkt. Neem uit `other_deals` hooguit 5 extra's op in `extras`, alleen als ze bij dat doel of het huishouden passen.
@@ -18,7 +19,7 @@ Controleer eerst of `candidates.week` gelijk is aan de huidige ISO-week (maandag
 - Verzin geen prijzen of producten: gebruik alleen wat in candidates.json staat. Rond bedragen af op centen.
 
 ## Duitsland
-Gebruik `germany.mega_deals` en `germany.trip`. Schat het realistische voordeel: per stuk, maal een redelijk aantal bij houdbare producten. Zet `verdict`:
+Tim rijdt alleen naar Duitsland voor Red Bull, Monster of Active Fit kattenvoer. Gebruik `germany.mega_deals` en `germany.trip`. Vergelijk met dezelfde producten in de NL-acties van deze week: is NL even goedkoop, dan is rijden niet nodig. Reken per tray (24 blikjes) of per doos, inclusief statiegeld (DE €0,25 per blik, NL €0,15), en schat het voordeel over de hoeveelheid die je zou inslaan. Zet `verdict`:
 - `go` als (voordeel − trip_cost_eur) ≥ threshold_eur
 - `skip` als er deals zijn maar dat niet gehaald wordt
 - `none` als er geen mega deals zijn

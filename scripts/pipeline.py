@@ -54,6 +54,8 @@ def compile_terms(terms: list[str]) -> re.Pattern | None:
 def match_staple(o: dict, staples: list[dict], lang: str):
     hay = norm_text(f"{o.get('name')} {o.get('brand') or ''}")
     for s in staples:
+        if lang == "nl" and s.get("store") and s["store"] != o.get("chain"):
+            continue  # vaste winkel: acties elders tellen niet
         pat = s.get(f"_re_{lang}")
         if pat and pat.search(hay):
             return s
@@ -146,14 +148,18 @@ def main() -> int:
         "est_saving_single_units_eur": est,
         "trip_cost_eur": de_cfg.get("trip_cost_eur"),
         "threshold_eur": de_cfg.get("min_trip_saving_eur"),
-        "note": "Besparing per stuk; bij inslaan (houdbaar) vermenigvuldigen met aantal.",
+        "note": "Besparing per stuk; bij inslaan (tray/doos) vermenigvuldigen met aantal. Duits blikjesstatiegeld is €0,25 (NL €0,15).",
     }
 
     candidates = {
         "week": f"{start.isocalendar().year}-W{start.isocalendar().week:02d}",
         "window": health["window"],
         "chains": {c: CHAIN_LABEL.get(c, c) for c in p["stores"]["nl"]},
-        "max_stores_per_week": p["stores"].get("max_stores_per_week", 2),
+        "fixed_items": [
+            {"name": s["name"], "product": s.get("product", s["name"]), "store": s.get("store"),
+             "weekly_qty": s.get("weekly_qty"), "offer": (staple_hits.get(s["name"]) or [None])[0]}
+            for s in staples if s.get("always")
+        ],
         "health": {k: health[k] for k in ("ok", "chains", "degraded")},
         "staples_on_offer": staple_hits,
         "staples_not_on_offer": sorted(s["name"] for s in staples if s["name"] not in staple_hits),
