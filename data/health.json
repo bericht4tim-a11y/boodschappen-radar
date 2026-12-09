@@ -1,0 +1,18 @@
+{
+ "generated_at": "2026-12-09T19:25:50+00:00",
+ "window": [
+  "2026-12-07",
+  "2026-12-13"
+ ],
+ "chains": {
+  "albert_heijn": 3437,
+  "jumbo": 2072,
+  "lidl": 144,
+  "aldi": 202,
+  "plus": 1893
+ },
+ "errors": {},
+ "de_errors": 0,
+ "ok": true,
+ "degraded": []
+}
