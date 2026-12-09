@@ -3,7 +3,7 @@
 # Alles onder `staples` is een STARTVOORBEELD: vervang dit door je eigen productlijst.
 
 household:
-  persons: 1
+  persons: 2
   pets: [kat]
 
 stores:
