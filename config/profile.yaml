@@ -27,7 +27,7 @@ goals:
   # Overige kansen (buiten je basisproducten) alleen uit deze PrijsProfeet-categorieën:
   deal_categories: [vlees, vis, zuivel-eieren, kaas, groente-fruit, vega, pasta-rijst-wereldkeuken, ontbijt, soepen-conserven-sauzen]
   # deelstring-match op de productnaam (let op: "ijs" zou ook "rijst" raken)
-  avoid_keywords: [chips, snoep, koek, choco, karamel, roomijs, ijssalon, gevulde, gerecht, pastagerecht, maaltijd, knorr, worst, saus, dressing, toetje, dessert, pudding, mousse, zoutjes, dip, partymix, kruidenmix, pepermunt, noodle, woksaus, cake, wafel]
+  avoid_keywords: [chips, snoep, koek, choco, karamel, roomijs, ijssalon, gevulde, gerecht, pastagerecht, maaltijd, knorr, worst, saus, dressing, toetje, dessert, pudding, mousse, zoutjes, dip, partymix, kruidenmix, pepermunt, noodle, woksaus, cake, wafel, bakmix, flavour]
 
 shopping:
   min_discount_pct_nonstaple: 35  # niet-basisproducten alleen bij flinke korting
