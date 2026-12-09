@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "15 5 * * 1"   # maandag 06:15 NL-wintertijd (07:15 zomertijd)
   workflow_dispatch:        # handmatig starten via Actions → Run workflow
+  push:                     # opnieuw draaien na een wijziging aan profiel of code
+    branches: [main]
+    paths: ["config/**", "scripts/**", ".github/workflows/**"]
 
 permissions:
   contents: write
