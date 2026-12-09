@@ -24,6 +24,10 @@ nl_rows = {
                      pp("ah3", "albert_heijn", "Zaanse Hoeve Magere kwark 500 g", 1.19, 1.59, up=2.38)]
                     + [pp(f"ahx{i}", "albert_heijn", f"Product {i}", 2, 3) for i in range(25)],
     "jumbo": [pp("j1", "jumbo", "Jumbo Kipfilet 500g", 4.2, 5.99, cat="vlees", up=8.4),
+              pp("j3", "jumbo", "Knorr Pastagerecht Kipfilet Romana", 2.5, 4.99, cat="pasta-rijst-wereldkeuken", up=9.29),
+              pp("j4", "jumbo", "Jumbo Gevulde Eieren Pittig", 2.0, 2.99, cat="zuivel-eieren"),
+              pp("j5", "jumbo", "Pampers Night Pants", 9.49, 24.99, cat="baby-kind"),
+              pp("j6", "jumbo", "Jumbo Kipfilet 3 stuks", 6.55, 7.53, cat="vlees", up=2.18, unit="stuk"),
               pp("j2", "jumbo", "Active Fit kattenvoer 12x85g", 4.5, 7.99, cat="huisdier",
                  multi_buy_quantity=2, multi_buy_price=9.0, promotion_type="multi_buy")]
              + [pp(f"jx{i}", "jumbo", f"Product {i}", 2, 3) for i in range(25)],
@@ -48,8 +52,12 @@ subprocess.run([sys.executable, str(ROOT / "scripts" / "pipeline.py")], check=Tr
 c = json.loads((TMP / "candidates.json").read_text())
 
 assert c["week"] == "2026-W51", c["week"]
-assert [o["id"] for o in c["staples_on_offer"]["Kipfilet"]] == ["j1", "ah1"], "eenheidsprijs-sortering"
+assert [o["id"] for o in c["staples_on_offer"]["Kipfilet"]][:2] == ["j1", "ah1"], "eenheidsprijs-sortering"
 assert "ah2" not in json.dumps(c), "chips moet eruit"
+assert "j3" not in json.dumps(c) and "j4" not in json.dumps(c), "valse treffers"
+assert "j5" not in json.dumps(c), "Pampers hoort niet bij de kansen"
+assert [o["id"] for o in c["staples_on_offer"]["Kipfilet"]][-1] == "j6", "per-stuk achteraan"
+assert (TMP / "offers-index.json").exists()
 assert c["staples_on_offer"]["Kattenvoer"][0]["mechanism"] == "2 voor €9,00"
 assert c["staples_on_offer"]["Energiedrank"][0]["loyalty_program"] == "Lidl Plus"
 assert [o["id"] for o in c["staples_on_offer"]["Magere kwark"]] == ["ah3"], "Lidl-kwark mag niet meetellen"

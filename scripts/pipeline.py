@@ -56,6 +56,10 @@ def match_staple(o: dict, staples: list[dict], lang: str):
     for s in staples:
         if lang == "nl" and s.get("store") and s["store"] != o.get("chain"):
             continue  # vaste winkel: acties elders tellen niet
+        if lang == "nl" and s.get("categories") and o.get("category") not in s["categories"]:
+            continue
+        if any(x.lower() in hay for x in s.get("exclude", [])):
+            continue
         pat = s.get(f"_re_{lang}")
         if pat and pat.search(hay):
             return s
@@ -86,7 +90,7 @@ def main() -> int:
     for s in staples:
         s["_re_nl"] = compile_terms(s.get("nl", []))
         s["_re_de"] = compile_terms(s.get("de", []))
-    avoid_cat = set(p["goals"].get("avoid_unified_categories", []))
+    deal_cats = set(p["goals"].get("deal_categories", []))
     avoid_kw = compile_terms(p["goals"].get("avoid_keywords", []))
     excluded_brands = {b.lower() for b in p.get("excluded_brands", [])}
     stockpile = {s.lower() for s in p["shopping"].get("stockpile_ok", [])}
@@ -102,6 +106,7 @@ def main() -> int:
     for chain in p["stores"]["nl"]:
         rows = [o for o in nl["chains"].get(chain, []) if in_window(o, start, end)]
         health["chains"][chain] = len(rows)
+    health["de_hits"] = {c: len(v) for c, v in de.get("chains", {}).items()}
     health["ok"] = all(n >= MIN_OFFERS_PER_CHAIN for n in health["chains"].values())
     health["degraded"] = [c for c, n in health["chains"].items() if n < MIN_OFFERS_PER_CHAIN]
 
@@ -116,7 +121,7 @@ def main() -> int:
                 continue
             st = match_staple(o, staples, "nl")
             hay = norm_text(o["name"])
-            if not st and (o.get("category") in avoid_cat or (avoid_kw and avoid_kw.search(hay))):
+            if not st and ((deal_cats and o.get("category") not in deal_cats) or (avoid_kw and avoid_kw.search(hay))):
                 continue
             if st:
                 per_staple[st["name"]].append(slim(o, staple=st["name"], priority=st.get("priority"),
@@ -126,8 +131,11 @@ def main() -> int:
 
     staple_hits = {}
     for name, offers in per_staple.items():
-        # goedkoopste eenheidsprijs eerst, daarna score
-        offers.sort(key=lambda x: (x.get("unit_price") or 9e9, -x["score"]))
+        # alleen eenheidsprijzen in dezelfde eenheid vergelijken (kg met kg, stuk met stuk)
+        units = [o.get("unit") for o in offers if o.get("unit_price")]
+        main = max(set(units), key=lambda u: (u in ("kg", "L"), units.count(u))) if units else None
+        offers.sort(key=lambda x: (x.get("unit") != main or not x.get("unit_price"),
+                                   x.get("unit_price") or 9e9, -x["score"]))
         staple_hits[name] = offers[:TOP_PER_STAPLE]
     extra_hits = {c: sorted(v, key=lambda x: -x["score"])[:TOP_NONSTAPLE_PER_CHAIN] for c, v in extras.items()}
 
@@ -170,6 +178,12 @@ def main() -> int:
 
     data = DATA
     (data / "candidates.json").write_text(json.dumps(candidates, ensure_ascii=False, indent=1))
+    # compacte index van alle acties deze week, om zoektermen op af te stemmen
+    index = [[c, o.get("name"), o.get("brand"), o.get("category"), o.get("price"), o.get("mechanism")]
+             for c, rows in nl["chains"].items() for o in rows if in_window(o, start, end)]
+    index += [[c, o.get("name"), o.get("brand"), o.get("category"), o.get("price"), o.get("mechanism")]
+              for c, rows in de.get("chains", {}).items() for o in rows]
+    (data / "offers-index.json").write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in index) + "\n]\n")
     (data / "health.json").write_text(json.dumps(health, ensure_ascii=False, indent=1))
     (data / "weeks").mkdir(exist_ok=True)
     (data / "weeks" / f"{candidates['week']}.json").write_text(json.dumps(candidates, ensure_ascii=False))
