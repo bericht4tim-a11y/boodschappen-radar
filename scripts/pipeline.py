@@ -137,7 +137,15 @@ def main() -> int:
         offers.sort(key=lambda x: (x.get("unit") != main or not x.get("unit_price"),
                                    x.get("unit_price") or 9e9, -x["score"]))
         staple_hits[name] = offers[:TOP_PER_STAPLE]
-    extra_hits = {c: sorted(v, key=lambda x: -x["score"])[:TOP_NONSTAPLE_PER_CHAIN] for c, v in extras.items()}
+    def top_extras(rows):
+        out, per_brand = [], defaultdict(int)
+        for o in sorted(rows, key=lambda x: -x["score"]):
+            b = (o.get("brand") or o["name"].split()[0]).lower()
+            if per_brand[b] < 2:  # max 2 per merk, anders vult één actie de hele lijst
+                per_brand[b] += 1
+                out.append(o)
+        return out[:TOP_NONSTAPLE_PER_CHAIN]
+    extra_hits = {c: top_extras(v) for c, v in extras.items()}
 
     # ---------- DE mega deals ----------
     de_cfg = p["stores"].get("de", {})

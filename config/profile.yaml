@@ -26,7 +26,7 @@ goals:
   prefer_protein_per_euro: true
   # Overige kansen (buiten je basisproducten) alleen uit deze PrijsProfeet-categorieën:
   deal_categories: [vlees, vis, zuivel-eieren, kaas, groente-fruit, vega, pasta-rijst-wereldkeuken, ontbijt, soepen-conserven-sauzen]
-  avoid_keywords: [chips, snoep, koek, chocolade, ijs, gevulde, gerecht, pastagerecht, maaltijd, knorr, worst, saus, dressing, toetje, dessert, pudding]
+  avoid_keywords: [chips, snoep, koek, chocolade, ijs, gevulde, gerecht, pastagerecht, maaltijd, knorr, worst, saus, dressing, toetje, dessert, pudding, mousse, zoutjes, dip, partymix, kruidenmix]
 
 shopping:
   min_discount_pct_nonstaple: 35  # niet-basisproducten alleen bij flinke korting
@@ -54,7 +54,7 @@ staples:
   - {name: Kattenvoer, nl: [active fit], de: [active fit], priority: 1}
   # --- Hieronder nog voorbeelden: vervangen zodra de productlijst er is ---
   # categories: alleen treffers uit deze categorieën; exclude: woorden die een treffer ongeldig maken
-  - {name: Kipfilet, nl: [kipfilet, kippenborst], categories: [vlees], exclude: [plant, vega, gerecht, salade, beleg, gerookt, knorr], priority: 1}
+  - {name: Kipfilet, nl: [kipfilet, kippenborst], categories: [vlees], exclude: [plant, vega, gerecht, salade, beleg, gerookt, knorr, burger, schnitzel, krokant, gepaneerd, cordon, " of ham", nuggets, spies], priority: 1}
   - {name: Eieren, nl: [eieren, scharreleieren, vrije uitloop eieren], categories: [zuivel-eieren], exclude: [gevulde, salade, chocolade, paas], priority: 1}
   - {name: Rundergehakt, nl: [rundergehakt, mager gehakt], categories: [vlees], exclude: [ballen, burger], priority: 2}
   - {name: Havermout, nl: [havermout], exclude: [pap, overnight, drink, reep, koek, cookie], priority: 2}
