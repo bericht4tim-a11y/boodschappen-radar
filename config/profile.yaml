@@ -29,6 +29,12 @@ goals:
   # deelstring-match op de productnaam (let op: "ijs" zou ook "rijst" raken)
   avoid_keywords: [chips, snoep, koek, choco, karamel, roomijs, ijssalon, gevulde, gerecht, pastagerecht, maaltijd, knorr, worst, saus, dressing, toetje, dessert, pudding, mousse, zoutjes, dip, partymix, kruidenmix, pepermunt, noodle, woksaus, cake, wafel, bakmix, flavour]
 
+planning:
+  dinners_per_week: 5        # avonden dat er gekookt wordt
+  lunch: meal_prep           # 1 meal-prep-recept voor de werkdagen (ma–vr), voor 2 personen
+  meal_prep_day: zo          # wanneer de lunchbakjes gemaakt worden
+  early_in_week: [kip, vis]  # kort houdbaar: vroeg in de week plannen
+
 shopping:
   min_discount_pct_nonstaple: 35  # niet-basisproducten alleen bij flinke korting
   stockpile_ok:                   # houdbaar: mag je bij een goede deal inslaan

@@ -154,8 +154,27 @@ ol.steps li{margin-bottom:6px}
 .tools input{font:16px Archivo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-height:44px;flex:1 1 220px;background:var(--bg);color:var(--ink)}
 .intro{max-width:70ch;margin:0 0 18px;color:var(--mute)}
 </style>
+<style>
+.wp{margin-bottom:28px}
+.wp h2{font-size:28px;margin-bottom:4px}
+.wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.wday{border:1px solid var(--line);border-top:5px solid var(--leaf);border-radius:10px;padding:10px;display:grid;gap:6px;align-content:start;background:var(--bg)}
+.wday.off{border-top-color:var(--line);background:var(--paper)}
+.wday.today{outline:3px solid var(--tom);outline-offset:1px}
+.wday .dn{font-weight:800;font-stretch:112%;font-size:16px}
+.wday .dd{font-size:12px;color:var(--mute)}
+.wslot label{display:block;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:2px}
+.wslot select{width:100%;font:14px Archivo,sans-serif;border:1px solid var(--line);border-radius:6px;padding:6px 4px;background:var(--bg);color:var(--ink);min-height:40px}
+.wprep{font-size:12px;font-weight:700;color:var(--leaf)}
+.wskip{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.wskip span{color:var(--mute);margin-right:4px}
+.planned{font-size:12px;font-weight:700;color:var(--leaf);align-self:flex-start}
+:root[data-theme=dark] .wprep,:root[data-theme=dark] .planned{color:#9fe0bf}
+@media(max-width:900px){.wdays{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
 <section class="band view" id="v-recepten" hidden aria-label="Recepten van deze week">
   <div class="wrap">
+    <div id="wplan"></div>
     <p class="intro" id="rintro">Recepten bij de aanbiedingen van deze week. Beoordeel ze nadat je ze gekookt hebt: favorieten komen terug, “nooit meer” niet.</p>
     <div class="cards" id="rcards"></div>
   </div>
@@ -399,10 +418,22 @@ const SAMPLE = {week:'voorbeeld', window:['2026-12-14','2026-12-20'], total_savi
      uses_offers:['Eieren (Lidl)'],
      ingredients:[{name:'Eieren',qty:'6 stuks'},{name:'Tomatenblokjes',qty:'1 blik',home:true},{name:'Paprika',qty:'1'},{name:'Feta light',qty:'75 g'}],
      steps:['Bak paprika zacht, voeg tomaat en kruiden toe.','Maak kuiltjes en breek de eieren erin.','Deksel erop, 6–8 min op laag vuur.','Feta erover verkruimelen.']},
-    {id:'kwark-ontbijtbowl',title:'Kwark-ontbijtbowl',servings:1,time_min:3,kcal_pp:330,protein_pp:38,tags:['ontbijt','dagelijks'],
-     uses_offers:['Magere kwark (AH)'],
-     ingredients:[{name:'Zaanse Hoeve magere kwark',qty:'½ bak (250 g)'},{name:'Havermout',qty:'40 g',home:true},{name:'Blauwe bessen (diepvries)',qty:'75 g'}],
-     steps:['Kwark in een kom, havermout en bessen erover.']}]};
+    {id:'zalm-oven-sperzie',title:'Zalm uit de oven met sperziebonen',servings:2,time_min:25,kcal_pp:520,protein_pp:40,tags:['oven','vis'],
+     uses_offers:['Sperziebonen diepvries (voorraad)'],
+     ingredients:[{name:'Zalmfilet',qty:'2 stuks'},{name:'Sperziebonen (diepvries)',qty:'400 g',home:true},{name:'Krieltjes',qty:'500 g'},{name:'Citroen',qty:'1'}],
+     steps:['Oven op 200 °C.','Krieltjes 10 min voorbakken.','Zalm en sperziebonen erbij, 12 min.','Citroen erover.']},
+    {id:'kip-quinoa-lunchbakjes',title:'Kip-quinoa lunchbakjes',servings:10,time_min:40,kcal_pp:450,protein_pp:42,tags:['meal prep','lunch'],meal:'lunch',
+     uses_offers:['Kipfilet (AH)'],
+     ingredients:[{name:'Kipfilet',qty:'1 kg'},{name:'Quinoa',qty:'500 g'},{name:'Roerbakgroente',qty:'800 g',home:true},{name:'Feta light',qty:'150 g'}],
+     steps:['Zondag maken, voor de lunches van volgende week.','Quinoa koken.','Kip in blokjes kruiden en bakken.','Groente roerbakken.','Verdelen over 10 bakjes, feta erover; 6 in de koelkast (ma–wo), 4 in de vriezer (do–vr).']}],
+  plan:[
+    {date:'2026-12-14',diner:'kip-teriyaki-roerbak',lunch:'pasta-tonijn-lunch',lunch_title:'Pasta-tonijnsalade (vorige week)'},
+    {date:'2026-12-15',diner:'zalm-oven-sperzie',lunch:'pasta-tonijn-lunch',lunch_title:'Pasta-tonijnsalade (vorige week)'},
+    {date:'2026-12-16',diner:null,diner_note:'vrij',lunch:'pasta-tonijn-lunch',lunch_title:'Pasta-tonijnsalade (vorige week)'},
+    {date:'2026-12-17',diner:'shakshuka-feta',lunch:'pasta-tonijn-lunch',lunch_title:'Pasta-tonijnsalade (vorige week)'},
+    {date:'2026-12-18',diner:'magere-chili',lunch:'pasta-tonijn-lunch',lunch_title:'Pasta-tonijnsalade (vorige week)'},
+    {date:'2026-12-19',diner:null,diner_note:'uit eten',lunch:null},
+    {date:'2026-12-20',diner:'magere-chili',diner_note:'restje',lunch:null,prep:'kip-quinoa-lunchbakjes'}]};
 
 const SAMPLE_BOOK = {
   'magere-chili':{title:'Magere chili con carne',servings:4,time_min:40,kcal_pp:480,protein_pp:41,tags:['meal prep'],score:5,verdict:'favorite',note:'Dubbele portie maken, ideaal voor lunch.',cooked_weeks:['2026-W48','2026-W50'],ingredients:SAMPLE.recipes[1].ingredients,steps:SAMPLE.recipes[1].steps},
@@ -458,6 +489,7 @@ function render(w) {
   const ex = w.extras || [];
   $('#exBox').innerHTML = `<h3>Andere kansen</h3>` + (ex.length ? `<ul class="de">${ex.map(e=>`<li><span><b>${esc(e.label||e.chain)}</b> ${esc(e.name)}</span><span class="num">${esc(eur(e.price))}</span>${e.reason?`<small>${esc(e.reason)}</small>`:''}</li>`).join('')}</ul>` : '<p class="small">Geen extra kansen buiten je lijst.</p>');
   renderPrefSum();
+  renderPlan();
   renderRecipes();
 }
 
@@ -485,11 +517,13 @@ function renderPrefSum() {
 }
 
 /* ---------- recepten ---------- */
-function cardHTML(r, id, rated, ctx) {
+function r_isLunch(id) { const r = (cur?.recipes || []).find(x => (x.id || slug(x.title)) === id); return !!r && (r.meal === 'lunch' || (r.tags||[]).includes('lunch')); }
+function cardHTML(r, id, rated, ctx, plannedDays) {
   const v = rated?.verdict, score = rated?.score || 0;
   const cooked = (rated?.cooked_weeks || []).includes(cur?.week);
   return `<article class="card ${v==='favorite'?'fav':''} ${v==='never'?'never':''}" data-rid="${esc(id)}" data-ctx="${ctx}">
     ${r.from_cookbook||v==='favorite'?`<span class="badge">${v==='favorite'?'Favoriet':'Uit je kookboek'}</span>`:''}
+    ${plannedDays && plannedDays.length ? `<span class="planned">Gepland: ${esc(plannedDays.join(', '))}</span>` : ''}
     <h3>${esc(r.title)}</h3>
     <div class="facts"><span><b>${esc(r.time_min??'–')}</b> min</span><span><b>${esc(r.servings??2)}</b> porties</span>${r.kcal_pp?`<span><b>${esc(r.kcal_pp)}</b> kcal p.p.</span>`:''}${r.protein_pp?`<span><b>${esc(r.protein_pp)} g</b> eiwit p.p.</span>`:''}</div>
     ${(r.uses_offers||[]).length?`<div class="small">Aanbieding: ${esc(r.uses_offers.join(', '))}</div>`:''}
@@ -506,10 +540,95 @@ function cardHTML(r, id, rated, ctx) {
   </article>`;
 }
 
+
+/* ---------- weekplan ---------- */
+const DAYS = ['ma','di','wo','do','vr','za','zo'];
+const OFF = {vrij:'Vrij', restje:'Restjes', 'uit eten':'Uit eten'};
+let planOver = {}, skipNext = {week:null, days:[]};
+const isoDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays = (s, n) => { const [y,m,d] = s.split('-').map(Number); return isoDate(new Date(y, m-1, d+n)); };
+function nextWeekId(w) { // "2026-W51" -> volgende ISO-week op basis van window
+  const start = cur?.window?.[0]; if (!start) return null;
+  const [y,m,d] = addDays(start, 7).split('-').map(Number); const dt = new Date(Date.UTC(y, m-1, d));
+  const day = dt.getUTCDay() || 7; dt.setUTCDate(dt.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+  return `${dt.getUTCFullYear()}-W${String(Math.ceil(((dt - y0) / 864e5 + 1) / 7)).padStart(2,'0')}`;
+}
+function effPlan() {
+  const base = cur?.plan || [], start = cur?.window?.[0];
+  if (!start) return [];
+  return DAYS.map((_, i) => {
+    const date = addDays(start, i), b = base.find(x => x.date === date) || {date}, o = planOver[date] || {};
+    return {...b, ...o, date};
+  });
+}
+function recipeTitle(id) { const r = (cur?.recipes || []).find(x => (x.id || slug(x.title)) === id); return r ? r.title : null; }
+function slotSelect(date, slot, val, note, lunchTitle) {
+  const rs = (cur?.recipes || []).filter(r => slot === 'lunch' ? r.meal === 'lunch' || (r.tags||[]).includes('lunch') : r.meal !== 'lunch');
+  const v = val || (note ? 'off:' + note : '');
+  const extra = val && !rs.some(r => (r.id || slug(r.title)) === val) ? `<option value="${esc(val)}" selected>${esc(lunchTitle || val)}</option>` : '';
+  return `<select data-date="${esc(date)}" data-slot="${slot}" aria-label="${slot === 'lunch' ? 'Lunch' : 'Diner'} ${esc(date)}">
+    <option value="" ${!v ? 'selected' : ''}>—</option>
+    ${extra}
+    ${rs.map(r => { const id = r.id || slug(r.title); return `<option value="${esc(id)}" ${v === id ? 'selected' : ''}>${esc(r.title)}</option>`; }).join('')}
+    ${slot === 'diner' ? Object.entries(OFF).map(([k,l]) => `<option value="off:${esc(k)}" ${v === 'off:' + k ? 'selected' : ''}>${l}</option>`).join('') : ''}
+  </select>`;
+}
+function renderPlan() {
+  const plan = effPlan(), box = $('#wplan');
+  if (!plan.length || !(cur?.recipes || []).length) { box.innerHTML = ''; return; }
+  const today = isoDate(new Date()), nw = nextWeekId();
+  const sk = skipNext.week === nw ? skipNext.days : [];
+  box.innerHTML = `<div class="wp"><h2>Weekplan</h2><p class="small" style="margin:0">Wijzig een dag met de keuzelijst; de wekelijkse taak plant volgende week opnieuw.</p>
+    <div class="wdays">${plan.map((d, i) => {
+      const dinerOff = !d.diner;
+      return `<div class="wday ${dinerOff ? 'off' : ''} ${d.date === today ? 'today' : ''}">
+        <div><span class="dn">${DAYS[i]}</span> <span class="dd">${esc(dmy(d.date).replace(/^\S+\s/, ''))}</span></div>
+        <div class="wslot"><label>Diner</label>${slotSelect(d.date, 'diner', d.diner, d.diner_note)}</div>
+        <div class="wslot"><label>Lunch</label>${slotSelect(d.date, 'lunch', d.lunch, null, d.lunch_title)}</div>
+        ${d.prep ? `<div class="wprep">Meal prep voor volgende week: ${esc(recipeTitle(d.prep) || d.prep)}</div>` : ''}
+      </div>`; }).join('')}</div>
+    ${nw ? `<div class="wskip"><span>Volgende week niet koken op:</span>${DAYS.map(dn => `<button class="pill" type="button" data-skip="${dn}" aria-pressed="${sk.includes(dn)}">${dn}</button>`).join('')}</div>` : ''}
+  </div>`;
+}
+async function savePlanOver(date, slot, value) {
+  const o = {...(planOver[date] || {})};
+  if (slot === 'diner') { if (value.startsWith('off:')) { o.diner = null; o.diner_note = value.slice(4); } else { o.diner = value || null; o.diner_note = value ? null : 'vrij'; } }
+  else o.lunch = value || null;
+  planOver[date] = o; renderPlan(); renderRecipes();
+  if (db && !sample && cur?.week) { try { await db.doc('plans/' + cur.week).set({days: planOver, updated: new Date().toISOString()}); } catch (e) { console.warn(e); } }
+}
+async function toggleSkip(dn) {
+  const nw = nextWeekId(); if (!nw) return;
+  const days = new Set(skipNext.week === nw ? skipNext.days : []);
+  days.has(dn) ? days.delete(dn) : days.add(dn);
+  skipNext = {week: nw, days: DAYS.filter(x => days.has(x))};
+  renderPlan();
+  if (db && !sample) { try { await db.doc('settings/planning').set({skip_next: skipNext, updated: new Date().toISOString()}); } catch (e) { console.warn(e); } }
+}
+$('#v-recepten').addEventListener('change', e => { const t = e.target; if (t.matches('.wslot select')) savePlanOver(t.dataset.date, t.dataset.slot, t.value); });
+$('#v-recepten').addEventListener('click', e => { const b = e.target.closest('[data-skip]'); if (b) toggleSkip(b.dataset.skip); });
+async function loadPlan() {
+  planOver = {}; 
+  if (!db || sample || !cur?.week) { renderPlan(); return; }
+  try {
+    const [p, st] = await Promise.all([db.doc('plans/' + cur.week).get(), db.doc('settings/planning').get()]);
+    planOver = p.exists ? (p.data().days || {}) : {};
+    skipNext = st.exists ? (st.data().skip_next || {week:null, days:[]}) : {week:null, days:[]};
+  } catch (e) { console.warn(e); }
+  renderPlan(); renderRecipes();
+}
+
 function renderRecipes() {
   const rs = cur?.recipes || [];
+  const planned = {};
+  effPlan().forEach((d, i) => {
+    if (d.diner) (planned[d.diner] ||= []).push(DAYS[i]);
+    if (d.lunch) { const l = (planned[d.lunch] ||= []); if (!l.includes('lunch')) l.push('lunch'); }
+    if (d.prep) (planned[d.prep] ||= []).push('maken op ' + DAYS[i]);
+  });
   $('#rcount').textContent = rs.length ? `(${rs.length})` : '';
-  $('#rcards').innerHTML = rs.length ? rs.map(r => cardHTML(r, r.id || slug(r.title), book[r.id || slug(r.title)], 'week')).join('')
+  $('#rcards').innerHTML = rs.length ? rs.map(r => cardHTML(r, r.id || slug(r.title), book[r.id || slug(r.title)], 'week', planned[r.id || slug(r.title)])).join('')
     : '<div class="empty">Deze week nog geen recepten. Ze komen mee met de wekelijkse lijst.</div>';
   renderBook();
 }
@@ -608,6 +727,7 @@ async function loadWeek(id) {
   const c = await db.doc('checks/' + id).get();
   checks = new Set(c.exists ? (c.data().ids || []) : []);
   render(snap.data());
+  loadPlan();
 }
 $('#week').addEventListener('change', e => loadWeek(e.target.value).catch(console.warn));
 
