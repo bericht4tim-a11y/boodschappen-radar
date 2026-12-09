@@ -185,7 +185,7 @@ const slug = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/
 const VERDICT = {favorite:'Favoriet', again:'Nog eens', never:'Nooit meer'};
 
 const SAMPLE = {week:'voorbeeld', window:['2026-12-14','2026-12-20'], total_saving_eur:39.54,
-  summary:'4 winkels: AH voor je vaste kwark en kipfilet, Jumbo voor Active Fit, Lidl voor Red Bull en eieren, PLUS voor groente. Duitsland loont deze week.',
+  summary:'4 winkels: AH voor je vaste kwark en kipfilet, Jumbo voor Perfect Fit, Lidl voor Red Bull en eieren, PLUS voor groente. Duitsland loont deze week.',
   health:{ok:false,degraded:['aldi']},
   stores:[
     {chain:'albert_heijn',label:'Albert Heijn',why:'Vaste kwark, en kipfilet is hier per kilo het goedkoopst.',items:[
@@ -193,8 +193,8 @@ const SAMPLE = {week:'voorbeeld', window:['2026-12-14','2026-12-20'], total_savi
       {id:'s2',name:'AH Kipfilet 1 kg',staple:'Kipfilet',price:8.99,was:12.99,mechanism:'30% korting',unit_price:8.99,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 kg, 1 kg invriezen',reason:'Laagste kiloprijs van alle ketens',saving_eur:8.0,recipes:['Kip teriyaki met roerbakgroente']},
       {id:'s3',name:'AH Rundergehakt mager 500 g',staple:'Rundergehakt',price:3.99,was:5.29,mechanism:'25% korting',unit_price:7.98,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 stuks',reason:'Goedkoper dan Jumbo (€ 9,38/kg)',saving_eur:2.6,recipes:['Magere chili con carne']},
       {id:'s3b',name:'AH Kidneybonen 400 g',price:0.79,mechanism:'geen actie',qty_advice:'1 blik',reason:'Ingrediënt',recipes:['Magere chili con carne']}]},
-    {chain:'jumbo',label:'Jumbo',why:'Active Fit kattenvoer 2 voor € 9: goed moment om in te slaan.',items:[
-      {id:'s4',name:'Active Fit kattenvoer 12×85 g',staple:'Kattenvoer',price:4.5,was:7.99,mechanism:'2 voor € 9,00',valid_until:'2026-12-20',qty_advice:'4 dozen (2× de actie)',reason:'Houdbaar; voorraad voor ±4 weken',saving_eur:13.96}]},
+    {chain:'jumbo',label:'Jumbo',why:'Perfect Fit kattenvoer 2 voor € 9: goed moment om in te slaan.',items:[
+      {id:'s4',name:'Perfect Fit kattenvoer 12×85 g',staple:'Kattenvoer',price:4.5,was:7.99,mechanism:'2 voor € 9,00',valid_until:'2026-12-20',qty_advice:'4 dozen (2× de actie)',reason:'Houdbaar; voorraad voor ±4 weken',saving_eur:13.96}]},
     {chain:'lidl',label:'Lidl',why:'Red Bull 4-pack met Lidl Plus en de goedkoopste eieren.',items:[
       {id:'s5',name:'Red Bull Energy Drink 4×250 ml',staple:'Energiedrank',price:3.99,was:5.49,mechanism:'Lidl Plus € 3,79',loyalty:true,valid_until:'2026-12-17',qty_advice:'3 packs',reason:'Voor deze week; voor voorraad is Duitsland per tray goedkoper',saving_eur:5.1},
       {id:'s6',name:'Scharreleieren 10 stuks',staple:'Eieren',price:2.29,was:2.89,mechanism:'21% korting',unit_price:0.23,unit:'stuk',valid_until:'2026-12-20',qty_advice:'2 doosjes',reason:'Eiwit per euro het hoogst deze week',saving_eur:1.2,recipes:['Shakshuka met feta']}]},

@@ -31,7 +31,7 @@ Bedenk 4 recepten voor deze week, voor 2 personen: 3 avondmaaltijden en 1 meal-p
 - Schrijf NOOIT naar de collectie `recipes`: die is van Tim (beoordelingen).
 
 ## Duitsland
-Tim rijdt alleen naar Duitsland voor Red Bull, Monster of Active Fit kattenvoer. Gebruik `germany.mega_deals` en `germany.trip`. Vergelijk met dezelfde producten in de NL-acties van deze week: is NL even goedkoop, dan is rijden niet nodig. Reken per tray (24 blikjes) of per doos, en schat het voordeel over de hoeveelheid die je zou inslaan. Duits statiegeld (€0,25 per blik) krijg je alleen in Duitsland terug: tel het als kosten, tenzij je de blikjes bij een volgende rit inlevert. Zet `verdict`:
+Tim rijdt alleen naar Duitsland voor Red Bull, Monster of Perfect Fit kattenvoer. Gebruik `germany.mega_deals` en `germany.trip`. Vergelijk met dezelfde producten in de NL-acties van deze week: is NL even goedkoop, dan is rijden niet nodig. Reken per tray (24 blikjes) of per doos, en schat het voordeel over de hoeveelheid die je zou inslaan. Duits statiegeld (€0,25 per blik) krijg je alleen in Duitsland terug: tel het als kosten, tenzij je de blikjes bij een volgende rit inlevert. Zet `verdict`:
 - `go` als (voordeel − trip_cost_eur) ≥ threshold_eur
 - `skip` als er deals zijn maar dat niet gehaald wordt
 - `none` als er geen mega deals zijn

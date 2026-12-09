@@ -28,7 +28,7 @@ nl_rows = {
               pp("j4", "jumbo", "Jumbo Gevulde Eieren Pittig", 2.0, 2.99, cat="zuivel-eieren"),
               pp("j5", "jumbo", "Pampers Night Pants", 9.49, 24.99, cat="baby-kind"),
               pp("j6", "jumbo", "Jumbo Kipfilet 3 stuks", 6.55, 7.53, cat="vlees", up=2.18, unit="stuk"),
-              pp("j2", "jumbo", "Active Fit kattenvoer 12x85g", 4.5, 7.99, cat="huisdier",
+              pp("j2", "jumbo", "Perfect Fit kattenvoer 12x85g", 4.5, 7.99, cat="huisdier",
                  multi_buy_quantity=2, multi_buy_price=9.0, promotion_type="multi_buy")]
              + [pp(f"jx{i}", "jumbo", f"Product {i}", 2, 3) for i in range(25)],
     "lidl": [pp("l1", "lidl", "Red Bull Energy Drink 4x250ml", 3.99, 5.49, loyalty_price=3.79, loyalty_program="Lidl Plus"),
@@ -37,7 +37,7 @@ nl_rows = {
 }
 de_rows = {"rewe": [{"id": 1, "product": {"name": "Red Bull Energy Drink 24x0,25l"}, "price": 6.99, "oldPrice": 12.99,
                      "validFrom": "2026-12-14", "validTo": "2026-12-19"}],
-           "kaufland": [{"id": 2, "product": {"name": "Active Fit Katzenfutter 44x85g"}, "price": 11.99,
+           "kaufland": [{"id": 2, "product": {"name": "Perfect Fit Katzenfutter 44x85g"}, "price": 11.99,
                          "oldPrice": 21.99, "validFrom": "2026-12-11", "validTo": "2026-12-17"}]}
 
 TMP = Path(tempfile.mkdtemp())

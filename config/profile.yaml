@@ -52,7 +52,7 @@ staples:
     weekly_qty: 14              # 2 bakken per dag (voor 2 personen)
     priority: 1
   - {name: Energiedrank, nl: [red bull, monster energy], de: [red bull, monster energy], priority: 2}
-  - {name: Kattenvoer, nl: [perfect fit, active fit], de: [perfect fit, active fit], priority: 1}
+  - {name: Kattenvoer, nl: [perfect fit], de: [perfect fit], priority: 1}
   # --- Hieronder nog voorbeelden: vervangen zodra de productlijst er is ---
   # categories: alleen treffers uit deze categorieën; exclude: woorden die een treffer ongeldig maken
   - {name: Kipfilet, nl: [kipfilet, kippenborst], categories: [vlees], exclude: [plant, vega, gerecht, salade, beleg, gerookt, knorr, ovenschotel, burger, schnitzel, krokant, gepaneerd, cordon, " of ham", nuggets, spies], priority: 1}

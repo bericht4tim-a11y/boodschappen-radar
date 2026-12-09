@@ -3,7 +3,7 @@
 ## Openstaand
 - [ ] Repo vullen: zip pushen naar `bericht4tim-a11y/boodschappen-radar` en de workflow één keer handmatig draaien
 - [ ] Productlijst aanleveren en de voorbeelden in `config/profile.yaml` (staples) vervangen
-- [ ] Zoekterm "active fit" controleren tegen de echte productnaam op de verpakking
+- [x] Kattenvoer is Perfect Fit (zoekterm aangepast)
 - [ ] DE-drempels bijstellen: `min_trip_saving_eur` (nu €25) en `trip_cost_eur` (nu €12)
 - [ ] Na de eerste echte run: `data/health.json` en de kandidaten nalopen, valse treffers wegfilteren
 
