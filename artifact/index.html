@@ -126,20 +126,30 @@ const eur = v => v == null || v === '' || isNaN(+v) ? '' : '€ ' + (+v).toFixed
 const dmy = s => { if (!s) return ''; const [y,m,d] = String(s).slice(0,10).split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString('nl-NL', {weekday:'short', day:'numeric', month:'short'}); };
 const slug = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80) || 'x';
 
-const SAMPLE = {week:'voorbeeld', window:['2026-12-14','2026-12-20'], total_saving_eur:14.6,
-  summary:'2 winkels: Jumbo voor vlees en kattenvoer, Lidl voor zuivel.',
-  health:{ok:true,degraded:[]},
+const SAMPLE = {week:'voorbeeld', window:['2026-12-14','2026-12-20'], total_saving_eur:39.54,
+  summary:'4 winkels: AH voor je vaste kwark en kipfilet, Jumbo voor Active Fit, Lidl voor Red Bull en eieren, PLUS voor groente. Duitsland loont deze week.',
+  health:{ok:false,degraded:['aldi']},
   stores:[
-    {chain:'jumbo',label:'Jumbo',why:'Kipfilet per kilo het goedkoopst en kattenvoer 2 voor €9.',items:[
-      {id:'s1',name:'Jumbo Kipfilet 500 g',staple:'Kipfilet',price:4.2,was:5.99,mechanism:'30% korting',unit_price:8.4,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 stuks, 1 invriezen',reason:'Laagste kiloprijs van de week',saving_eur:3.58},
-      {id:'s2',name:'Felix kattenvoer 12×85 g',staple:'Kattenvoer',price:4.5,was:7.99,mechanism:'2 voor €9,00',valid_until:'2026-12-20',qty_advice:'2 dozen',reason:'Houdbaar, goed moment om in te slaan',saving_eur:6.98}]},
-    {chain:'lidl',label:'Lidl',why:'Skyr en kwark met Lidl Plus.',items:[
-      {id:'s3',name:'Milbona Skyr naturel 450 g',staple:'Skyr',price:0.99,was:1.49,mechanism:'Lidl Plus €0,89',loyalty:true,valid_until:'2026-12-20',qty_advice:'4 bakjes',reason:'Eiwitrijk en flink afgeprijsd',saving_eur:2.0}]}],
-  regular:[{name:'Eieren',note:'Geen actie; Lidl is meestal het voordeligst'},{name:'Havermout',note:'Voorraad check'}],
-  extras:[{label:'PLUS',name:'Diepvries broccoli 2 voor €3',reason:'Past bij je groente'}],
-  germany:{verdict:'skip',reason:'Twee mega deals, samen ±€16 voordeel: onder je drempel van €25.',est_saving_eur:16,items:[
-    {chain:'REWE',name:'Hähnchenbrust 1 kg',price:6.99,was:12.99,discount_pct:46,valid_until:'2026-12-19'}]}};
-
+    {chain:'albert_heijn',label:'Albert Heijn',why:'Vaste kwark, en kipfilet is hier per kilo het goedkoopst.',items:[
+      {id:'s1',name:'Zaanse Hoeve magere kwark 500 g',staple:'Magere kwark',price:1.69,mechanism:'2e halve prijs',valid_until:'2026-12-20',qty_advice:'14 bakken: 2 per dag',reason:'Vast item; deze week ook in de bonus (7× de actie)',saving_eur:5.92},
+      {id:'s2',name:'AH Kipfilet 1 kg',staple:'Kipfilet',price:8.99,was:12.99,mechanism:'30% korting',unit_price:8.99,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 kg, 1 kg invriezen',reason:'Laagste kiloprijs van alle ketens',saving_eur:8.0},
+      {id:'s3',name:'AH Rundergehakt mager 500 g',staple:'Rundergehakt',price:3.99,was:5.29,mechanism:'25% korting',unit_price:7.98,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 stuks',reason:'Goedkoper dan Jumbo (€ 9,38/kg)',saving_eur:2.6}]},
+    {chain:'jumbo',label:'Jumbo',why:'Active Fit kattenvoer 2 voor € 9: goed moment om in te slaan.',items:[
+      {id:'s4',name:'Active Fit kattenvoer 12×85 g',staple:'Kattenvoer',price:4.5,was:7.99,mechanism:'2 voor € 9,00',valid_until:'2026-12-20',qty_advice:'4 dozen (2× de actie)',reason:'Houdbaar; voorraad voor ±4 weken',saving_eur:13.96}]},
+    {chain:'lidl',label:'Lidl',why:'Red Bull 4-pack met Lidl Plus en de goedkoopste eieren.',items:[
+      {id:'s5',name:'Red Bull Energy Drink 4×250 ml',staple:'Energiedrank',price:3.99,was:5.49,mechanism:'Lidl Plus € 3,79',loyalty:true,valid_until:'2026-12-17',qty_advice:'3 packs',reason:'Voor deze week; voor voorraad is Duitsland per tray goedkoper',saving_eur:5.1},
+      {id:'s6',name:'Scharreleieren 10 stuks',staple:'Eieren',price:2.29,was:2.89,mechanism:'21% korting',unit_price:0.23,unit:'stuk',valid_until:'2026-12-20',qty_advice:'2 doosjes',reason:'Eiwit per euro het hoogst deze week',saving_eur:1.2}]},
+    {chain:'plus',label:'PLUS',why:'Alleen de moeite als je er toch langs rijdt.',items:[
+      {id:'s7',name:'PLUS Roerbakgroente Oosters 400 g',staple:'Diepvriesgroente',price:1.5,was:2.19,mechanism:'2 voor € 3,00',unit_price:3.75,unit:'kg',valid_until:'2026-12-20',qty_advice:'4 zakken',reason:'Diepvries, dus inslaan kan',saving_eur:2.76}]}],
+  regular:[{name:'Havermout',note:'Nergens in de aanbieding; AH-huismerk is meestal het voordeligst'}],
+  extras:[
+    {label:'AH',name:'Magere Griekse yoghurt 1 kg',price:2.49,reason:'Eiwitrijk alternatief voor de kwark, 25% korting'},
+    {label:'Jumbo',name:'Tonijn in water 3-pack',price:3.29,reason:'Houdbaar, 2 voor € 5'},
+    {label:'PLUS',name:'Bananen 1 kg',price:0.99,reason:'Fruit bij het ontbijt'}],
+  germany:{verdict:'go',reason:'Red Bull (2 trays) en Monster (1 tray) samen ± € 38 goedkoper dan NL, statiegeld meegerekend; na € 12 rit blijft ± € 26 over, boven je drempel van € 25.',est_saving_eur:38,items:[
+    {chain:'Kaufland',name:'Red Bull Energy Drink 24×0,25 l',price:16.99,was:29.76,discount_pct:43,valid_until:'2026-12-16',advice:'2 trays; + € 6 statiegeld per tray'},
+    {chain:'REWE',name:'Monster Energy 0,5 l',price:0.99,was:1.69,discount_pct:41,valid_until:'2026-12-19',advice:'1 tray van 24; + € 6 statiegeld'},
+    {chain:'REWE',name:'Active Fit Katzenfutter 12×85 g',price:5.49,was:7.99,discount_pct:31,valid_until:'2026-12-19',advice:'Niet nodig: Jumbo is deze week goedkoper'}]}};
 let db = null, weeks = [], cur = null, checks = new Set(), prefs = {};
 
 function render(w, sample) {
