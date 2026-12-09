@@ -91,7 +91,7 @@ def main() -> int:
         s["_re_nl"] = compile_terms(s.get("nl", []))
         s["_re_de"] = compile_terms(s.get("de", []))
     deal_cats = set(p["goals"].get("deal_categories", []))
-    avoid_kw = compile_terms(p["goals"].get("avoid_keywords", []))
+    avoid_words = [w.lower() for w in p["goals"].get("avoid_keywords", [])]
     excluded_brands = {b.lower() for b in p.get("excluded_brands", [])}
     stockpile = {s.lower() for s in p["shopping"].get("stockpile_ok", [])}
     min_nonstaple = p["shopping"].get("min_discount_pct_nonstaple", 35)
@@ -121,7 +121,7 @@ def main() -> int:
                 continue
             st = match_staple(o, staples, "nl")
             hay = norm_text(o["name"])
-            if not st and ((deal_cats and o.get("category") not in deal_cats) or (avoid_kw and avoid_kw.search(hay))):
+            if not st and ((deal_cats and o.get("category") not in deal_cats) or any(w in hay for w in avoid_words)):
                 continue
             if st:
                 per_staple[st["name"]].append(slim(o, staple=st["name"], priority=st.get("priority"),
@@ -155,7 +155,8 @@ def main() -> int:
             if not in_window(o, start, end + timedelta(days=3)):
                 continue
             st = match_staple(o, staples, "de")
-            if st and (o.get("discount_pct") or 0) >= de_cfg.get("min_discount_pct", 40):
+            # marktguru geeft vaak geen oude prijs: dan doorlaten, de taak vergelijkt met de NL-prijs
+            if st and (o.get("was") is None or (o.get("discount_pct") or 0) >= de_cfg.get("min_discount_pct", 40)):
                 mega.append(slim(o, staple=st["name"], priority=st.get("priority")))
     mega.sort(key=lambda x: -(x.get("discount_pct") or 0))
     est = round(sum(m.get("saving_eur") or 0 for m in mega), 2)
@@ -164,7 +165,7 @@ def main() -> int:
         "est_saving_single_units_eur": est,
         "trip_cost_eur": de_cfg.get("trip_cost_eur"),
         "threshold_eur": de_cfg.get("min_trip_saving_eur"),
-        "note": "Besparing per stuk; bij inslaan (tray/doos) vermenigvuldigen met aantal. Duits blikjesstatiegeld is €0,25 (NL €0,15).",
+        "note": "Zonder 'was'-prijs: vergelijk zelf met dezelfde producten in NL (staples_on_offer of offers-index). Besparing per stuk; bij inslaan (tray/doos) vermenigvuldigen met aantal. Duits blikjesstatiegeld is €0,25 (NL €0,15).",
     }
 
     candidates = {
