@@ -353,24 +353,24 @@
     "score": 25.1
    },
    {
-    "id": "ah_wi579132_2026-12-07",
+    "id": "ah_wi197314_2026-12-07",
     "chain": "albert_heijn",
-    "name": "Vifon Pikantny chili chicken flavour",
-    "brand": "Vifon",
-    "category": "vlees",
-    "price": 0.4,
-    "was": 0.79,
+    "name": "AH Kaki fruit",
+    "brand": "AH",
+    "category": "groente-fruit",
+    "price": 0.45,
+    "was": 0.89,
     "discount_pct": 50.0,
-    "saving_eur": 0.39,
-    "mechanism": "2 voor €0,79",
-    "multi_qty": 2.0,
-    "multi_price": 0.79,
-    "unit_price": 5.71,
-    "unit": "kg",
-    "quantity": "70 g",
+    "saving_eur": 0.44,
+    "mechanism": "4 voor €1,78",
+    "multi_qty": 4.0,
+    "multi_price": 1.78,
+    "unit_price": 0.45,
+    "unit": "stuk",
+    "quantity": "per stuk",
     "valid_from": "2026-12-07",
     "valid_until": "2026-12-13",
-    "url": "https://www.ah.nl/producten/product/wi579132/vifon-pikantny-chili-chicken-flavour",
+    "url": "https://www.ah.nl/producten/product/wi197314/ah-kaki-fruit",
     "score": 25.0
    }
   ],
@@ -460,27 +460,6 @@
     "score": 25.1
    },
    {
-    "id": "jumbo_434781PAK",
-    "chain": "jumbo",
-    "name": "Koopmans Kruidnoten bakmix voor Sinterklaas 320g",
-    "brand": "Koopmans",
-    "category": "ontbijt",
-    "price": 0.99,
-    "was": 1.99,
-    "discount_pct": 50.3,
-    "saving_eur": 1.0,
-    "mechanism": "2 voor €1,99",
-    "multi_qty": 2.0,
-    "multi_price": 1.99,
-    "unit_price": 3.09,
-    "unit": "kg",
-    "quantity": "320g",
-    "valid_from": "2026-12-06",
-    "valid_until": "2026-12-20",
-    "url": "https://www.jumbo.com/producten/koopmans-kruidnoten-bakmix-voor-sinterklaas-320g-434781PAK",
-    "score": 25.1
-   },
-   {
     "id": "jumbo_434782PAK",
     "chain": "jumbo",
     "name": "Koopmans Mix voor Speculaas 400 g",
@@ -499,6 +478,25 @@
     "valid_from": "2026-12-06",
     "valid_until": "2026-12-20",
     "url": "https://www.jumbo.com/producten/koopmans-mix-voor-speculaas-400-g-434782PAK",
+    "score": 25.1
+   },
+   {
+    "id": "jumbo_736183FLS",
+    "chain": "jumbo",
+    "name": "Müller Protein Banaan 400ml",
+    "brand": "Müller",
+    "category": "zuivel-eieren",
+    "price": 1.09,
+    "was": 2.19,
+    "discount_pct": 50.2,
+    "saving_eur": 1.1,
+    "mechanism": "50% korting",
+    "unit_price": 2.73,
+    "unit": "L",
+    "quantity": "400ml",
+    "valid_from": "2026-12-02",
+    "valid_until": "2026-12-13",
+    "url": "https://www.jumbo.com/producten/muller-protein-banaan-400ml-736183FLS",
     "score": 25.1
    }
   ],
@@ -733,7 +731,7 @@
  "germany": {
   "mega_deals": [
    {
-    "id": "rewe:4938097743880769777",
+    "id": "rewe:5484286839761046031",
     "chain": "rewe",
     "name": "Monster Energy - Energy Drink - HINWEIS: MIT APP 0.10 € REWE BONUS versch. Sorten, koffeinhaltig, je 0,5-l-Dose zzgl. 0.25 Pfand",
     "price": 0.89,
@@ -742,7 +740,7 @@
     "priority": 2
    },
    {
-    "id": "kaufland:8602070508112898441",
+    "id": "kaufland:1454592824704227363",
     "chain": "kaufland",
     "name": "Monster Energy - Energy Drink - versch. Sorten, koffeinhaltig (+ 0.25 Pfand) je 0,5-l-Dose",
     "price": 0.88,
