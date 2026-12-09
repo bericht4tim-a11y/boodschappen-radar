@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boodschappen-radar</title>
-<meta name="claude:search" content="Wekelijkse boodschappenlijst samengesteld uit supermarktaanbiedingen, gegroepeerd per winkel, met recepten van de week, een kookboek en een scherm om ideeën uit GitHub-issues te beoordelen. Je vinkt producten af, beoordeelt recepten met sterren en een oordeel, en bouwt zo een eigen receptenverzameling op. Ook een check of een rit naar een Duitse supermarkt de moeite waard is. Lijkt op een afvinkbaar kassabonnetje met een receptenboekje.">
+<meta name="claude:search" content="Wekelijkse boodschappenlijst samengesteld uit supermarktaanbiedingen, gegroepeerd per winkel, met recepten van de week, een kookboek, een voorraadlijst en een scherm om ideeën uit GitHub-issues te beoordelen. Je vinkt producten af, beoordeelt recepten met sterren en een oordeel, en bouwt zo een eigen receptenverzameling op. Ook een check of een rit naar een Duitse supermarkt de moeite waard is. Lijkt op een afvinkbaar kassabonnetje met een receptenboekje.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -66,6 +66,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <a href="#lijst" data-tab="lijst">Boodschappen</a>
       <a href="#recepten" data-tab="recepten">Recepten <span id="rcount"></span></a>
       <a href="#kookboek" data-tab="kookboek">Kookboek <span id="kcount"></span></a>
+      <a href="#voorraad" data-tab="voorraad">Voorraad <span id="pcount"></span></a>
       <a href="#ideeen" data-tab="ideeen">Ideeën <span id="icount"></span></a>
     </nav>
   </div>
@@ -116,6 +117,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <aside class="side">
       <section id="deBox" aria-label="Duitsland"></section>
       <section id="exBox" aria-label="Andere kansen"></section>
+      <section aria-label="Voorraad" id="pside" hidden></section>
       <section aria-label="Voorkeuren">
         <h3>Jouw voorkeuren</h3>
         <p class="small" id="prefsum">De wekelijkse taak leest deze mee: “altijd” zet een product bovenaan, “nooit” sluit het uit.</p>
@@ -171,6 +173,57 @@ ol.steps li{margin-bottom:6px}
       </div>
     </div>
     <div class="cards" id="kcards"></div>
+  </div>
+</section>
+
+<style>
+.phead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:end;margin-bottom:16px}
+.phead h2{font-size:clamp(28px,4vw,40px)}
+.padd{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.padd input{flex:1 1 220px;font:16px Archivo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-height:44px;background:var(--bg);color:var(--ink)}
+.padd select{font:16px Archivo,sans-serif;padding:8px;border:1px solid var(--line);border-radius:8px;min-height:44px;background:var(--bg);color:var(--ink)}
+.padd .go{background:var(--leaf);color:#fff;border:0;border-radius:8px;padding:0 18px;font-weight:700;min-height:44px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 28px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.prow .nm{font-weight:650}
+.prow .ty{font-size:12px;color:var(--mute);margin-left:6px;font-weight:500}
+.pseg{display:grid;grid-template-columns:repeat(3,auto);gap:3px}
+.pseg button{border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700;min-height:36px}
+.pseg button[aria-pressed=true][data-s=ruim]{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.pseg button[aria-pressed=true][data-s=bijna]{background:#d9a400;color:#111;border-color:#d9a400}
+.pseg button[aria-pressed=true][data-s=op]{background:var(--tom);color:#fff;border-color:var(--tom)}
+.pdel{border:0;background:none;color:var(--mute);font-size:20px;min-height:36px;min-width:36px;border-radius:8px}
+.pdel:hover{background:var(--paper);color:var(--tom)}
+.starter{background:var(--paper);border-radius:14px;padding:16px;margin-bottom:20px}
+.starter h3{font-size:20px;margin-bottom:4px}
+.starter .grp{margin-top:10px}
+.starter .grp b{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}
+.sugg button{border:1px dashed var(--mute);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+.sugg button:hover{border-style:solid;border-color:var(--leaf)}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) 36px}.pseg{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band view" id="v-voorraad" hidden aria-label="Voorraad">
+  <div class="wrap">
+    <div class="phead">
+      <div><h2>Voorraad</h2><p class="small" style="margin:6px 0 0">Wat ruim is komt niet op de lijst. Bijna op: alleen bij een actie. Op: altijd. Afvinken op de boodschappenlijst zet een product terug op ruim.</p></div>
+      <div class="tally" id="ptally"></div>
+    </div>
+    <form class="padd" id="pform">
+      <input id="pname" type="text" placeholder="Product toevoegen, bijv. zilvervliesrijst" aria-label="Productnaam" autocomplete="off">
+      <select id="ptype" aria-label="Soort"><option value="houdbaar">Houdbaar</option><option value="diepvries">Diepvries</option><option value="vers">Vers</option><option value="kat">Kat</option><option value="overig">Overig</option></select>
+      <button class="go" type="submit">Toevoegen</button>
+    </form>
+    <div class="tools">
+      <div class="fb" id="pfilter" role="group" aria-label="Filter op status">
+        <button class="pill" type="button" data-f="all" aria-pressed="true">Alles</button>
+        <button class="pill" type="button" data-f="op" aria-pressed="false">Op</button>
+        <button class="pill" type="button" data-f="bijna" aria-pressed="false">Bijna op</button>
+        <button class="pill" type="button" data-f="ruim" aria-pressed="false">Ruim</button>
+      </div>
+    </div>
+    <div id="pstarter"></div>
+    <div class="plist" id="plist"></div>
   </div>
 </section>
 
@@ -360,7 +413,7 @@ let db = null, sample = true, weeks = [], cur = null, checks = new Set(), prefs 
 /* ---------- tabs ---------- */
 function showTab() {
   const h = location.hash.slice(1);
-  const t = /^idee-\d+$/.test(h) ? 'idee' : ['lijst','recepten','kookboek','ideeen'].includes(h) ? h : 'lijst';
+  const t = /^idee-\d+$/.test(h) ? 'idee' : ['lijst','recepten','kookboek','voorraad','ideeen'].includes(h) ? h : 'lijst';
   if (t === 'idee' && typeof renderDetail === 'function') renderDetail(+h.split('-')[1]);
   for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + t;
   const tt = t === 'idee' ? 'ideeen' : t;
@@ -520,6 +573,7 @@ document.addEventListener('change', e => {
     const id = t.closest('.item').dataset.id;
     t.checked ? checks.add(id) : checks.delete(id);
     t.closest('.item').classList.toggle('done', t.checked);
+    if (t.checked) restockFromItem(t.closest('.item'));
     if (db && !sample && cur?.week) db.doc('checks/' + cur.week).set({ids:[...checks], updated:new Date().toISOString()}).catch(console.warn);
   }
   if (t.dataset.act === 'cooked') {
@@ -558,6 +612,83 @@ $('#week').addEventListener('change', e => loadWeek(e.target.value).catch(consol
 
 function useSample() { sample = true; book = JSON.parse(JSON.stringify(SAMPLE_BOOK)); checks = new Set(); render(SAMPLE); }
 
+
+
+/* ---------- voorraad ---------- */
+const PSTATUS = {ruim:'Ruim', bijna:'Bijna op', op:'Op'};
+const STARTER = {
+  houdbaar: ['Zilvervliesrijst','Volkorenpasta','Havermout','Tomatenblokjes','Passata','Kidneybonen','Kikkererwten','Linzen','Tonijn in water','Olijfolie','Sojasaus','Bouillonblokjes','Pindakaas','Honing','Koffie','Kruiden en specerijen'],
+  diepvries: ['Roerbakgroente','Broccoli','Spinazie','Sperziebonen','Doperwten','Blauwe bessen','Kipfilet (diepvries)','Visfilet','Edamame'],
+  vers: ['Uien','Knoflook','Eieren'],
+  kat: ['Perfect Fit'],
+  overig: ['Red Bull','Monster']
+};
+let pantry = {}, pfilter = 'all';
+const PORDER = {op:0, bijna:1, ruim:2};
+
+function renderPantry() {
+  const all = Object.entries(pantry).map(([id, p]) => ({id, ...p}));
+  const n = k => all.filter(p => p.status === k).length;
+  $('#pcount').textContent = n('op') + n('bijna') ? `(${n('op') + n('bijna')})` : '';
+  $('#ptally').innerHTML = `<span><b class="num">${n('op')}</b>op</span><span><b class="num">${n('bijna')}</b>bijna op</span><span><b class="num">${n('ruim')}</b>ruim</span>`;
+  const list = all.filter(p => pfilter === 'all' || p.status === pfilter)
+    .sort((a, b) => PORDER[a.status] - PORDER[b.status] || a.name.localeCompare(b.name, 'nl'));
+  $('#plist').innerHTML = list.length ? list.map(p => `<div class="prow" data-pid="${esc(p.id)}">
+      <span class="nm">${esc(p.name)}<span class="ty">${esc(p.type || '')}</span></span>
+      <span class="pseg" role="group" aria-label="Status van ${esc(p.name)}">${Object.entries(PSTATUS).map(([k,l]) => `<button type="button" data-s="${k}" aria-pressed="${p.status===k}">${l}</button>`).join('')}</span>
+      <button class="pdel" type="button" data-act="pdel" aria-label="${esc(p.name)} verwijderen">×</button>
+    </div>`).join('') : `<div class="empty">${all.length ? 'Niets met deze status.' : 'Nog leeg. Tik hieronder producten aan om te beginnen.'}</div>`;
+  // startlijst: alleen suggesties die er nog niet in staan
+  const have = new Set(all.map(p => slug(p.name)));
+  const groups = Object.entries(STARTER).map(([t, names]) => [t, names.filter(nm => !have.has(slug(nm)))]).filter(([, a]) => a.length);
+  $('#pstarter').innerHTML = groups.length && all.length < 40 ? `<div class="starter"><h3>Startlijst</h3>
+    <p class="small" style="margin:0">Tik aan wat jullie in huis hebben; het komt erin als “ruim”. Daarna zet je per product de status.</p>
+    ${groups.map(([t, a]) => `<div class="grp"><b>${esc(t[0].toUpperCase() + t.slice(1))}</b><div class="sugg">${a.map(nm => `<button type="button" data-add="${esc(nm)}" data-type="${esc(t)}">+ ${esc(nm)}</button>`).join('')}</div></div>`).join('')}
+  </div>` : '';
+  // samenvatting naast de boodschappenlijst
+  const need = all.filter(p => p.status !== 'ruim').sort((a,b) => PORDER[a.status] - PORDER[b.status]);
+  $('#pside').hidden = !need.length;
+  $('#pside').innerHTML = need.length ? `<h3>Voorraad</h3><ul class="de">${need.map(p => `<li><span>${esc(p.name)}</span><span class="tag" style="color:${p.status==='op'?'var(--tom)':'#b58900'}">${esc(PSTATUS[p.status])}</span></li>`).join('')}</ul><p class="small" style="margin:8px 0 0">De wekelijkse taak zet “op” altijd op de lijst, “bijna op” alleen bij een actie. <a href="#voorraad" style="color:inherit">Voorraad bijwerken</a></p>` : '';
+}
+
+async function savePantry(id, data) {
+  if (data) pantry[id] = {...data, updated: new Date().toISOString()}; else delete pantry[id];
+  renderPantry();
+  if (!db) return;
+  try { data ? await db.doc('pantry/' + id).set(pantry[id]) : await db.doc('pantry/' + id).delete(); } catch (e) { console.warn(e); }
+}
+function addPantry(name, type) {
+  name = name.trim(); if (!name) return;
+  const id = slug(name);
+  if (pantry[id]) return;
+  savePantry(id, {name, type, status:'ruim'});
+}
+
+$('#pform').addEventListener('submit', e => { e.preventDefault(); addPantry($('#pname').value, $('#ptype').value); $('#pname').value = ''; $('#pname').focus(); });
+$('#v-voorraad').addEventListener('click', e => {
+  const add = e.target.closest('[data-add]'); if (add) { addPantry(add.dataset.add, add.dataset.type); return; }
+  const st = e.target.closest('.pseg button'); if (st) { const id = st.closest('.prow').dataset.pid; savePantry(id, {...pantry[id], status: st.dataset.s}); return; }
+  const del = e.target.closest('[data-act=pdel]'); if (del) { savePantry(del.closest('.prow').dataset.pid, null); return; }
+  const f = e.target.closest('#pfilter button'); if (f) { pfilter = f.dataset.f; for (const x of document.querySelectorAll('#pfilter button')) x.setAttribute('aria-pressed', x === f); renderPantry(); }
+});
+
+// afvinken op de boodschappenlijst: bijbehorend voorraadproduct terug op "ruim"
+function restockFromItem(itemEl) {
+  const it = (cur?.stores || []).flatMap(s => s.items || []).find(x => String(x.id) === itemEl.dataset.id);
+  const reg = (cur?.regular || []).find(r => 'reg-' + slug(r.name) === itemEl.dataset.id);
+  const hay = ((it ? it.name + ' ' + (it.staple || '') : '') + ' ' + (reg ? reg.name : '')).toLowerCase();
+  if (!hay.trim()) return;
+  for (const [id, p] of Object.entries(pantry)) {
+    if (p.status !== 'ruim' && hay.includes(p.name.toLowerCase().replace(/\s*\(.*\)$/, ''))) savePantry(id, {...p, status:'ruim'});
+  }
+}
+
+async function loadPantry() {
+  renderPantry();
+  if (!db) return;
+  try { const snap = await db.collection('pantry').get(); pantry = {}; for (const d of snap.docs) pantry[d.id] = d.data(); renderPantry(); }
+  catch (e) { console.warn(e); }
+}
 
 /* ---------- ideeën ---------- */
 const REPO = {owner:'bericht4tim-a11y', repo:'boodschappen-radar'};
@@ -728,11 +859,11 @@ $('#sub').textContent = 'Laden… ' + $('#sub').textContent;
   try {
     db = await window.claude?.use?.('db');
     clearTimeout(timer);
-    if (!db) { useSample(); loadIdeas(); return; }
+    if (!db) { useSample(); loadIdeas(); loadPantry(); return; }
     const [ws, ps, rs] = await Promise.all([db.collection('weeks').get(), db.collection('prefs').get(), db.collection('recipes').get()]);
     for (const d of ps.docs) prefs[d.id] = d.data();
     weeks = ws.docs.map(d => d.id).sort().reverse();
-    if (!weeks.length) { useSample(); loadIdeas(); return; }
+    if (!weeks.length) { useSample(); loadIdeas(); loadPantry(); return; }
     sample = false;
     book = {};
     for (const d of rs.docs) book[d.id] = {...d.data()};
@@ -740,6 +871,7 @@ $('#sub').textContent = 'Laden… ' + $('#sub').textContent;
     await loadWeek(weeks[0]);
   } catch (err) { clearTimeout(timer); console.warn(err); useSample(); }
   loadIdeas();
+  loadPantry();
 })();
 }
 </script>
