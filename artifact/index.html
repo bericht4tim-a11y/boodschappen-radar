@@ -276,6 +276,7 @@ ol.steps li{margin-bottom:6px}
         <button class="pill" type="button" data-f="later" aria-pressed="false">Later</button>
         <button class="pill" type="button" data-f="no" aria-pressed="false">Nee</button>
         <button class="pill" type="button" data-f="all" aria-pressed="false">Alles</button>
+        <button class="pill" type="button" data-f="done" aria-pressed="false">Gebouwd</button>
       </div>
       <div class="fb" id="ilabel" role="group" aria-label="Filter op onderdeel">
         <button class="pill" type="button" data-l="" aria-pressed="true">Alle onderdelen</button>
@@ -709,13 +710,19 @@ function parseIssues(payload) {
 }
 
 function renderIdeas() {
-  const all = issues.slice().sort((a,b) => a.number - b.number);
+  const byNum = new Map(issues.map(i => [i.number, i]));
+  // gebouwde ideeën staan in de db als done; die tonen we ook als GitHub (of de momentopname) ze nog als open geeft
+  for (const [n, s] of Object.entries(ideas)) if (s.done && !byNum.has(+n)) byNum.set(+n, {number:+n, title:s.title||('#'+n), body:'', labels:[]});
+  const everything = [...byNum.values()].sort((a,b) => a.number - b.number);
+  const doneList = everything.filter(i => ideas[i.number]?.done);
+  const all = everything.filter(i => !ideas[i.number]?.done);
   const decided = all.filter(i => ideas[i.number]?.decision).length;
   $('#icount').textContent = all.length - decided ? `(${all.length - decided})` : '';
   $('#imeter').style.width = all.length ? (decided / all.length * 100) + '%' : '0';
   const cnt = k => all.filter(i => ideas[i.number]?.decision === k).length;
-  $('#itally').innerHTML = `<span><b class="num">${decided}/${all.length}</b>beoordeeld</span><span><b class="num">${cnt('go')}</b>oppakken</span><span><b class="num">${cnt('later')}</b>later</span><span><b class="num">${cnt('no')}</b>nee</span>`;
-  const list = all.filter(i => {
+  $('#itally').innerHTML = `<span><b class="num">${decided}/${all.length}</b>beoordeeld</span><span><b class="num">${cnt('go')}</b>oppakken</span><span><b class="num">${cnt('later')}</b>later</span><span><b class="num">${cnt('no')}</b>nee</span><span><b class="num">${doneList.length}</b>gebouwd</span>`;
+  const list = (ifilter === 'done' ? doneList : all).filter(i => {
+    if (ifilter === 'done') return !ilabel || i.labels.includes(ilabel);
     const d = ideas[i.number]?.decision;
     if (ifilter === 'open' && d) return false;
     if (['go','later','no'].includes(ifilter) && d !== ifilter) return false;
@@ -726,7 +733,9 @@ function renderIdeas() {
 }
 
 function ideaHTML(i) {
-  const s = ideas[i.number] || {}, body = cleanBody(i.body), long = body.split('\n').length > 4 || body.length > 280;
+  const s = ideas[i.number] || {};
+  if (s.done) return `<article class="idea" data-n="${esc(i.number)}" data-d="go"><div><h3><a href="#idee-${esc(i.number)}"><span class="inum">#${esc(i.number)}</span>${esc(i.title)}</a> <span class="chip">gebouwd${s.done_at ? ' ' + esc(s.done_at) : ''}</span></h3>${s.done_note ? `<p class="ibody">${esc(s.done_note)}</p>` : ''}</div><div></div></article>`;
+  const body = cleanBody(i.body), long = body.split('\n').length > 4 || body.length > 280;
   const url = `https://github.com/${REPO.owner}/${REPO.repo}/issues/${i.number}`;
   return `<article class="idea" data-n="${esc(i.number)}" data-d="${esc(s.decision||'')}">
     <div>
