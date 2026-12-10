@@ -89,6 +89,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .store header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
 .store h2{font-size:28px}
 .store .why{color:var(--mute);font-size:15px;margin:4px 0 8px}
+.aisle{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--mute);padding:14px 0 4px;border-bottom:1px solid var(--line)}
 .item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:start}
 .item input{width:24px;height:24px;margin:10px;accent-color:var(--leaf)}
 .item .nm{font-weight:650}
@@ -420,17 +421,18 @@ const SAMPLE = {week:'voorbeeld', window:['2026-12-14','2026-12-20'], total_savi
   health:{ok:false,degraded:['aldi']},
   stores:[
     {chain:'albert_heijn',label:'Albert Heijn',why:'Vaste kwark, en kipfilet is hier per kilo het goedkoopst.',items:[
-      {id:'s1',name:'Zaanse Hoeve magere kwark 500 g',staple:'Magere kwark',price:1.69,mechanism:'2e halve prijs',valid_until:'2026-12-20',qty_advice:'14 bakken: 2 per dag',reason:'Vast item; deze week ook in de bonus (7× de actie)',saving_eur:5.92},
-      {id:'s2',name:'AH Kipfilet 1 kg',staple:'Kipfilet',price:8.99,was:12.99,mechanism:'30% korting',unit_price:8.99,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 kg, 1 kg invriezen',reason:'Laagste kiloprijs van alle ketens',saving_eur:8.0,recipes:['Kip teriyaki met roerbakgroente']},
-      {id:'s3',name:'AH Rundergehakt mager 500 g',staple:'Rundergehakt',price:3.99,was:5.29,mechanism:'25% korting',unit_price:7.98,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 stuks',reason:'Goedkoper dan Jumbo (€ 9,38/kg)',saving_eur:2.6,recipes:['Magere chili con carne']},
-      {id:'s3b',name:'AH Kidneybonen 400 g',price:0.79,mechanism:'geen actie',qty_advice:'1 blik',reason:'Ingrediënt',recipes:['Magere chili con carne']}]},
+      {id:'s1',name:'Zaanse Hoeve magere kwark 500 g',category:'zuivel-eieren',staple:'Magere kwark',price:1.69,mechanism:'2e halve prijs',valid_until:'2026-12-20',qty_advice:'14 bakken: 2 per dag',reason:'Vast item; deze week ook in de bonus (7× de actie)',saving_eur:5.92},
+      {id:'s2',name:'AH Kipfilet 1 kg',category:'vlees',staple:'Kipfilet',price:8.99,was:12.99,mechanism:'30% korting',unit_price:8.99,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 kg, 1 kg invriezen',reason:'Laagste kiloprijs van alle ketens',saving_eur:8.0,recipes:['Kip teriyaki met roerbakgroente']},
+      {id:'s3',name:'AH Rundergehakt mager 500 g',category:'vlees',staple:'Rundergehakt',price:3.99,was:5.29,mechanism:'25% korting',unit_price:7.98,unit:'kg',valid_until:'2026-12-20',qty_advice:'2 stuks',reason:'Goedkoper dan Jumbo (€ 9,38/kg)',saving_eur:2.6,recipes:['Magere chili con carne']},
+      {id:'s3c',name:'Paprika rood',category:'groente-fruit',mechanism:'geen actie',qty_advice:'3 stuks',reason:'Ingrediënt',recipes:['Shakshuka met feta','Magere chili con carne']},
+      {id:'s3b',name:'AH Kidneybonen 400 g',category:'soepen-conserven-sauzen',price:0.79,mechanism:'geen actie',qty_advice:'1 blik',reason:'Ingrediënt',recipes:['Magere chili con carne']}]},
     {chain:'jumbo',label:'Jumbo',why:'Perfect Fit kattenvoer 2 voor € 9: goed moment om in te slaan.',items:[
-      {id:'s4',name:'Perfect Fit kattenvoer 12×85 g',staple:'Kattenvoer',price:4.5,was:7.99,mechanism:'2 voor € 9,00',valid_until:'2026-12-20',qty_advice:'4 dozen (2× de actie)',reason:'Houdbaar; voorraad voor ±4 weken',saving_eur:13.96}]},
+      {id:'s4',name:'Perfect Fit kattenvoer 12×85 g',category:'huisdier',staple:'Kattenvoer',price:4.5,was:7.99,mechanism:'2 voor € 9,00',valid_until:'2026-12-20',qty_advice:'4 dozen (2× de actie)',reason:'Houdbaar; voorraad voor ±4 weken',saving_eur:13.96}]},
     {chain:'lidl',label:'Lidl',why:'Red Bull 4-pack met Lidl Plus en de goedkoopste eieren.',items:[
-      {id:'s5',name:'Red Bull Energy Drink 4×250 ml',staple:'Energiedrank',price:3.99,was:5.49,mechanism:'Lidl Plus € 3,79',loyalty:true,valid_until:'2026-12-17',qty_advice:'3 packs',reason:'Voor deze week; voor voorraad is Duitsland per tray goedkoper',saving_eur:5.1},
-      {id:'s6',name:'Scharreleieren 10 stuks',staple:'Eieren',price:2.29,was:2.89,mechanism:'21% korting',unit_price:0.23,unit:'stuk',valid_until:'2026-12-20',qty_advice:'2 doosjes',reason:'Eiwit per euro het hoogst deze week',saving_eur:1.2,recipes:['Shakshuka met feta']}]},
+      {id:'s5',name:'Red Bull Energy Drink 4×250 ml',category:'frisdrank',staple:'Energiedrank',price:3.99,was:5.49,mechanism:'Lidl Plus € 3,79',loyalty:true,valid_until:'2026-12-17',qty_advice:'3 packs',reason:'Voor deze week; voor voorraad is Duitsland per tray goedkoper',saving_eur:5.1},
+      {id:'s6',name:'Scharreleieren 10 stuks',category:'zuivel-eieren',staple:'Eieren',price:2.29,was:2.89,mechanism:'21% korting',unit_price:0.23,unit:'stuk',valid_until:'2026-12-20',qty_advice:'2 doosjes',reason:'Eiwit per euro het hoogst deze week',saving_eur:1.2,recipes:['Shakshuka met feta']}]},
     {chain:'plus',label:'PLUS',why:'Groente voor twee recepten.',items:[
-      {id:'s7',name:'PLUS Roerbakgroente Oosters 400 g',staple:'Diepvriesgroente',price:1.5,was:2.19,mechanism:'2 voor € 3,00',unit_price:3.75,unit:'kg',valid_until:'2026-12-20',qty_advice:'4 zakken',reason:'Diepvries, dus inslaan kan',saving_eur:2.76,recipes:['Kip teriyaki met roerbakgroente']}]}],
+      {id:'s7',name:'PLUS Roerbakgroente Oosters 400 g',category:'diepvries',staple:'Diepvriesgroente',price:1.5,was:2.19,mechanism:'2 voor € 3,00',unit_price:3.75,unit:'kg',valid_until:'2026-12-20',qty_advice:'4 zakken',reason:'Diepvries, dus inslaan kan',saving_eur:2.76,recipes:['Kip teriyaki met roerbakgroente']}]}],
   regular:[{name:'Havermout',note:'Nergens in de aanbieding; AH-huismerk is meestal het voordeligst'}],
   extras:[
     {label:'AH',name:'Magere Griekse yoghurt 1 kg',price:2.49,reason:'Eiwitrijk alternatief voor de kwark, 25% korting'},
@@ -503,7 +505,7 @@ function render(w) {
     <article class="store">
       <header><h2>${esc(s.label || s.chain)}</h2><span class="num small">${(s.items||[]).length} producten</span></header>
       ${s.why ? `<p class="why">${esc(s.why)}</p>` : ''}
-      ${(s.items||[]).map(itemHTML).join('')}
+      ${groupByAisle(s).map(g => `<div class="aisle">${esc(g.label)}</div>${g.items.map(itemHTML).join('')}`).join('')}
     </article>`).join('') : '<div class="empty">Deze week niets dat de moeite waard is.</div>';
 
   const reg = w.regular || [];
@@ -524,6 +526,47 @@ function render(w) {
   renderPrefSum();
   renderPlan();
   renderRecipes();
+}
+
+
+/* ---------- looproute ---------- */
+const AISLES = [
+  ['groente','Groente & fruit'], ['brood','Brood'], ['vlees','Vlees & vis'], ['zuivel','Zuivel, kaas & eieren'],
+  ['houdbaar','Houdbaar'], ['diepvries','Diepvries'], ['dranken','Dranken'], ['huisdier','Huisdier'],
+  ['verzorging','Drogisterij & huishouden'], ['overig','Overig']];
+const CAT2AISLE = {
+  'groente-fruit':'groente', 'brood-bakkerij':'brood', 'ontbijt':'houdbaar', 'vlees':'vlees', 'vis':'vlees', 'vega':'vlees',
+  'zuivel-eieren':'zuivel', 'kaas':'zuivel', 'pasta-rijst-wereldkeuken':'houdbaar', 'soepen-conserven-sauzen':'houdbaar',
+  'kruiden-specerijen':'houdbaar', 'koffie-thee':'houdbaar', 'snoep-koek-chips':'houdbaar', 'maaltijden':'houdbaar',
+  'diepvries':'diepvries', 'frisdrank':'dranken', 'bier':'dranken', 'wijn':'dranken', 'bier-wijn-sterke-drank':'dranken', 'sterke-drank':'dranken',
+  'huisdier':'huisdier', 'huishouden':'verzorging', 'drogisterij':'verzorging', 'deodorant':'verzorging', 'haarverzorging':'verzorging',
+  'huidverzorging':'verzorging', 'mondverzorging':'verzorging', 'gezondheid':'verzorging', 'baby-kind':'verzorging'};
+const NAME2AISLE = [
+  [/diepvries|bevroren|roerbak|ijs\b/, 'diepvries'],
+  [/kattenvoer|perfect fit|katzen|kattenbak|hondenvoer/, 'huisdier'],
+  [/red bull|monster|cola|sap\b|frisdrank|water\b|bier|wijn/, 'dranken'],
+  [/kip|gehakt|vlees|zalm|vis|tonijn|garnal|biefstuk|worst|spek|ham\b/, 'vlees'],
+  [/kwark|yoghurt|skyr|melk|kaas|feta|eieren|ei\b|boter|room/, 'zuivel'],
+  [/brood|wrap|pita|bolletje/, 'brood'],
+  [/paprika|ui\b|uien|knoflook|tomaat|tomaten(?!blok)|komkommer|sla\b|spinazie|broccoli|wortel|appel|banaan|citroen|aardappel|kriel|avocado|courgette|champignon|bessen|fruit/, 'groente'],
+  [/rijst|pasta|quinoa|havermout|bonen|kikkererwten|linzen|blik|passata|tomatenblokjes|saus|olie|kruiden|bouillon|pindakaas|honing|koffie|thee/, 'houdbaar'],
+  [/wasmiddel|afwas|tandpasta|deo|shampoo|toiletpapier/, 'verzorging']];
+function aisleOf(it) {
+  if (it.category && CAT2AISLE[it.category]) return CAT2AISLE[it.category];
+  const n = (it.name || '').toLowerCase();
+  for (const [re, a] of NAME2AISLE) if (re.test(n)) return a;
+  return 'overig';
+}
+function aisleOrder(chain) {
+  const custom = cur?.aisle_order?.[chain] || cur?.aisle_order?.default;
+  const keys = AISLES.map(a => a[0]);
+  return Array.isArray(custom) && custom.length ? [...custom.filter(k => keys.includes(k)), ...keys.filter(k => !custom.includes(k))] : keys;
+}
+function groupByAisle(store) {
+  const order = aisleOrder(store.chain), label = Object.fromEntries(AISLES);
+  const groups = new Map(order.map(k => [k, []]));
+  for (const it of store.items || []) groups.get(aisleOf(it))?.push(it) ?? groups.get('overig').push(it);
+  return [...groups.entries()].filter(([, v]) => v.length).map(([k, v]) => ({key:k, label:label[k], items:v}));
 }
 
 function itemHTML(it) {
@@ -743,7 +786,7 @@ $('#ksearch').addEventListener('input', renderBook);
 function listText() {
   if (!cur) return '';
   const lines = [];
-  for (const s of cur.stores||[]) { lines.push((s.label||s.chain).toUpperCase()); for (const it of s.items||[]) lines.push(`${checks.has(it.id)?'[x]':'[ ]'} ${it.name}${it.qty_advice?' ('+it.qty_advice+')':''} ${eur(it.price)} ${it.mechanism||''}`.trim()); lines.push(''); }
+  for (const s of cur.stores||[]) { lines.push((s.label||s.chain).toUpperCase()); for (const it of groupByAisle(s).flatMap(g => g.items)) lines.push(`${checks.has(it.id)?'[x]':'[ ]'} ${it.name}${it.qty_advice?' ('+it.qty_advice+')':''} ${eur(it.price)} ${it.mechanism||''}`.trim()); lines.push(''); }
   if ((cur.regular||[]).length) { lines.push('ZONDER ACTIE'); for (const r of cur.regular) lines.push('[ ] ' + r.name); }
   return lines.join('\n');
 }

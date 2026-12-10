@@ -70,7 +70,8 @@ Schrijf met `db_write` (op `set`) naar `weeks/<week>` in artefact `4d0744d7-1bed
   "stores": [{"chain": "jumbo", "label": "Jumbo", "why": "<één zin>", "items": [
     {"id": "<id uit candidates>", "name": "", "brand": "", "staple": "<naam basisproduct of leeg>",
      "price": 0, "was": 0, "mechanism": "", "unit_price": 0, "unit": "kg", "valid_until": "YYYY-MM-DD",
-     "qty_advice": "", "reason": "<kort, waarom deze>", "saving_eur": 0, "loyalty": false, "recipes": ["<titel>"]}]}],
+     "qty_advice": "", "reason": "<kort, waarom deze>", "saving_eur": 0, "loyalty": false, "recipes": ["<titel>"],
+     "category": "<PrijsProfeet-categorie uit candidates, bijv. vlees; bij producten zonder actie de best passende: groente-fruit, brood-bakkerij, vlees, vis, zuivel-eieren, kaas, pasta-rijst-wereldkeuken, soepen-conserven-sauzen, diepvries, frisdrank, huisdier, huishouden>"}]}],
   "regular": [{"name": "", "note": ""}],
   "extras": [{"chain": "", "label": "", "name": "", "price": 0, "reason": ""}],
   "germany": {"verdict": "go|skip|none", "reason": "", "est_saving_eur": 0,
@@ -79,6 +80,7 @@ Schrijf met `db_write` (op `set`) naar `weeks/<week>` in artefact `4d0744d7-1bed
                "tags": [""], "meal": "diner|lunch", "from_cookbook": false, "uses_offers": ["Kipfilet (AH)"],
                "ingredients": [{"name": "", "qty": "", "home": false}], "steps": [""]}],
   "plan": [{"date": "2026-12-14", "diner": "kip-teriyaki-roerbak", "diner_note": null, "lunch": "kip-quinoa-lunchbakjes", "lunch_title": "Kip-quinoa lunchbakjes", "prep": null}],
+  "aisle_order": "<kopie van shopping.aisle_order uit profile.yaml>",
   "attribution": "Aanbiedingen via PrijsProfeet (prijsprofeet.nl) · Duitsland via marktguru."
 }
 

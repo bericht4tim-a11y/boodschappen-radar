@@ -37,6 +37,11 @@ planning:
 
 shopping:
   min_discount_pct_nonstaple: 35  # niet-basisproducten alleen bij flinke korting
+  # Looproute: volgorde van afdelingen in de winkel. Sleutels: groente, brood, vlees, zuivel,
+  # houdbaar, diepvries, dranken, huisdier, verzorging, overig. Ontbrekende komen achteraan.
+  aisle_order:
+    default: [groente, brood, vlees, zuivel, houdbaar, diepvries, dranken, huisdier, verzorging]
+    # albert_heijn: [groente, brood, zuivel, vlees, houdbaar, diepvries, dranken, huisdier, verzorging]
   stockpile_ok:                   # houdbaar: mag je bij een goede deal inslaan
     - kattenvoer
     - energiedrank
