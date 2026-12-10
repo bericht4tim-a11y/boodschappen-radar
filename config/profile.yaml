@@ -68,3 +68,7 @@ staples:
   - {name: Diepvriesgroente, nl: [roerbakgroente, diepvries broccoli, sperziebonen diepvries], exclude: [saus, maaltijd], priority: 2}
 
 excluded_brands: []
+
+# Afvalkalender: adres staat in repo-secrets AFVAL_POSTCODE / AFVAL_HUISNUMMER (niet hier).
+afval:
+  inzamelaar: avri
