@@ -23,10 +23,10 @@
  "health": {
   "ok": true,
   "chains": {
-   "albert_heijn": 3437,
-   "jumbo": 2072,
+   "albert_heijn": 3436,
+   "jumbo": 2087,
    "lidl": 144,
-   "aldi": 202,
+   "aldi": 206,
    "plus": 1893
   },
   "degraded": []
@@ -199,7 +199,7 @@
     "unit": "kg",
     "quantity": "130g",
     "valid_from": "2026-11-25",
-    "valid_until": "2026-12-29",
+    "valid_until": "2027-01-05",
     "url": "https://www.jumbo.com/producten/jumbo-mini-kipfilet-lapjes-gemarineerd-130g-767377TRA",
     "staple": "Kipfilet",
     "priority": 1,
@@ -731,7 +731,7 @@
  "germany": {
   "mega_deals": [
    {
-    "id": "rewe:5586703512987967982",
+    "id": "rewe:112285883861141609",
     "chain": "rewe",
     "name": "Monster Energy - Energy Drink - HINWEIS: MIT APP 0.10 € REWE BONUS versch. Sorten, koffeinhaltig, je 0,5-l-Dose zzgl. 0.25 Pfand",
     "price": 0.89,
@@ -740,7 +740,7 @@
     "priority": 2
    },
    {
-    "id": "kaufland:6543702088838415416",
+    "id": "kaufland:7501214298014889015",
     "chain": "kaufland",
     "name": "Monster Energy - Energy Drink - versch. Sorten, koffeinhaltig (+ 0.25 Pfand) je 0,5-l-Dose",
     "price": 0.88,
