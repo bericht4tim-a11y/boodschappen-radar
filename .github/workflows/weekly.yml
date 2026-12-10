@@ -30,7 +30,7 @@ jobs:
       - run: pip install pyyaml
 
       - name: Test pipeline
-        run: python tests/test_pipeline.py
+        run: python tests/test_pipeline.py && python tests/test_afval.py
 
       - name: NL (PrijsProfeet)
         env:
@@ -41,6 +41,14 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_de.py
 
+      - name: Afvalkalender (Avri)
+        continue-on-error: true
+        env:
+          AFVAL_POSTCODE: ${{ secrets.AFVAL_POSTCODE }}
+          AFVAL_HUISNUMMER: ${{ secrets.AFVAL_HUISNUMMER }}
+          AFVAL_TOEVOEGING: ${{ secrets.AFVAL_TOEVOEGING }}
+        run: python scripts/fetch_afval.py
+
       - name: Samenvoegen en voorselectie
         run: python scripts/pipeline.py
 
@@ -49,4 +57,5 @@ jobs:
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
           git add data/candidates.json data/health.json data/offers-index.json data/weeks
+          [ -f data/afval.json ] && git add data/afval.json || true
           git diff --cached --quiet || (git commit -m "Folders $(date +%G-W%V)" && git push)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boodschappen-radar</title>
-<meta name="claude:search" content="Wekelijkse boodschappenlijst samengesteld uit supermarktaanbiedingen, gegroepeerd per winkel, met recepten van de week, een kookboek, een voorraadlijst en een scherm om ideeën uit GitHub-issues te beoordelen. Je vinkt producten af, beoordeelt recepten met sterren en een oordeel, en bouwt zo een eigen receptenverzameling op. Ook een check of een rit naar een Duitse supermarkt de moeite waard is. Lijkt op een afvinkbaar kassabonnetje met een receptenboekje.">
+<meta name="claude:search" content="Wekelijkse boodschappenlijst samengesteld uit supermarktaanbiedingen, gegroepeerd per winkel, met recepten van de week, een kookboek, een voorraadlijst, een afvalkalender en een scherm om ideeën uit GitHub-issues te beoordelen. Je vinkt producten af, beoordeelt recepten met sterren en een oordeel, en bouwt zo een eigen receptenverzameling op. Ook een check of een rit naar een Duitse supermarkt de moeite waard is. Lijkt op een afvinkbaar kassabonnetje met een receptenboekje.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -67,11 +67,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <a href="#recepten" data-tab="recepten">Recepten <span id="rcount"></span></a>
       <a href="#kookboek" data-tab="kookboek">Kookboek <span id="kcount"></span></a>
       <a href="#voorraad" data-tab="voorraad">Voorraad <span id="pcount"></span></a>
+      <a href="#afval" data-tab="afval">Afval</a>
       <a href="#ideeen" data-tab="ideeen">Ideeën <span id="icount"></span></a>
     </nav>
   </div>
 </header>
 
+<style>
+.abanner{display:none;align-items:center;gap:12px;padding:10px max(4vw,16px);font-weight:700;color:#111}
+.abanner .dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff8}
+.abanner a{margin-left:auto;color:inherit;font-weight:600}
+</style>
+<div class="abanner" id="abanner" role="status"></div>
 <p class="sample band" id="samplenote" hidden style="padding-block:12px 0;margin:0;font-size:13px;color:var(--mute)">Voorbeeldweek: je eerste echte lijst en recepten verschijnen na de eerste wekelijkse run.</p>
 
 <style>
@@ -243,6 +250,32 @@ ol.steps li{margin-bottom:6px}
     </div>
     <div id="pstarter"></div>
     <div class="plist" id="plist"></div>
+  </div>
+</section>
+
+<style>
+.ahero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-radius:16px;padding:20px;margin-bottom:22px;color:#111}
+.ahero .bin{width:72px;height:88px}
+.ahero h2{font-size:clamp(28px,4.5vw,44px)}
+.ahero p{margin:4px 0 0;font-size:16px}
+.amonth{margin-top:18px}
+.amonth h3{font-size:18px;margin-bottom:6px;text-transform:capitalize}
+.arow{display:grid;grid-template-columns:110px auto minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.arow .d{font-variant-numeric:tabular-nums;white-space:nowrap}
+.arow .rel{color:var(--mute);font-size:14px}
+.achip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:3px 10px 3px 6px;border-radius:999px;background:var(--paper)}
+.achip i{width:12px;height:12px;border-radius:50%}
+.alegend{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.asrc{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:600px){.arow{grid-template-columns:90px minmax(0,1fr)}.arow .rel{grid-column:1/-1}}
+</style>
+<section class="band view" id="v-afval" hidden aria-label="Afvalkalender">
+  <div class="wrap">
+    <p class="sample" id="asample" hidden style="font-size:13px;color:var(--mute);margin:0 0 10px">Voorbeeldkalender: de echte ophaaldagen van Avri verschijnen zodra het adres in GitHub staat en de workflow heeft gedraaid.</p>
+    <div id="ahero"></div>
+    <div class="alegend" id="alegend"></div>
+    <div id="alist"></div>
+    <p class="asrc" id="asrc"></p>
   </div>
 </section>
 
@@ -445,7 +478,7 @@ let db = null, sample = true, weeks = [], cur = null, checks = new Set(), prefs 
 /* ---------- tabs ---------- */
 function showTab() {
   const h = location.hash.slice(1);
-  const t = /^idee-\d+$/.test(h) ? 'idee' : ['lijst','recepten','kookboek','voorraad','ideeen'].includes(h) ? h : 'lijst';
+  const t = /^idee-\d+$/.test(h) ? 'idee' : ['lijst','recepten','kookboek','voorraad','afval','ideeen'].includes(h) ? h : 'lijst';
   if (t === 'idee' && typeof renderDetail === 'function') renderDetail(+h.split('-')[1]);
   for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + t;
   const tt = t === 'idee' ? 'ideeen' : t;
@@ -811,6 +844,63 @@ async function loadPantry() {
   catch (e) { console.warn(e); }
 }
 
+
+/* ---------- afval ---------- */
+const ACOL = {gft:'#3e9b3a', pmd:'#f08a00', papier:'#2f6fd6', rest:'#7d8489', kerstboom:'#1f5c2e', textiel:'#8e44ad', glas:'#17a2b8', snoeiafval:'#6b8e23', kca:'#c0392b'};
+let afval = null, afvalSample = false;
+function sampleAfval() {
+  const base = new Date(); const t = isoDate(base);
+  const types = [['gft','GFT'],['pmd','PMD'],['rest','Restafval'],['papier','Papier']];
+  const items = [];
+  for (let w = 0; w < 9; w++) {
+    const [ty, lb] = types[w % 4];
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1 + w * 7);
+    items.push({date: isoDate(d), type: ty, label: lb});
+    if (w % 2 === 0) items.push({date: isoDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 3)), type: 'pmd', label: 'PMD'});
+  }
+  return {items: items.sort((a,b) => a.date.localeCompare(b.date)), fetched: t};
+}
+function daysBetween(a, b) { const [y1,m1,d1] = a.split('-').map(Number), [y2,m2,d2] = b.split('-').map(Number); return Math.round((Date.UTC(y2,m2-1,d2) - Date.UTC(y1,m1-1,d1)) / 864e5); }
+function relLabel(n) { return n === 0 ? 'vandaag' : n === 1 ? 'morgen' : n < 7 ? `over ${n} dagen` : `over ${Math.round(n/7)} wk`; }
+function binSVG(c) { return `<svg class="bin" viewBox="0 0 72 88" aria-hidden="true"><rect x="10" y="20" width="52" height="64" rx="6" fill="${c}"/><rect x="10" y="20" width="52" height="64" rx="6" fill="#000" opacity=".12" clip-path="inset(0 26px 0 0)"/><rect x="6" y="12" width="60" height="10" rx="4" fill="${c}"/><rect x="6" y="12" width="60" height="10" rx="4" fill="#000" opacity=".18"/><rect x="28" y="6" width="16" height="8" rx="3" fill="${c}"/><circle cx="20" cy="84" r="4" fill="#222"/><circle cx="52" cy="84" r="4" fill="#222"/></svg>`; }
+function renderAfval() {
+  if (!afval) return;
+  const today = isoDate(new Date());
+  const up = (afval.items || []).filter(i => i.date >= today);
+  $('#asample').hidden = !afvalSample;
+  // hero: eerstvolgende ophaaldag (alle soorten van die dag)
+  const first = up[0];
+  if (first) {
+    const same = up.filter(i => i.date === first.date), n = daysBetween(today, first.date), c = ACOL[same[0].type] || '#999';
+    $('#ahero').innerHTML = `<div class="ahero" style="background:color-mix(in srgb, ${c} 22%, var(--bg))">${binSVG(c)}<div><h2>${esc(same.map(x => x.label).join(' + '))} ${esc(relLabel(n))}</h2><p>${esc(dmy(first.date))}${n === 1 ? ' — zet de container vanavond aan de straat' : n === 0 ? ' — vóór 07:30 aan de straat' : ''}</p></div></div>`;
+  } else $('#ahero').innerHTML = '<div class="empty">Geen ophaaldagen gevonden.</div>';
+  const kinds = [...new Map(up.map(i => [i.type, i.label])).entries()];
+  $('#alegend').innerHTML = kinds.map(([t, l]) => `<span class="achip"><i style="background:${ACOL[t] || '#999'}"></i>${esc(l)}</span>`).join('');
+  const months = new Map();
+  for (const i of up.slice(0, 40)) { const k = i.date.slice(0, 7); (months.get(k) || months.set(k, []).get(k)).push(i); }
+  $('#alist').innerHTML = [...months.entries()].map(([k, rows]) => {
+    const [y, m] = k.split('-').map(Number);
+    return `<div class="amonth"><h3>${esc(new Date(y, m-1, 1).toLocaleDateString('nl-NL', {month:'long', year:'numeric'}))}</h3>${rows.map(i => `<div class="arow"><span class="d">${esc(dmy(i.date))}</span><span class="achip"><i style="background:${ACOL[i.type] || '#999'}"></i>${esc(i.label)}</span><span class="rel">${esc(relLabel(daysBetween(today, i.date)))}</span></div>`).join('')}</div>`;
+  }).join('');
+  $('#asrc').textContent = afvalSample ? '' : `Bron: Avri, opgehaald ${afval.fetched ? dmy(afval.fetched) : ''}.`;
+  // banner: vandaag, of morgen vanaf 12:00
+  const now = new Date(), tom = isoDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+  const tday = up.filter(i => i.date === today && now.getHours() < 12), tmr = now.getHours() >= 12 ? up.filter(i => i.date === tom) : [];
+  const show = tday.length ? tday : tmr, b = $('#abanner');
+  if (show.length && !afvalSample) {
+    const c = ACOL[show[0].type] || '#999';
+    b.style.display = 'flex'; b.style.background = `color-mix(in srgb, ${c} 35%, #fff)`;
+    b.innerHTML = `<span class="dot" style="background:${c}"></span><span>${esc(show.map(x => x.label).join(' + '))} ${tday.length ? 'vandaag' : 'morgen'} aan de straat</span><a href="#afval">Kalender</a>`;
+  } else b.style.display = 'none';
+}
+async function loadAfval() {
+  if (db) {
+    try { const d = await db.doc('afval/kalender').get(); if (d.exists && (d.data().items || []).length) { afval = d.data(); afvalSample = false; renderAfval(); return; } }
+    catch (e) { console.warn(e); }
+  }
+  afval = sampleAfval(); afvalSample = true; renderAfval();
+}
+
 /* ---------- ideeën ---------- */
 const REPO = {owner:'bericht4tim-a11y', repo:'boodschappen-radar'};
 const SNAPSHOT = [{"number": 1, "title": "Epic: Boodschappen-radar uitbouwen tot huishoud-artefact", "labels": ["epic", "huishouden"], "body": "## Doel\nEén artefact waarin we het hele huishouden bijhouden, met Boodschappen als eerste onderdeel.\n\n## Architectuurbesluit (voorstel)\n- **Dit artefact groeit uit tot het huishoud-artefact**, in plaats van een nieuw artefact dat dit insluit. De database (recepten, beoordelingen, voorkeuren, afvinkjes) hoort bij dit artefact; een nieuw artefact begint leeg, en artefacten kunnen elkaar niet insluiten.\n- Eén database, met per onderdeel een eigen deel: `boodschappen/…`, `voorraad/…`, `kat/…`, `huis/…`, `taken/…`.\n- Eén repo voor al het ophaalwerk (GitHub Actions) en één wekelijkse taak die als huishoud-assistent alle onderdelen langsloopt.\n- Delen met je vriendin: zij heeft een Claude-account nodig om af te vinken of te wijzigen.\n\n## Volgorde (voorstel)\n1. Vandaag-scherm + Voorraad\n2. Maaltijdplanning\n3. Kat, Taken, Afval\n4. Huis-onderhoud, Vaste lasten\n\nDe onderdelen staan als losse issues met het label `huishouden`."}, {"number": 2, "title": "Vandaag-scherm", "labels": ["huishouden", "idee"], "body": "Eén startscherm met wat er vandaag speelt:\n- wat eten we vanavond (uit maaltijdplanning/recepten)\n- welke huishoudtaak is aan de beurt, en voor wie\n- welke container gaat morgen aan de straat\n- open punten op de boodschappenlijst\n- kat: voer bijna op / afspraak binnenkort\n\n**Afhankelijk van:** de onderdelen die het samenvat; begint met boodschappen + recepten."}, {"number": 3, "title": "Voorraad: ruim / bijna op / op", "labels": ["huishouden", "idee"], "body": "Uitwerking staat in `TODO.md`.\n- Status per product, geen aantallen; collectie `pantry`.\n- Eenmalig samen invoeren (rijst, pasta, havermout, blikken tomaat, olie, kruiden, kattenvoer, energiedrank).\n- Wekelijkse taak: `ruim` niet op de lijst en in recepten `home: true`; `bijna op` alleen bij een actie; `op` altijd op de lijst.\n- Afvinken op de boodschappenlijst zet een voorraadproduct terug op `ruim`."}, {"number": 4, "title": "Maaltijdplanning: recepten over de week verdelen", "labels": ["huishouden", "idee"], "body": "- De wekelijkse taak verdeelt de 4 recepten over de dagen, rekening houdend met houdbaarheid (vis/kip vroeg in de week) en meal prep.\n- Dagen zonder koken (uit eten, sporten) aan te geven, zodat er minder recepten komen.\n- Koppeling met het Vandaag-scherm."}, {"number": 5, "title": "Taken: schoonmaakrooster dat rouleert", "labels": ["huishouden", "idee"], "body": "- Terugkerende taken met interval (wekelijks, maandelijks) en wie aan de beurt is.\n- Rouleren tussen jullie twee; afvinken met datum.\n- Achterstallige taken bovenaan."}, {"number": 6, "title": "Kat: voer, ontworming, vlooien, dierenarts", "labels": ["huishouden", "idee"], "body": "- Herinneringen op vaste intervallen (ontworming, vlooienmiddel, vaccinatie/dierenarts).\n- Voorraad Perfect Fit gekoppeld aan de kattenvoer-countdown (zie boodschappen-issue).\n- Logboek: gewicht, bijzonderheden."}, {"number": 7, "title": "Huis: onderhoudsplanning", "labels": ["huishouden", "idee"], "body": "Jaarplanning met per item 'laatst gedaan' en 'volgende keer':\n- vloerverwarming (Danfoss), ventilatiefilters, rookmelders testen, afvoeren ontstoppen, ramen, dakgoot.\n- Notities en kosten per onderhoudsbeurt."}, {"number": 8, "title": "Afvalkalender", "labels": ["huishouden", "idee"], "body": "- Ophaaldagen per container automatisch ophalen via GitHub Actions (bron uitzoeken: afvalkalender-API van de inzamelaar).\n- Op het Vandaag-scherm: 'morgen GFT'.\n- **Eerst checken:** of de bron vanuit GitHub Actions bereikbaar is."}, {"number": 9, "title": "Vaste lasten en abonnementen", "labels": ["huishouden", "idee"], "body": "- Overzicht van abonnementen en vaste lasten met bedrag, interval en opzegdatum.\n- Signaal een paar weken vóór een automatische verlenging.\n- Bewust zonder rekeningnummers of inloggegevens."}, {"number": 10, "title": "Nepkorting-check met prijsgeschiedenis", "labels": ["boodschappen", "idee"], "body": "- `data/weeks/` bewaart al elke week; daaruit per basisproduct de laagste prijs van de laatste 8 weken halen.\n- Label 'geen echte deal' als de actieprijs niet onder de gangbare prijs ligt.\n- Kleine prijslijn per product in het artefact."}, {"number": 11, "title": "Kwark-bonusritme voorspellen", "labels": ["boodschappen", "idee"], "body": "- Bijhouden hoe vaak Zaanse Hoeve magere kwark in de AH-bonus zit.\n- Melding 'volgende week waarschijnlijk bonus: nu niet inslaan' of juist 'inslaan, bonus is net geweest'.\n- Werkt pas na een aantal weken data."}, {"number": 12, "title": "Producten in schapvolgorde per winkel", "labels": ["boodschappen", "idee"], "body": "- Lijst per winkel sorteren in looproute (groente → vlees → zuivel → houdbaar → non-food).\n- Volgorde per keten configureerbaar in `profile.yaml`; PrijsProfeet-categorie als basis."}, {"number": 13, "title": "Winkelmodus voor de telefoon", "labels": ["boodschappen", "idee"], "body": "- Eén winkel tegelijk, grote letters, afvinken met één tik, afgevinkte items naar onderen.\n- Snelle wissel tussen winkels."}, {"number": 14, "title": "Duitsland-teller en statiegeldzak", "labels": ["boodschappen", "idee"], "body": "- Totaal bespaard met Duitse ritten dit jaar.\n- Teller voor blikjes met Duits statiegeld (€0,25) die bij de volgende rit mee moeten.\n- Advies combineert statiegeld terugbrengen met de volgende mega deal."}, {"number": 15, "title": "Kattenvoer-countdown", "labels": ["boodschappen", "idee"], "body": "- Op basis van gekochte hoeveelheid en verbruik per dag: 'nog ±9 dagen Perfect Fit'.\n- Kattenvoer op de lijst zetten als er een actie is én de voorraad binnen ~2 weken op is."}, {"number": 16, "title": "Eiwit per euro: ranglijst van de week", "labels": ["boodschappen", "idee"], "body": "- Per actie eiwit per euro berekenen (voedingswaarden nodig: PrijsProfeet product-detail of schatting).\n- Top 5 goedkoopste eiwitbronnen van de week in het artefact en als input voor recepten."}, {"number": 17, "title": "Samen afvinken en winkels verdelen", "labels": ["boodschappen", "idee"], "body": "- Artefact delen met je vriendin; live dezelfde lijst afvinken.\n- Per winkel aangeven wie gaat ('jij AH, ik Lidl').\n- Beoordelingen in het kookboek per persoon in plaats van één gedeelde score (optioneel)."}, {"number": 18, "title": "Productlijst aanleveren en profiel vullen", "labels": ["setup"], "body": "De basisproducten in `config/profile.yaml` (kipfilet, eieren, gehakt, havermout, diepvriesgroente) zijn nog voorbeelden. Vervangen door de echte lijst, met zoektermen, categorieën en uitsluitwoorden."}, {"number": 19, "title": "Drempels voor Duitsland bijstellen", "labels": ["setup"], "body": "`min_trip_saving_eur` (nu €25) en `trip_cost_eur` (nu €12) in `config/profile.yaml` zijn schattingen. Afstemmen op de echte rit (afstand, tijd, stroom)."}];
@@ -988,11 +1078,11 @@ $('#sub').textContent = 'Laden… ' + $('#sub').textContent;
   try {
     db = await window.claude?.use?.('db');
     clearTimeout(timer);
-    if (!db) { useSample(); loadIdeas(); loadPantry(); return; }
+    if (!db) { useSample(); loadIdeas(); loadPantry(); loadAfval(); return; }
     const [ws, ps, rs] = await Promise.all([db.collection('weeks').get(), db.collection('prefs').get(), db.collection('recipes').get()]);
     for (const d of ps.docs) prefs[d.id] = d.data();
     weeks = ws.docs.map(d => d.id).sort().reverse();
-    if (!weeks.length) { useSample(); loadIdeas(); loadPantry(); return; }
+    if (!weeks.length) { useSample(); loadIdeas(); loadPantry(); loadAfval(); return; }
     sample = false;
     book = {};
     for (const d of rs.docs) book[d.id] = {...d.data()};
@@ -1001,6 +1091,7 @@ $('#sub').textContent = 'Laden… ' + $('#sub').textContent;
   } catch (err) { clearTimeout(timer); console.warn(err); useSample(); }
   loadIdeas();
   loadPantry();
+  loadAfval();
 })();
 }
 </script>
