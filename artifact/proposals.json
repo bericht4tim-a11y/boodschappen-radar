@@ -383,25 +383,37 @@
   ]
  },
  "15": {
-  "summary": "Schatten hoe lang het kattenvoer nog meegaat, zodat je op tijd en bij een actie inslaat.",
+  "summary": "Uit wat je per dag geeft en wat er in huis ligt uitrekenen hoe lang het Perfect Fit nog meegaat, zodat je op tijd en bij een actie inslaat.",
   "setup": [
-   "Bij 'gekocht' de hoeveelheid vastleggen; verbruik per dag één keer instellen.",
-   "Countdown in dagen op het Kat-blok en het Vandaag-scherm.",
-   "Op de lijst als er een actie is én de voorraad binnen 2 weken op is; altijd als hij binnen 4 dagen op is."
+   "Eenmalig: gram per dag en de zakgrootte die je meestal koopt.",
+   "Voorraad: aantal zakken (of gram) in huis; bij afvinken op de boodschappenlijst telt de gekochte hoeveelheid erbij.",
+   "Countdown in dagen = voorraad (g) ÷ gram per dag; zichtbaar bij Voorraad en in de balk bovenaan als het onder 7 dagen komt.",
+   "Wekelijkse taak: op de lijst als er een actie is én de voorraad binnen 3 weken op is; altijd als hij binnen 7 dagen op is. Duitsland telt mee bij grote voordeelverpakkingen.",
+   "Af en toe bijstellen: 'nu nog X zakken' corrigeert de schatting."
   ],
-  "mock": "<div class=\"mk\"><div class=\"mk-h\">Perfect Fit</div><div class=\"mk-bar\"><i style=\"width:30%\" class=\"warn\"></i></div><div class=\"mk-row\"><span>nog ±9 dagen</span><span class=\"mk-muted\">2 zakjes per dag</span></div><div class=\"mk-card\">Actie bij Jumbo: 2 voor € 9 → <b>inslaan</b></div></div>",
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Perfect Fit</div><div class=\"mk-bar\"><i style=\"width:35%\" class=\"warn\"></i></div><div class=\"mk-row\"><span>±2,1 kg in huis</span><span class=\"mk-chip warn\">nog ±26 dagen</span></div><div class=\"mk-row mk-muted\"><span>80 g per dag · zak 1,4 kg</span><span class=\"mk-btn sm\">bijwerken</span></div><div class=\"mk-card\">Actie bij Jumbo: 2 voor € 18 → <b>inslaan</b> (op over ±4 weken)</div></div>",
   "questions": [
    {
-    "id": "verbruik",
-    "q": "Hoeveel Perfect Fit gaat er per dag doorheen?",
+    "id": "gram_per_dag",
+    "q": "Hoeveel gram Perfect Fit geef je per dag (totaal)?",
+    "text": true
+   },
+   {
+    "id": "zakgrootte",
+    "q": "Welke zakgrootte koop je meestal (gram per zak)?",
+    "text": true
+   },
+   {
+    "id": "voorraad",
+    "q": "Hoeveel heb je nu in huis? (bijv. 2 zakken van 1,4 kg + een halve)",
     "text": true
    },
    {
     "id": "soort",
     "q": "Nat, droog of beide?",
     "options": [
-     "Nat",
      "Droog",
+     "Nat",
      "Beide"
     ]
    }
