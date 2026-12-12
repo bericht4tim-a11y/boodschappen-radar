@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thuis</title>
+<meta name="claude:search" content="Homepagina voor het huishouden met kleurige tegels per onderdeel: boodschappen, eten van vanavond, afvalkalender, voorraad, mail van gisteren en kortingscodes. Bovenaan een groet en een balk met wat vandaag aandacht vraagt; tegels linken door naar de onderdelen. Lijkt op een smart-home-dashboard of startscherm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm; a glance in the morning tells what needs doing
+   IDEA a smart-home start screen: one welcome card, then coloured tiles per part of the household
+   PICTURE the tile grid itself, each tile a tinted card with icon, big figure and one line
+   COLOUR off-white ground, deep leaf green hero, one tint per module (tomato, ochre, green, blue, purple, pink, teal)
+   TYPE Archivo wide 800 for figures, Archivo for text
+   LAYOUT phone: hero, attention pills, 2-column tiles; laptop: hero left of attention, 4-column tiles */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f5,#0f1412);--ink:light-dark(#121614,#eef2ef);--mute:light-dark(#5d6762,#9aa6a0);--card:light-dark(#ffffff,#1a211e);--line:light-dark(#dfe5e2,#2a332f);--leaf:#0f3d2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:16px max(16px,3vw) 32px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 22px 20px;color:#eaf5ef;background:radial-gradient(120% 140% at 100% 0%,#1f6b4d 0%,#0f3d2e 55%,#0b2d22 100%)}
+.hero svg.house{position:absolute;right:-8px;bottom:-6px;width:min(220px,42%);opacity:.16}
+.hero .date{font-size:13px;opacity:.8}
+.hero h1{font-size:clamp(28px,5vw,40px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:2px 0 0}
+.hero p{margin:8px 0 0;font-size:14px;opacity:.88;max-width:34ch}
+.attn{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;box-shadow:0 1px 0 #0000000f;text-decoration:none;min-height:36px}
+.pill i{width:9px;height:9px;border-radius:50%;flex:none}
+.sample{font-size:12px;color:var(--mute);margin:12px 0 0}
+@media(min-width:900px){.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:end}.attn{margin:0;align-content:end}}
+</style>
+<div class="top">
+  <header class="hero">
+    <svg class="house" viewBox="0 0 120 60" fill="none" stroke="#eaf5ef" stroke-width="2" aria-hidden="true"><path d="M10 58V30L40 8l30 22v28"/><path d="M30 58V40h20v18"/><path d="M70 58V36l22-16 22 16v22"/></svg>
+    <div class="date" id="date"></div>
+    <h1 id="greet">Welkom thuis</h1>
+    <p id="summary">Tegels laden…</p>
+  </header>
+  <div class="attn" id="attn" aria-label="Aandacht vandaag"></div>
+</div>
+
+<style>
+.view[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{position:relative;border-radius:20px;padding:14px;display:grid;gap:6px;align-content:start;color:#121614;text-decoration:none;min-height:150px;transition:transform .15s ease}
+.tile:hover{transform:translateY(-2px)}
+.tile .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ic svg{width:19px;height:19px}
+.chip{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fff;color:#121614;white-space:nowrap}
+.lbl{font-size:12px;font-weight:600;opacity:.7;margin-top:2px}
+.big{font-size:clamp(19px,2.4vw,22px);font-weight:800;font-stretch:112%;line-height:1.08;letter-spacing:-.01em}
+.sub{font-size:12px;opacity:.75}
+.bar{height:5px;border-radius:9px;background:#0000001a;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%}
+.codechip{justify-self:start;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:#121614;color:#fff;margin-top:2px}
+.stale{font-size:11px;color:#8a5a00;font-weight:700}
+.soon{border:1.5px dashed var(--line);color:var(--mute);background:transparent}
+.soon .ic{background:#b7bfbb}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:14px;padding:0 4px}
+</style>
+<main id="v-home" class="view">
+  <p class="sample" id="samplenote" hidden>Voorbeeldtegels: de echte gegevens verschijnen na de eerste verversing.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="foot"><span id="updated"></span><span>Tegels verversen elke ochtend</span></div>
+</main>
+
+<style>
+.sec{margin-top:16px;background:var(--card);border-radius:22px;padding:18px}
+.back{display:inline-block;font-weight:700;text-decoration:none;color:var(--leaf);padding:8px 0;min-height:40px}
+:root[data-theme=dark] .back{color:#9fe0bf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .back{color:#9fe0bf}}
+.sec h2{font-size:clamp(24px,4vw,32px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;margin:0 0 4px}
+.sec h3{font-size:16px;margin:18px 0 6px}
+.mlist{display:grid;gap:8px}
+.mitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--bg)}
+.mitem .from{font-size:12px;color:var(--mute)}
+.mitem .subj{font-weight:700}
+.mitem .sum{font-size:14px;grid-column:1/-1}
+.go{display:inline-flex;align-items:center;justify-content:center;background:#d14b8f;color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:10px;padding:8px 12px;min-height:40px;white-space:nowrap}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
+.code{border-radius:16px;padding:14px;background:#dcf3f2;color:#121614;display:grid;gap:6px}
+.code .c{font-size:20px;font-weight:800;letter-spacing:.05em;font-stretch:112%;overflow-wrap:anywhere}
+.code .meta{font-size:13px}
+.code .acts{display:flex;gap:8px;flex-wrap:wrap}
+.code button,.code a{border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;min-height:40px;background:#121614;color:#fff;text-decoration:none}
+.code a{background:#fff;color:#121614}
+.code.soon2{background:#fff1cc}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:16px;color:var(--mute)}
+</style>
+<section id="v-mail" class="view" hidden aria-label="Mail van gisteren">
+  <a class="back" href="#home">← Thuis</a>
+  <div class="sec" id="mailbox"></div>
+</section>
+<section id="v-codes" class="view" hidden aria-label="Kortingscodes">
+  <a class="back" href="#home">← Thuis</a>
+  <div class="sec"><h2>Kortingscodes</h2><p class="sub" style="opacity:1;color:var(--mute)">Uit je mail verzameld door de dagelijkse mailsamenvatting. Verlopen codes verdwijnen vanzelf.</p><div class="clist" id="clist"></div></div>
+</section>
+
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => typeof u === 'string' && /^https:\/\//.test(u) ? u : null;
+const isoDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dmy = s => { if (!s) return ''; const [y,m,d] = String(s).slice(0,10).split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString('nl-NL', {weekday:'short', day:'numeric', month:'short'}); };
+const daysBetween = (a, b) => { const [y1,m1,d1] = a.split('-').map(Number), [y2,m2,d2] = b.split('-').map(Number); return Math.round((Date.UTC(y2,m2-1,d2) - Date.UTC(y1,m1-1,d1)) / 864e5); };
+const rel = n => n === 0 ? 'vandaag' : n === 1 ? 'morgen' : n < 7 ? `over ${n} dagen` : `over ${Math.round(n/7)} wk`;
+const DOW = ['zo','ma','di','wo','do','vr','za'];
+
+const RADAR = 'https://claude.ai/artifact/AWggFS194cx2NN7zDVRAYQ';
+const ICONS = {
+  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11l2-8H6.2"/>',
+  pan:'<path d="M3 12h13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M16 12h5"/><path d="M8 8c0-1.5 1-1.5 1-3M12 8c0-1.5 1-1.5 1-3"/>',
+  bin:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  box:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+  cat:'<path d="M4 20c0-6 3-9 8-9s8 3 8 9"/><path d="M6 12L5 5l4 3M18 12l1-7-4 3"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  euro:'<path d="M17 6a7 7 0 1 0 0 12"/><path d="M4 10h9M4 14h9"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'
+};
+const COLORS = {tomato:['#d93a22','#fde4df'], ochre:['#c98a00','#fff1cc'], green:['#3e9b3a','#e1f2df'], blue:['#2f6fd6','#e1ebfb'], purple:['#8e44ad','#efe3f6'], pink:['#d14b8f','#fbe3ef'], teal:['#0f8b8d','#dcf3f2'], grey:['#7d8489','#eceeed']};
+const AFCOL = {gft:'#3e9b3a', pmd:'#f08a00', papier:'#2f6fd6', rest:'#7d8489', kerstboom:'#1f5c2e', textiel:'#8e44ad', glas:'#17a2b8'};
+const STATUS_DOT = {alert:'#d93a22', attention:'#f08a00', ok:'#3e9b3a'};
+
+const icon = (k, c) => `<span class="ic" style="background:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.home}</svg></span>`;
+
+const SAMPLE = {
+  tiles: [
+    {id:'boodschappen', title:'Boodschappen', icon:'cart', color:'tomato', order:10, headline:'7 open', lines:['AH · Lidl · PLUS'], badge:'€ 39', progress:58, link:RADAR+'#lijst'},
+    {id:'vanavond', title:'Vanavond', icon:'pan', color:'ochre', order:20, headline:'Kip teriyaki', lines:['25 min · 52 g eiwit'], badge:'vandaag', link:RADAR+'#recepten'},
+    {id:'voorraad', title:'Voorraad', icon:'box', color:'blue', order:40, headline:'1 op · 3 bijna', lines:['28 producten ruim'], progress:82, link:RADAR+'#voorraad', alerts:[{text:'Rijst op', level:'alert'}]},
+    {id:'kat', title:'Kat', icon:'cat', color:'purple', order:50, headline:'26 dagen', lines:['Perfect Fit · 2,1 kg'], link:RADAR+'#voorraad'}],
+  afval: {items: (() => { const b = new Date(), o = []; [['pmd','PMD',1],['gft','GFT',4],['papier','Papier',8]].forEach(([t,l,d]) => o.push({date:isoDate(new Date(b.getFullYear(),b.getMonth(),b.getDate()+d)), type:t, label:l})); return o; })()},
+  mail: {date:null, total:23, actions:[{from:'Energieleverancier', subject:'Factuur december', summary:'Betalen vóór 20 december.'},{from:'PostNL', subject:'Pakket ligt klaar', summary:'Ophalen bij het servicepunt, uiterlijk dinsdag.'}], highlights:[{from:'Bol', subject:'Weekendactie', summary:'20% korting op speelgoed met code.'}]},
+  codes: [{code:'KORTING20', shop:'Bol', discount:'20% op speelgoed', valid_until:isoDate(new Date(Date.now()+2*864e5))},{code:'WELKOM10', shop:'Picnic', discount:'€ 10 bij eerste bestelling'},{code:'ZOMER15', shop:'Decathlon', discount:'15%', valid_until:isoDate(new Date(Date.now()+20*864e5))}]
+};
+
+let db = null, sample = false, tiles = [], afval = null, mail = null, codes = [];
+
+/* ---------- afgeleide tegels ---------- */
+function afvalTile() {
+  const today = isoDate(new Date()), up = (afval?.items || []).filter(i => i.date >= today);
+  const t = {id:'afval', title:'Afval', icon:'bin', color:'green', order:30, link:RADAR+'#afval', alerts:[]};
+  if (!up.length) return {...t, headline:'Geen data', lines:['Kalender volgt van Avri'], status:'ok'};
+  const first = up[0], same = up.filter(i => i.date === first.date), n = daysBetween(today, first.date);
+  const next = up.find(i => i.date > first.date);
+  const name = same.map(x => x.label).join(' + ');
+  const now = new Date();
+  if ((n === 1 && now.getHours() >= 12) || (n === 0 && now.getHours() < 12))
+    t.alerts.push({text:`${name} ${n === 0 ? 'vandaag' : 'morgen'} aan de straat`, level:'attention', dot:AFCOL[same[0].type]});
+  return {...t, headline:name, badge:rel(n), badgeWarn:n <= 1, lines:[next ? `daarna ${next.label} op ${DOW[new Date(next.date+'T12:00').getDay()]}` : dmy(first.date)]};
+}
+function mailTile() {
+  const t = {id:'mail', title:'Mail van gisteren', icon:'mail', color:'pink', order:60, link:'#mail'};
+  if (!mail) return {...t, headline:'Nog geen samenvatting', lines:['Komt morgen rond 06:15']};
+  const a = (mail.actions || []).length;
+  return {...t, headline: a ? `${a} actie${a > 1 ? 's' : ''}` : 'Niets te doen', lines:[`${mail.total ?? '?'} mails${mail.generated ? ' · ' + new Date(mail.generated).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}) : ''}`],
+    alerts: a ? [{text:`${a} mail-actie${a > 1 ? 's' : ''}`, level:'attention', href:'#mail'}] : []};
+}
+function validCodes() { const t = isoDate(new Date()); return codes.filter(c => !c.valid_until || c.valid_until >= t).sort((a,b) => (a.valid_until || '9999').localeCompare(b.valid_until || '9999')); }
+function codesTile() {
+  const v = validCodes(), t = {id:'codes', title:'Kortingscodes', icon:'tag', color:'teal', order:70, link:'#codes'};
+  if (!v.length) return {...t, headline:'Geen codes', lines:['Worden uit je mail verzameld']};
+  const soon = v.find(c => c.valid_until && daysBetween(isoDate(new Date()), c.valid_until) <= 3);
+  return {...t, headline:`${v.length} code${v.length > 1 ? 's' : ''}`, lines:[soon ? `${soon.shop || 'Code'} verloopt ${rel(daysBetween(isoDate(new Date()), soon.valid_until))}` : 'Geen haast'], code:v[0].code};
+}
+const SOON = [{id:'financien', title:'Financiën', icon:'euro', order:90, soon:true}, {id:'energie', title:'Energie', icon:'bolt', order:91, soon:true}];
+const FIXED = [{id:'ideeen', title:'Ideeën', icon:'home', color:'grey', order:95, headline:'Backlog', lines:['Beoordelen en laten bouwen'], link:RADAR+'#ideeen'}];
+
+/* ---------- render ---------- */
+function tileHTML(t) {
+  if (t.soon) return `<div class="tile soon">${icon(t.icon,'#b7bfbb')}<div class="lbl">${esc(t.title)}</div><div class="sub">binnenkort</div></div>`;
+  const [c, tint] = COLORS[t.color] || COLORS.grey;
+  const href = t.link && (t.link.startsWith('#') || safeUrl(t.link)) ? t.link : null;
+  const stale = t.updated && t.stale_after_hours && (Date.now() - new Date(t.updated)) / 36e5 > t.stale_after_hours;
+  const inner = `<div class="row">${icon(t.icon, c)}${t.badge ? `<span class="chip" style="${t.badgeWarn ? 'background:#ffd9a6' : ''}">${esc(t.badge)}</span>` : ''}</div>
+    <div class="lbl">${esc(t.title)}</div>
+    <div class="big">${esc(t.headline || '')}</div>
+    ${(t.lines || []).slice(0, 2).map(l => `<div class="sub">${esc(l)}</div>`).join('')}
+    ${t.code ? `<span class="codechip">${esc(t.code)}</span>` : ''}
+    ${Number.isFinite(t.progress) ? `<div class="bar"><i style="width:${Math.max(0, Math.min(100, t.progress))}%;background:${c}"></i></div>` : ''}
+    ${stale ? '<div class="stale">verouderd</div>' : ''}`;
+  const ext = href && !href.startsWith('#');
+  return href ? `<a class="tile" style="background:${tint}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>` : `<div class="tile" style="background:${tint}">${inner}</div>`;
+}
+function allTiles() {
+  const base = tiles.filter(t => !['afval','mail','codes'].includes(t.id));
+  return [...base, afvalTile(), mailTile(), codesTile(), ...SOON.filter(s => !tiles.some(t => t.id === s.id)), ...FIXED.filter(s => !tiles.some(t => t.id === s.id))].sort((a,b) => (a.order ?? 50) - (b.order ?? 50));
+}
+function render() {
+  const now = new Date(), h = now.getHours();
+  $('#date').textContent = now.toLocaleDateString('nl-NL', {weekday:'long', day:'numeric', month:'long'}).replace(/^./, c => c.toUpperCase());
+  $('#greet').textContent = h < 6 ? 'Goedenacht' : h < 12 ? 'Goedemorgen' : h < 18 ? 'Goedemiddag' : 'Goedenavond';
+  const list = allTiles();
+  const nowMs = now.getTime();
+  const alerts = list.flatMap(t => (t.alerts || []).filter(a => (!a.from || new Date(a.from) <= nowMs) && (!a.until || new Date(a.until) >= nowMs)).map(a => ({...a, link: a.href || t.link})));
+  $('#summary').textContent = alerts.length ? `${alerts.length} ding${alerts.length > 1 ? 'en vragen' : ' vraagt'} aandacht. De rest loopt.` : 'Niets dat vandaag aandacht vraagt.';
+  $('#attn').innerHTML = alerts.map(a => {
+    const href = a.link && (String(a.link).startsWith('#') || safeUrl(a.link)) ? a.link : null, dot = a.dot || STATUS_DOT[a.level] || STATUS_DOT.attention;
+    const ext = href && !href.startsWith('#');
+    return `<a class="pill" ${href ? `href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}` : ''}><i style="background:${esc(dot)}"></i>${esc(a.text)}</a>`;
+  }).join('');
+  $('#tiles').innerHTML = list.map(tileHTML).join('');
+  $('#samplenote').hidden = !sample;
+  const upd = tiles.map(t => t.updated).filter(Boolean).sort().pop();
+  $('#updated').textContent = upd ? 'Bijgewerkt ' + new Date(upd).toLocaleString('nl-NL', {weekday:'short', hour:'2-digit', minute:'2-digit'}) : '';
+  renderMail(); renderCodes();
+}
+function renderMail() {
+  const m = mail;
+  if (!m) { $('#mailbox').innerHTML = '<h2>Mail van gisteren</h2><div class="empty">Nog geen samenvatting. De dagelijkse mailtaak vult dit elke ochtend rond 06:15.</div>'; return; }
+  const item = (x, act) => { const u = safeUrl(x.link); return `<div class="mitem"><div><div class="from">${esc(x.from || '')}</div><div class="subj">${esc(x.subject || '')}</div></div>${act && u ? `<a class="go" href="${esc(u)}" target="_blank" rel="noopener">Open in Gmail</a>` : '<span></span>'}${x.summary ? `<div class="sum">${esc(x.summary)}</div>` : ''}</div>`; };
+  $('#mailbox').innerHTML = `<h2>Mail van gisteren</h2><p style="margin:0;color:var(--mute)">${m.date ? esc(dmy(m.date)) + ' · ' : ''}${esc(m.total ?? '?')} mails</p>
+    ${(m.actions || []).length ? `<h3>Actie nodig</h3><div class="mlist">${m.actions.map(x => item(x, true)).join('')}</div>` : '<h3>Geen acties</h3>'}
+    ${(m.highlights || []).length ? `<h3>Verder het vermelden waard</h3><div class="mlist">${m.highlights.map(x => item(x, false)).join('')}</div>` : ''}
+    ${validCodes().length ? `<p style="margin-top:16px"><a class="back" href="#codes">Kortingscodes bekijken →</a></p>` : ''}`;
+}
+function renderCodes() {
+  const v = validCodes(), t = isoDate(new Date());
+  $('#clist').innerHTML = v.length ? v.map((c, i) => { const n = c.valid_until ? daysBetween(t, c.valid_until) : null, u = safeUrl(c.link);
+    return `<div class="code ${n !== null && n <= 3 ? 'soon2' : ''}"><div class="meta"><b>${esc(c.shop || 'Onbekende winkel')}</b>${c.discount ? ' · ' + esc(c.discount) : ''}</div><div class="c">${esc(c.code)}</div><div class="meta">${n === null ? 'Geen einddatum bekend' : 'Geldig t/m ' + esc(dmy(c.valid_until)) + ' (' + esc(rel(n)) + ')'}</div>
+      <div class="acts"><button type="button" data-copy="${i}">Kopieer</button>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">Bekijk mail</a>` : ''}</div></div>`; }).join('') : '<div class="empty">Nog geen geldige kortingscodes.</div>';
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const c = validCodes()[+b.dataset.copy]; if (!c) return;
+  try { await navigator.clipboard.writeText(c.code); b.textContent = 'Gekopieerd'; } catch { b.textContent = 'Kopiëren lukt niet'; }
+  setTimeout(() => b.textContent = 'Kopieer', 1600);
+});
+
+function route() {
+  const h = location.hash.slice(1) || 'home';
+  for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + (['mail','codes'].includes(h) ? h : 'home');
+  if (h !== 'home') scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+
+function useSample() { sample = true; tiles = SAMPLE.tiles; afval = SAMPLE.afval; mail = SAMPLE.mail; codes = SAMPLE.codes; render(); }
+
+route();
+useSample();
+$('#summary').textContent = 'Tegels laden…';
+(async () => {
+  try {
+    db = await window.claude?.use?.('db');
+    if (!db) { render(); return; }
+    const [ts, af, ml, cs] = await Promise.all([db.collection('tiles').get(), db.doc('afval/kalender').get(), db.doc('mail/latest').get(), db.collection('codes').get()]);
+    if (!ts.docs.length && !af.exists && !ml.exists) { render(); return; }
+    sample = false;
+    tiles = ts.docs.map(d => ({id: d.id, ...d.data()}));
+    afval = af.exists ? af.data() : null;
+    mail = ml.exists ? ml.data() : null;
+    codes = cs.docs.map(d => ({id: d.id, ...d.data()}));
+    render();
+  } catch (err) { console.warn(err); render(); }
+  setInterval(render, 10 * 60 * 1000); // datum, groet en 'morgen' blijven kloppen als de pagina open blijft
+})();
+}
+</script>
+</body>
+</html>

@@ -1,5 +1,12 @@
 # Tegelcontract voor het homescherm "Thuis"
 
+Thuis: https://claude.ai/artifact/2MeNSdtnTkPHUFtbutL7sU (artefact `0afb0b40-468e-4eef-aef5-83702c4b61ef`), bron in `thuis/index.html`.
+
+Wie schrijft wat:
+- Dagelijkse taak **Thuis bijwerken** (06:31): `tiles/boodschappen`, `tiles/vanavond`, `tiles/voorraad`, `afval/kalender`; ruimt verlopen `codes/*` op.
+- Dagelijkse taak **Mail naar Thuis** (06:20): `mail/latest` en `codes/<code>`.
+- Thuis rekent de tegels Afval, Mail en Kortingscodes zelf uit die gegevens uit, zodat "morgen" en "verloopt over 2 dagen" altijd kloppen.
+
 Elke module schrijft één document naar de database van het Thuis-artefact: `tiles/<module-id>`.
 Thuis rendert alle tegels generiek; een nieuwe module vraagt geen aanpassing aan Thuis.
 
