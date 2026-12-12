@@ -39,30 +39,57 @@
   ]
  },
  "2": {
-  "summary": "Eén scherm dat in vijf seconden laat zien wat er vandaag speelt, zonder dat je door tabbladen hoeft.",
+  "summary": "Een losse homepagina 'Thuis' met tegels voor elk onderdeel van het huishouden. De boodschappen-radar wordt één tegel; later komen er dashboards bij (financiën, energie, huis) zonder dat de homepagina zelf aangepast hoeft te worden.",
   "setup": [
-   "Blokken: Vanavond eten, Afval morgen, Taak van vandaag, Boodschappen open, Kat.",
-   "Elk blok is klikbaar naar het onderdeel zelf.",
-   "Blokken zonder inhoud verdwijnen (geen lege kaarten).",
-   "De volgorde past zich aan het moment aan: 's avonds eerst 'afval morgen'."
+   "Eigen artefact 'Thuis'. Elke module (Boodschappen, Financiën, Energie, …) blijft een eigen artefact met eigen database; een tegel linkt door naar het juiste tabblad (bijv. Boodschappen#afval).",
+   "Artefacten kunnen elkaars database niet lezen. Daarom schrijft elke module een samenvatting naar de database van Thuis: één document per tegel (`tiles/<module>`), volgens een vast tegelcontract.",
+   "Tegelcontract: titel, link, status (ok / let op / actie), kop, max. 3 regels, bijgewerkt-tijd, en optioneel ruwe data (bijv. ophaaldagen) zodat Thuis 'morgen' zelf kan uitrekenen.",
+   "Een dagelijkse taak 'Thuis bijwerken' (±06:30) leest de modules en ververst alle tegels; de wekelijkse boodschappentaak schrijft zijn tegel ook direct.",
+   "Nieuwe module = nieuw artefact + een regel in de dagelijkse taak. De homepagina rendert elke tegel generiek, dus geen code-aanpassing nodig.",
+   "Bovenaan een actiebalk met alles wat vandaag aandacht vraagt (afval morgen, voorraad op, kattenvoer < 7 dagen, rekening die verloopt).",
+   "Beperking: tegels zijn zo vers als de laatste verversing (dagelijks), niet live. Afvinken in de boodschappenlijst zie je dus pas de volgende ochtend op Thuis."
   ],
-  "mock": "<div class=\"mk\"><div class=\"mk-sub\">Woensdag 10 december</div><div class=\"mk-h\">Vandaag</div><div class=\"mk-row mk-card\"><span><b>Vanavond</b> · Kip teriyaki</span><span class=\"mk-chip\">25 min</span></div><div class=\"mk-row mk-card\"><span><b>Morgen</b> · GFT aan de straat</span><span class=\"mk-chip on\">morgen</span></div><div class=\"mk-row mk-card\"><span><b>Taak</b> · Badkamer schoonmaken</span><span class=\"mk-chip\">Tim</span></div><div class=\"mk-row mk-card\"><span><b>Boodschappen</b> · 7 open</span><span class=\"mk-chip\">AH · Lidl</span></div></div>",
+  "mock": "<div class=\"mk mk-phone\" style=\"max-width:340px\"><div class=\"mk-sub\">Zaterdag 12 december</div><div class=\"mk-h\">Goedemiddag, Tim</div><div class=\"mk-row mk-card\" style=\"background:#fff1c2\"><span><b>Let op</b> · PMD morgen aan de straat</span><span class=\"mk-chip warn\">morgen</span></div><div class=\"mk-grid2\"><div class=\"mk-card\"><b>Boodschappen</b><br>7 open · 3 winkels<br><span class=\"mk-chip on\">€ 39 voordeel</span></div><div class=\"mk-card\"><b>Vanavond</b><br>Kip teriyaki<br><span class=\"mk-chip\">25 min</span></div><div class=\"mk-card\"><b>Afval</b><br>PMD morgen<br><span class=\"mk-chip warn\">morgen</span></div><div class=\"mk-card\"><b>Voorraad</b><br>2 op · 3 bijna<br><span class=\"mk-chip bad\">aanvullen</span></div><div class=\"mk-card\"><b>Financiën</b><br>€ 1.284 vaste lasten<br><span class=\"mk-chip\">binnenkort</span></div><div class=\"mk-card\"><b>Energie</b><br>12 kWh gisteren<br><span class=\"mk-chip\">binnenkort</span></div></div><div class=\"mk-sub\">Bijgewerkt 06:31</div></div>",
   "questions": [
    {
-    "id": "blokken",
-    "q": "Welke blokken wil je zeker zien?",
+    "id": "naam",
+    "q": "Hoe moet de homepagina heten?",
     "options": [
-     "Eten + boodschappen",
-     "Alles uit het voorstel",
-     "Ook agenda/verjaardagen"
+     "Thuis",
+     "Huishouden",
+     "Ons huis"
     ]
    },
    {
-    "id": "start",
-    "q": "Moet Vandaag het startscherm worden?",
+    "id": "tegels",
+    "q": "Welke tegels wil je in de eerste versie?",
+    "options": [
+     "Boodschappen, Vanavond, Afval, Voorraad",
+     "Plus lege plekken voor Financiën en Energie",
+     "Alleen wat al bestaat"
+    ]
+   },
+   {
+    "id": "verversen",
+    "q": "Hoe vaak moeten de tegels ververst worden?",
+    "options": [
+     "Elke ochtend",
+     "Ochtend en avond",
+     "Alleen na de wekelijkse taak"
+    ]
+   },
+   {
+    "id": "extra",
+    "q": "Wat wil je nog meer op het homescherm? (bijv. weer, agenda, snelkoppelingen naar apps)",
+    "text": true
+   },
+   {
+    "id": "delen",
+    "q": "Moet je vriendin Thuis ook kunnen openen?",
     "options": [
      "Ja",
-     "Nee, Boodschappen blijft start"
+     "Nee",
+     "Later"
     ]
    }
   ]
