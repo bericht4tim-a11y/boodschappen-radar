@@ -555,5 +555,211 @@
     ]
    }
   ]
+ },
+ "20": {
+  "summary": "Eén blik op de hele week: eten, afval en verlopende codes per dag, bovenaan Thuis.",
+  "setup": [
+   "Horizontale strook onder de aandachtsbalk, 7 dagkaartjes; op de telefoon veegbaar.",
+   "Per dag maximaal 3 regels met icoon: pan (diner), bak (meal prep), container (afval), label (code verloopt).",
+   "Gegevens komen van de taak Thuis bijwerken: een extra document week/vooruit naast de tegels.",
+   "Tik op een dag opent het juiste onderdeel (recepten, afval of codes)."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Deze week</div><div class=\"mk-grid2\" style=\"grid-template-columns:repeat(4,1fr)\"><div class=\"mk-card\" style=\"outline:2px solid var(--leaf)\"><div class=\"mk-sub\" style=\"margin:0\">za 12</div><div>🍳 Shakshuka</div></div><div class=\"mk-card\"><div class=\"mk-sub\" style=\"margin:0\">zo 13</div><div>🥡 Meal prep</div><div>🍝 Restje</div></div><div class=\"mk-card\"><div class=\"mk-sub\" style=\"margin:0\">ma 14</div><div>🍗 Kip teriyaki</div></div><div class=\"mk-card\"><div class=\"mk-sub\" style=\"margin:0\">wo 16</div><div>🟦 Papier morgen</div><div class=\"mk-chip warn\">code verloopt</div></div></div></div>",
+  "questions": [
+   {
+    "id": "plek",
+    "q": "Waar wil je de week vooruit zien?",
+    "options": [
+     "Bovenaan Thuis",
+     "Onder de tegels",
+     "Als eigen tegel"
+    ]
+   },
+   {
+    "id": "dagen",
+    "q": "Hoeveel dagen vooruit?",
+    "options": [
+     "5",
+     "7",
+     "14"
+    ]
+   }
+  ]
+ },
+ "21": {
+  "summary": "Kortingscodes uit je mail verschijnen vanzelf bij de winkel waar je ze kunt gebruiken.",
+  "setup": [
+   "Mail naar Thuis zet bij elke code een veld 'shop_key' (albert_heijn, jumbo, lidl, picnic, …) als de winkel herkend wordt.",
+   "De wekelijkse boodschappentaak leest die codes mee en zet ze als regel bovenaan de winkel.",
+   "Alleen codes die vóór de week afloopt nog geldig zijn.",
+   "Minimale besteding wordt meegewogen: lukt die niet met de lijst, dan alleen als tip."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-row\"><span class=\"mk-h\">Albert Heijn</span><span class=\"mk-chip on\">€ 12,40 voordeel</span></div><div class=\"mk-card\" style=\"border-color:var(--tom)\"><b>Code AH5OP50</b> · € 5 korting vanaf € 50<div class=\"mk-muted\">geldig t/m vr 18 dec · uit mail van 11 dec</div><div class=\"mk-btn sm\" style=\"display:inline-block;margin-top:4px\">Kopieer</div></div><div class=\"mk-row\"><span>☐ Kipfilet 1 kg</span><span>€ 8,99</span></div><div class=\"mk-row\"><span>☐ Zaanse Hoeve kwark ×14</span><span>€ 1,69</span></div></div>",
+  "questions": [
+   {
+    "id": "webshops",
+    "q": "Welke winkels gebruik je ook online?",
+    "options": [
+     "Picnic",
+     "AH online",
+     "Geen"
+    ]
+   },
+   {
+    "id": "min",
+    "q": "Code ook tonen als de lijst onder het minimumbedrag blijft?",
+    "options": [
+     "Ja, als tip",
+     "Nee"
+    ]
+   }
+  ]
+ },
+ "22": {
+  "summary": "Een pushmelding op je telefoon de avond voordat er een container aan de straat moet.",
+  "setup": [
+   "Dagelijkse taak om 19:00 die afval/kalender leest; alleen als morgen een ophaaldag is volgt een melding.",
+   "Melding in één regel, met de soort(en) en een link naar Afval.",
+   "Werkt via de Claude-app op je telefoon (meldingen aan)."
+  ],
+  "mock": "<div class=\"mk mk-phone\"><div class=\"mk-muted\" style=\"text-align:center\">wo 16 dec · 19:00</div><div class=\"mk-card\"><div class=\"mk-sub\" style=\"margin:0\">CLAUDE</div><b>🟦 Papier morgen aan de straat</b><div class=\"mk-muted\">Donderdag 17 december · tik voor de kalender</div></div></div>",
+  "questions": [
+   {
+    "id": "tijd",
+    "q": "Hoe laat wil je de melding?",
+    "options": [
+     "18:00",
+     "19:00",
+     "20:00"
+    ]
+   },
+   {
+    "id": "ochtend",
+    "q": "Ook 's ochtends op de dag zelf?",
+    "options": [
+     "Ja",
+     "Nee"
+    ]
+   }
+  ]
+ },
+ "23": {
+  "summary": "Zie hoeveel de aanbiedingen je echt opleveren: per week, per maand en dit jaar.",
+  "setup": [
+   "Bron: weeks/* en checks/* in de radar; voordeel telt alleen mee voor afgevinkte items.",
+   "Thuis bijwerken schrijft een tegel 'bespaard' met de maand en het jaartotaal.",
+   "Op de radar een balkje per maand onder de lijst.",
+   "Duitsland-ritten tellen apart mee als je #14 bouwt."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-row\"><span class=\"mk-h\">Bespaard</span><span class=\"mk-chip on\">2026</span></div><div class=\"mk-big\">€ 84 <span class=\"mk-muted\" style=\"font-size:14px;font-weight:400\">in december</span></div><div class=\"mk-spark\"><i style=\"height:30%\"></i><i style=\"height:45%\"></i><i style=\"height:38%\"></i><i class=\"on\" style=\"height:70%\"></i></div><div class=\"mk-row\"><span class=\"mk-muted\">Dit jaar</span><b>€ 84</b></div></div>",
+  "questions": [
+   {
+    "id": "tellen",
+    "q": "Wat telt mee?",
+    "options": [
+     "Alleen afgevinkt",
+     "Alles op de lijst"
+    ]
+   }
+  ]
+ },
+ "24": {
+  "summary": "Acties uit je mail afvinken, zodat de aandachtsbalk alleen laat zien wat echt nog moet.",
+  "setup": [
+   "Vinkje per actie in #mail; opgeslagen als mail/done/<thread-id>.",
+   "Mail naar Thuis neemt open acties van eerdere dagen mee (max. 7 dagen oud).",
+   "Aandachtsbalk telt alleen open acties.",
+   "Optioneel: 'snooze tot morgen'."
+  ],
+  "mock": "<div class=\"mk mk-phone\"><div class=\"mk-h\">Mail-acties</div><div class=\"mk-row mk-card\"><span>☑ <s class=\"mk-muted\">Factuur Vattenfall betalen</s></span><span class=\"mk-chip\">klaar</span></div><div class=\"mk-row mk-card\"><span>☐ Pakket ophalen PostNL</span><span class=\"mk-chip warn\">vóór di</span></div><div class=\"mk-row mk-card\"><span>☐ Tandarts bevestigen</span><span class=\"mk-chip bad\">3 dagen open</span></div></div>",
+  "questions": [
+   {
+    "id": "snooze",
+    "q": "Wil je een knop 'later' (morgen opnieuw tonen)?",
+    "options": [
+     "Ja",
+     "Nee"
+    ]
+   }
+  ]
+ },
+ "25": {
+  "summary": "Een keukenscherm voor het recept van vanavond: één stap tegelijk, met timers en scherm-blijft-aan.",
+  "setup": [
+   "Knop 'Koken' op elk receptkaartje en op de tegel Vanavond.",
+   "Stappen schuiven met grote knoppen; ingrediënten in een uitklapper.",
+   "Tijden in een stap worden een timerknop; meerdere timers tegelijk mogelijk.",
+   "Na de laatste stap direct de sterren voor het kookboek."
+  ],
+  "mock": "<div class=\"mk mk-phone\"><div class=\"mk-row\"><span class=\"mk-sub\" style=\"margin:0\">STAP 3 VAN 4</span><span class=\"mk-chip\">Kip teriyaki</span></div><div class=\"mk-bar\"><i style=\"width:75%\"></i></div><div style=\"font-size:20px;font-weight:700;padding:12px 0\">Voeg de groente toe en roerbak 4 minuten.</div><div class=\"mk-btn\">⏱ Start 4:00</div><div class=\"mk-grid2\"><div class=\"mk-card\" style=\"text-align:center\">← Vorige</div><div class=\"mk-card\" style=\"text-align:center\">Volgende →</div></div></div>",
+  "questions": [
+   {
+    "id": "porties",
+    "q": "Hoeveelheden omrekenen naar aantal personen?",
+    "options": [
+     "Ja",
+     "Nee, altijd 2"
+    ]
+   }
+  ]
+ },
+ "26": {
+  "summary": "Geef zondag in één minuut door wat volgende week anders is, zodat lijst en recepten kloppen.",
+  "setup": [
+   "Weekcheck-kaart bovenaan de radar en als tegel op Thuis vanaf zondag 12:00 tot maandag 07:30.",
+   "Dagen aan/uit, aantal personen per dag (gasten), vrij tekstveld voor wensen.",
+   "Opslag in settings/planning (skip_next uitbreiden met people en wishes).",
+   "Optionele pushmelding zondag 19:00 als de check nog niet is ingevuld."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-h\">Volgende week (W51)</div><div class=\"mk-weeks\"><span class=\"on\">ma</span><span class=\"on\">di</span><span>wo</span><span class=\"on\">do</span><span class=\"on\">vr</span><span class=\"maybe\">za</span><span>zo</span></div><div class=\"mk-row\"><span>Koken</span><b>4 avonden</b></div><div class=\"mk-row\"><span>Gasten</span><span class=\"mk-chip\">za +2</span></div><div class=\"mk-card mk-muted\">Wens: iets met vis</div><div class=\"mk-btn\">Klaar, plan de week</div></div>",
+  "questions": [
+   {
+    "id": "melding",
+    "q": "Wil je zondag een herinnering?",
+    "options": [
+     "Ja, 19:00",
+     "Ja, 12:00",
+     "Nee"
+    ]
+   },
+   {
+    "id": "wie",
+    "q": "Mag je vriendin dit ook invullen?",
+    "options": [
+     "Ja",
+     "Nee"
+    ]
+   }
+  ]
+ },
+ "27": {
+  "summary": "Stroom- en gasverbruik op Thuis, met vergelijking en een signaal bij uitschieters.",
+  "setup": [
+   "Eigen artefact 'Energie' dat een tegel naar Thuis schrijft (tegelcontract).",
+   "Gegevens ophalen via GitHub Actions als de bron een API heeft; anders maandelijks meterstanden invullen.",
+   "Tegel: verbruik deze maand vs. vorige, en verwachte kosten.",
+   "Melding bij verbruik >30% boven normaal."
+  ],
+  "mock": "<div class=\"mk\"><div class=\"mk-row\"><span class=\"mk-h\">Energie</span><span class=\"mk-chip\">december</span></div><div class=\"mk-grid2\"><div class=\"mk-card\"><div class=\"mk-sub\" style=\"margin:0\">STROOM</div><div class=\"mk-big\">212 kWh</div><div class=\"mk-muted\">−8% vs nov</div></div><div class=\"mk-card\"><div class=\"mk-sub\" style=\"margin:0\">GAS</div><div class=\"mk-big\">96 m³</div><div class=\"mk-chip warn\">+22%</div></div></div><div class=\"mk-spark\"><i style=\"height:40%\"></i><i style=\"height:52%\"></i><i style=\"height:48%\"></i><i class=\"on\" style=\"height:80%\"></i></div></div>",
+  "questions": [
+   {
+    "id": "bron",
+    "q": "Hoe kunnen we je verbruik uitlezen?",
+    "options": [
+     "HomeWizard P1-meter",
+     "App van leverancier",
+     "Meterstanden zelf invullen",
+     "Weet ik niet"
+    ]
+   },
+   {
+    "id": "zonnepanelen",
+    "q": "Heb je zonnepanelen?",
+    "options": [
+     "Ja",
+     "Nee"
+    ]
+   }
+  ]
  }
 }
