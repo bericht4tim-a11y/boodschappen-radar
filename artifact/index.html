@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boodschappen-radar</title>
-<meta name="claude:search" content="Wekelijkse boodschappenlijst samengesteld uit supermarktaanbiedingen, gegroepeerd per winkel, met recepten van de week, een kookboek, een voorraadlijst, een afvalkalender en een scherm om ideeën uit GitHub-issues te beoordelen. Je vinkt producten af, beoordeelt recepten met sterren en een oordeel, en bouwt zo een eigen receptenverzameling op. Ook een check of een rit naar een Duitse supermarkt de moeite waard is. Lijkt op een afvinkbaar kassabonnetje met een receptenboekje.">
+<meta name="claude:search" content="Wekelijkse boodschappenlijst samengesteld uit supermarktaanbiedingen, gegroepeerd per winkel, met recepten van de week, een kookboek, en een voorraadlijst. Je vinkt producten af, beoordeelt recepten met sterren en een oordeel, en bouwt zo een eigen receptenverzameling op. Ook een check of een rit naar een Duitse supermarkt de moeite waard is. Lijkt op een afvinkbaar kassabonnetje met een receptenboekje.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +36,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
 .top h1{font-size:clamp(32px,5vw,48px)}
 .top p{margin:6px 0 0;opacity:.85}
+.home{color:var(--leafink);text-decoration:none;font-weight:700;opacity:.85;display:inline-block;padding:6px 0 4px}
+.home:hover{opacity:1;text-decoration:underline}
 .save{text-align:right}
 .save b{display:block;font-size:clamp(40px,7vw,72px);font-stretch:118%;font-weight:800;line-height:1;color:#ffd7cd}
 .save span{opacity:.85}
@@ -53,6 +55,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <header class="top band">
   <div class="wrap">
     <div>
+      <a class="home" href="https://claude.ai/artifact/2MeNSdtnTkPHUFtbutL7sU" target="_blank" rel="noopener">← Thuis</a>
       <h1 id="title">Boodschappen deze week</h1>
       <p id="sub">Laden…</p>
       <div class="weeksel">
@@ -67,18 +70,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <a href="#recepten" data-tab="recepten">Recepten <span id="rcount"></span></a>
       <a href="#kookboek" data-tab="kookboek">Kookboek <span id="kcount"></span></a>
       <a href="#voorraad" data-tab="voorraad">Voorraad <span id="pcount"></span></a>
-      <a href="#afval" data-tab="afval">Afval</a>
-      <a href="#ideeen" data-tab="ideeen">Ideeën <span id="icount"></span></a>
     </nav>
   </div>
 </header>
 
-<style>
-.abanner{display:none;align-items:center;gap:12px;padding:10px max(4vw,16px);font-weight:700;color:#111}
-.abanner .dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff8}
-.abanner a{margin-left:auto;color:inherit;font-weight:600}
-</style>
-<div class="abanner" id="abanner" role="status"></div>
 <p class="sample band" id="samplenote" hidden style="padding-block:12px 0;margin:0;font-size:13px;color:var(--mute)">Voorbeeldweek: je eerste echte lijst en recepten verschijnen na de eerste wekelijkse run.</p>
 
 <style>
@@ -254,156 +249,6 @@ ol.steps li{margin-bottom:6px}
   </div>
 </section>
 
-<style>
-.ahero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-radius:16px;padding:20px;margin-bottom:22px;color:#111}
-.ahero .bin{width:72px;height:88px}
-.ahero h2{font-size:clamp(28px,4.5vw,44px)}
-.ahero p{margin:4px 0 0;font-size:16px}
-.amonth{margin-top:18px}
-.amonth h3{font-size:18px;margin-bottom:6px;text-transform:capitalize}
-.arow{display:grid;grid-template-columns:110px auto minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.arow .d{font-variant-numeric:tabular-nums;white-space:nowrap}
-.arow .rel{color:var(--mute);font-size:14px}
-.achip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:3px 10px 3px 6px;border-radius:999px;background:var(--paper)}
-.achip i{width:12px;height:12px;border-radius:50%}
-.alegend{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.asrc{font-size:13px;color:var(--mute);margin-top:16px}
-@media(max-width:600px){.arow{grid-template-columns:90px minmax(0,1fr)}.arow .rel{grid-column:1/-1}}
-</style>
-<section class="band view" id="v-afval" hidden aria-label="Afvalkalender">
-  <div class="wrap">
-    <p class="sample" id="asample" hidden style="font-size:13px;color:var(--mute);margin:0 0 10px">Voorbeeldkalender: de echte ophaaldagen van Avri verschijnen zodra het adres in GitHub staat en de workflow heeft gedraaid.</p>
-    <div id="ahero"></div>
-    <div class="alegend" id="alegend"></div>
-    <div id="alist"></div>
-    <p class="asrc" id="asrc"></p>
-  </div>
-</section>
-
-<style>
-.ihead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:end;margin-bottom:18px}
-.ihead h2{font-size:clamp(28px,4vw,40px)}
-.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:10px;max-width:520px}
-.meter i{display:block;height:100%;background:var(--leaf);width:0}
-.tally{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-.tally b{font-size:24px;font-stretch:112%;display:block;line-height:1}
-.ilist{display:grid;gap:14px}
-.idea{border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:12px 24px}
-.idea[data-d=go]{border-left-color:var(--leaf)}
-.idea[data-d=later]{border-left-color:#d9a400}
-.idea[data-d=no]{border-left-color:var(--tom);opacity:.65}
-.idea h3{font-size:20px}
-.idea h3 a{color:inherit;text-decoration:none}
-.idea h3 a:hover{text-decoration:underline}
-.inum{color:var(--mute);font-weight:600;margin-right:6px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.chip{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--paper);color:var(--mute)}
-.ibody{font-size:15px;white-space:pre-wrap;margin:0;color:var(--ink)}
-.ibody.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.more{border:0;background:none;color:var(--leaf);font-weight:700;padding:4px 0;min-height:32px}
-.decide{display:grid;gap:8px;align-content:start}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 4px;font-weight:700;min-height:44px}
-.seg button[aria-pressed=true][data-v=go]{background:var(--leaf);color:#fff;border-color:var(--leaf)}
-.seg button[aria-pressed=true][data-v=later]{background:#d9a400;color:#111;border-color:#d9a400}
-.seg button[aria-pressed=true][data-v=no]{background:var(--tom);color:#fff;border-color:var(--tom)}
-.prio{display:flex;gap:4px;align-items:center;font-size:14px;color:var(--mute);flex-wrap:wrap}
-.decide textarea{width:100%;font:15px Archivo,sans-serif;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);min-height:44px;resize:vertical}
-.src{font-size:13px;color:var(--mute)}
-@media(max-width:720px){.idea{grid-template-columns:1fr}.ihead{grid-template-columns:1fr}}
-</style>
-<section class="band view" id="v-ideeen" hidden aria-label="Ideeën beoordelen">
-  <div class="wrap">
-    <div class="ihead">
-      <div>
-        <h2 id="ititle">Ideeën beoordelen</h2>
-        <div class="meter" aria-hidden="true"><i id="imeter"></i></div>
-        <p class="src" id="isrc">Issues laden…</p>
-      </div>
-      <div class="tally" id="itally"></div>
-    </div>
-    <div class="tools">
-      <div class="fb" id="ifilter" role="group" aria-label="Filter op besluit">
-        <button class="pill" type="button" data-f="open" aria-pressed="true">Te beoordelen</button>
-        <button class="pill" type="button" data-f="go" aria-pressed="false">Oppakken</button>
-        <button class="pill" type="button" data-f="later" aria-pressed="false">Later</button>
-        <button class="pill" type="button" data-f="no" aria-pressed="false">Nee</button>
-        <button class="pill" type="button" data-f="all" aria-pressed="false">Alles</button>
-        <button class="pill" type="button" data-f="done" aria-pressed="false">Gebouwd</button>
-      </div>
-      <div class="fb" id="ilabel" role="group" aria-label="Filter op onderdeel">
-        <button class="pill" type="button" data-l="" aria-pressed="true">Alle onderdelen</button>
-        <button class="pill" type="button" data-l="boodschappen" aria-pressed="false">Boodschappen</button>
-        <button class="pill" type="button" data-l="huishouden" aria-pressed="false">Huishouden</button>
-        <button class="pill" type="button" data-l="setup" aria-pressed="false">Setup</button>
-      </div>
-      <button class="pill" type="button" id="icopy" style="margin-left:auto">Kopieer besluiten</button>
-    </div>
-    <div class="ilist" id="ilist"></div>
-  </div>
-</section>
-
-<style>
-.dback{display:inline-block;color:var(--leaf);font-weight:700;text-decoration:none;padding:8px 0;min-height:44px}
-:root[data-theme=dark] .dback{color:#9fe0bf}
-.dgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
-.dgrid h2{font-size:clamp(28px,4vw,42px);margin:4px 0 10px}
-.dgrid h3{font-size:20px;margin:22px 0 8px}
-.dsum{font-size:18px;max-width:62ch}
-.dsetup{margin:0;padding-left:20px}
-.dsetup li{margin-bottom:6px}
-.qs{display:grid;gap:14px}
-.q{border:1px solid var(--line);border-radius:12px;padding:14px}
-.q p{margin:0 0 8px;font-weight:650}
-.q.done{border-color:var(--leaf)}
-.q input{width:100%;font:16px Archivo,sans-serif;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);min-height:44px}
-.mockwrap{position:sticky;top:16px}
-.mockwrap .cap{font-size:13px;color:var(--mute);margin:8px 0 0}
-.qbadge{font-size:12px;font-weight:700;color:var(--tom);margin-left:8px}
-.open-d{border:1px solid var(--leaf);color:var(--leaf);background:var(--bg);border-radius:8px;padding:8px 12px;font-weight:700;min-height:44px;margin-top:8px}
-:root[data-theme=dark] .open-d{color:#9fe0bf;border-color:#9fe0bf}
-@media(max-width:860px){.dgrid{grid-template-columns:1fr}.mockwrap{position:static}}
-/* mockup-bouwstenen */
-.mk{background:light-dark(#fbfcfb,#1b221f);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line);display:grid;gap:8px;font-size:14px;max-width:380px}
-.mk-phone{max-width:300px;border-width:6px;border-color:light-dark(#222,#444);border-radius:28px}
-.mk-h{font-weight:800;font-stretch:112%;font-size:18px}
-.mk-sub{font-size:12px;color:var(--mute);font-weight:700;margin-top:4px}
-.mk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dotted var(--line)}
-.mk-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.mk-row.mk-card{border-bottom:1px solid var(--line)}
-.mk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mk-chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--mute);white-space:nowrap}
-.mk-chip.on{background:color-mix(in srgb,var(--leaf) 18%,transparent);color:var(--leaf)}
-.mk-chip.warn{background:#fff1c2;color:#7a5a00}
-.mk-chip.bad{background:color-mix(in srgb,var(--tom) 16%,transparent);color:var(--tom)}
-.mk-btn{background:var(--leaf);color:#fff;border-radius:8px;padding:8px;text-align:center;font-weight:700}
-.mk-btn.sm{padding:2px 8px;font-size:12px}
-.mk-muted{color:var(--mute)}
-.mk-big{font-size:22px;font-weight:800;font-stretch:112%}
-.mk-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.mk-bar i{display:block;height:100%;background:var(--leaf)}
-.mk-bar i.warn{background:#d9a400}
-.mk-tabs{display:flex;gap:4px;flex-wrap:wrap}
-.mk-tabs span{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--paper)}
-.mk-tabs span.on{background:var(--leaf);color:#fff}
-.mk-spark{display:flex;align-items:flex-end;gap:4px;height:40px}
-.mk-spark i{flex:1;background:var(--line);border-radius:3px 3px 0 0}
-.mk-spark i.on{background:var(--leaf)}
-.mk-weeks{display:flex;gap:4px;flex-wrap:wrap}
-.mk-weeks span{font-size:11px;padding:4px 6px;border-radius:6px;background:var(--paper);color:var(--mute)}
-.mk-weeks span.on{background:var(--leaf);color:#fff}
-.mk-weeks span.maybe{outline:2px dashed var(--leaf)}
-.mk-big-row{font-size:18px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
-.mk-big-row.done{opacity:.45;text-decoration:line-through}
-.mk-rank{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center}
-.mk-rank i{height:10px;border-radius:99px;background:var(--leaf)}
-</style>
-<section class="band view" id="v-idee" hidden aria-label="Uitwerking van een idee">
-  <div class="wrap">
-    <a class="dback" href="#ideeen">← Alle ideeën</a>
-    <div id="ddetail"></div>
-  </div>
-</section>
 
 <footer class="band" style="font-size:13px;color:var(--mute);padding-top:0"><div class="wrap" id="attrib">Aanbiedingen via <a href="https://www.prijsprofeet.nl" style="color:inherit">PrijsProfeet</a> · Duitsland via marktguru. Prijzen kunnen per filiaal afwijken. Voedingswaarden per portie zijn schattingen.</div></footer>
 
@@ -480,12 +325,10 @@ let db = null, sample = true, weeks = [], cur = null, checks = new Set(), prefs 
 /* ---------- tabs ---------- */
 function showTab() {
   const h = location.hash.slice(1);
-  const t = /^idee-\d+$/.test(h) ? 'idee' : ['lijst','recepten','kookboek','voorraad','afval','ideeen'].includes(h) ? h : 'lijst';
-  if (t === 'idee' && typeof renderDetail === 'function') renderDetail(+h.split('-')[1]);
+  const t = ['lijst','recepten','kookboek','voorraad'].includes(h) ? h : 'lijst';
   for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + t;
-  const tt = t === 'idee' ? 'ideeen' : t;
+  const tt = t;
   for (const a of document.querySelectorAll('.tabs a')) a.dataset.tab === tt ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
-  if (t === 'idee') scrollTo(0, 0);
 }
 addEventListener('hashchange', showTab);
 
@@ -888,229 +731,7 @@ async function loadPantry() {
 }
 
 
-/* ---------- afval ---------- */
-const ACOL = {gft:'#3e9b3a', pmd:'#f08a00', papier:'#2f6fd6', rest:'#7d8489', kerstboom:'#1f5c2e', textiel:'#8e44ad', glas:'#17a2b8', snoeiafval:'#6b8e23', kca:'#c0392b'};
-let afval = null, afvalSample = false;
-function sampleAfval() {
-  const base = new Date(); const t = isoDate(base);
-  const types = [['gft','GFT'],['pmd','PMD'],['rest','Restafval'],['papier','Papier']];
-  const items = [];
-  for (let w = 0; w < 9; w++) {
-    const [ty, lb] = types[w % 4];
-    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1 + w * 7);
-    items.push({date: isoDate(d), type: ty, label: lb});
-    if (w % 2 === 0) items.push({date: isoDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 3)), type: 'pmd', label: 'PMD'});
-  }
-  return {items: items.sort((a,b) => a.date.localeCompare(b.date)), fetched: t};
-}
-function daysBetween(a, b) { const [y1,m1,d1] = a.split('-').map(Number), [y2,m2,d2] = b.split('-').map(Number); return Math.round((Date.UTC(y2,m2-1,d2) - Date.UTC(y1,m1-1,d1)) / 864e5); }
-function relLabel(n) { return n === 0 ? 'vandaag' : n === 1 ? 'morgen' : n < 7 ? `over ${n} dagen` : `over ${Math.round(n/7)} wk`; }
-function binSVG(c) { return `<svg class="bin" viewBox="0 0 72 88" aria-hidden="true"><rect x="10" y="20" width="52" height="64" rx="6" fill="${c}"/><rect x="10" y="20" width="52" height="64" rx="6" fill="#000" opacity=".12" clip-path="inset(0 26px 0 0)"/><rect x="6" y="12" width="60" height="10" rx="4" fill="${c}"/><rect x="6" y="12" width="60" height="10" rx="4" fill="#000" opacity=".18"/><rect x="28" y="6" width="16" height="8" rx="3" fill="${c}"/><circle cx="20" cy="84" r="4" fill="#222"/><circle cx="52" cy="84" r="4" fill="#222"/></svg>`; }
-function renderAfval() {
-  if (!afval) return;
-  const today = isoDate(new Date());
-  const up = (afval.items || []).filter(i => i.date >= today);
-  $('#asample').hidden = !afvalSample;
-  // hero: eerstvolgende ophaaldag (alle soorten van die dag)
-  const first = up[0];
-  if (first) {
-    const same = up.filter(i => i.date === first.date), n = daysBetween(today, first.date), c = ACOL[same[0].type] || '#999';
-    $('#ahero').innerHTML = `<div class="ahero" style="background:color-mix(in srgb, ${c} 22%, var(--bg))">${binSVG(c)}<div><h2>${esc(same.map(x => x.label).join(' + '))} ${esc(relLabel(n))}</h2><p>${esc(dmy(first.date))}${n === 1 ? ' — zet de container vanavond aan de straat' : n === 0 ? ' — vóór 07:30 aan de straat' : ''}</p></div></div>`;
-  } else $('#ahero').innerHTML = '<div class="empty">Geen ophaaldagen gevonden.</div>';
-  const kinds = [...new Map(up.map(i => [i.type, i.label])).entries()];
-  $('#alegend').innerHTML = kinds.map(([t, l]) => `<span class="achip"><i style="background:${ACOL[t] || '#999'}"></i>${esc(l)}</span>`).join('');
-  const months = new Map();
-  for (const i of up.slice(0, 40)) { const k = i.date.slice(0, 7); (months.get(k) || months.set(k, []).get(k)).push(i); }
-  $('#alist').innerHTML = [...months.entries()].map(([k, rows]) => {
-    const [y, m] = k.split('-').map(Number);
-    return `<div class="amonth"><h3>${esc(new Date(y, m-1, 1).toLocaleDateString('nl-NL', {month:'long', year:'numeric'}))}</h3>${rows.map(i => `<div class="arow"><span class="d">${esc(dmy(i.date))}</span><span class="achip"><i style="background:${ACOL[i.type] || '#999'}"></i>${esc(i.label)}</span><span class="rel">${esc(relLabel(daysBetween(today, i.date)))}</span></div>`).join('')}</div>`;
-  }).join('');
-  $('#asrc').textContent = afvalSample ? '' : `Bron: Avri, opgehaald ${afval.fetched ? dmy(afval.fetched) : ''}.`;
-  // banner: vandaag, of morgen vanaf 12:00
-  const now = new Date(), tom = isoDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
-  const tday = up.filter(i => i.date === today && now.getHours() < 12), tmr = now.getHours() >= 12 ? up.filter(i => i.date === tom) : [];
-  const show = tday.length ? tday : tmr, b = $('#abanner');
-  if (show.length && !afvalSample) {
-    const c = ACOL[show[0].type] || '#999';
-    b.style.display = 'flex'; b.style.background = `color-mix(in srgb, ${c} 35%, #fff)`;
-    b.innerHTML = `<span class="dot" style="background:${c}"></span><span>${esc(show.map(x => x.label).join(' + '))} ${tday.length ? 'vandaag' : 'morgen'} aan de straat</span><a href="#afval">Kalender</a>`;
-  } else b.style.display = 'none';
-}
-async function loadAfval() {
-  if (db) {
-    try { const d = await db.doc('afval/kalender').get(); if (d.exists && (d.data().items || []).length) { afval = d.data(); afvalSample = false; renderAfval(); return; } }
-    catch (e) { console.warn(e); }
-  }
-  afval = sampleAfval(); afvalSample = true; renderAfval();
-}
 
-/* ---------- ideeën ---------- */
-const REPO = {owner:'bericht4tim-a11y', repo:'boodschappen-radar'};
-const SNAPSHOT = [{"number": 1, "title": "Epic: Boodschappen-radar uitbouwen tot huishoud-artefact", "labels": ["epic", "huishouden"], "body": "## Doel\nEén artefact waarin we het hele huishouden bijhouden, met Boodschappen als eerste onderdeel.\n\n## Architectuurbesluit (voorstel)\n- **Dit artefact groeit uit tot het huishoud-artefact**, in plaats van een nieuw artefact dat dit insluit. De database (recepten, beoordelingen, voorkeuren, afvinkjes) hoort bij dit artefact; een nieuw artefact begint leeg, en artefacten kunnen elkaar niet insluiten.\n- Eén database, met per onderdeel een eigen deel: `boodschappen/…`, `voorraad/…`, `kat/…`, `huis/…`, `taken/…`.\n- Eén repo voor al het ophaalwerk (GitHub Actions) en één wekelijkse taak die als huishoud-assistent alle onderdelen langsloopt.\n- Delen met je vriendin: zij heeft een Claude-account nodig om af te vinken of te wijzigen.\n\n## Volgorde (voorstel)\n1. Vandaag-scherm + Voorraad\n2. Maaltijdplanning\n3. Kat, Taken, Afval\n4. Huis-onderhoud, Vaste lasten\n\nDe onderdelen staan als losse issues met het label `huishouden`."}, {"number": 2, "title": "Vandaag-scherm", "labels": ["huishouden", "idee"], "body": "Eén startscherm met wat er vandaag speelt:\n- wat eten we vanavond (uit maaltijdplanning/recepten)\n- welke huishoudtaak is aan de beurt, en voor wie\n- welke container gaat morgen aan de straat\n- open punten op de boodschappenlijst\n- kat: voer bijna op / afspraak binnenkort\n\n**Afhankelijk van:** de onderdelen die het samenvat; begint met boodschappen + recepten."}, {"number": 3, "title": "Voorraad: ruim / bijna op / op", "labels": ["huishouden", "idee"], "body": "Uitwerking staat in `TODO.md`.\n- Status per product, geen aantallen; collectie `pantry`.\n- Eenmalig samen invoeren (rijst, pasta, havermout, blikken tomaat, olie, kruiden, kattenvoer, energiedrank).\n- Wekelijkse taak: `ruim` niet op de lijst en in recepten `home: true`; `bijna op` alleen bij een actie; `op` altijd op de lijst.\n- Afvinken op de boodschappenlijst zet een voorraadproduct terug op `ruim`."}, {"number": 4, "title": "Maaltijdplanning: recepten over de week verdelen", "labels": ["huishouden", "idee"], "body": "- De wekelijkse taak verdeelt de 4 recepten over de dagen, rekening houdend met houdbaarheid (vis/kip vroeg in de week) en meal prep.\n- Dagen zonder koken (uit eten, sporten) aan te geven, zodat er minder recepten komen.\n- Koppeling met het Vandaag-scherm."}, {"number": 5, "title": "Taken: schoonmaakrooster dat rouleert", "labels": ["huishouden", "idee"], "body": "- Terugkerende taken met interval (wekelijks, maandelijks) en wie aan de beurt is.\n- Rouleren tussen jullie twee; afvinken met datum.\n- Achterstallige taken bovenaan."}, {"number": 6, "title": "Kat: voer, ontworming, vlooien, dierenarts", "labels": ["huishouden", "idee"], "body": "- Herinneringen op vaste intervallen (ontworming, vlooienmiddel, vaccinatie/dierenarts).\n- Voorraad Perfect Fit gekoppeld aan de kattenvoer-countdown (zie boodschappen-issue).\n- Logboek: gewicht, bijzonderheden."}, {"number": 7, "title": "Huis: onderhoudsplanning", "labels": ["huishouden", "idee"], "body": "Jaarplanning met per item 'laatst gedaan' en 'volgende keer':\n- vloerverwarming (Danfoss), ventilatiefilters, rookmelders testen, afvoeren ontstoppen, ramen, dakgoot.\n- Notities en kosten per onderhoudsbeurt."}, {"number": 8, "title": "Afvalkalender", "labels": ["huishouden", "idee"], "body": "- Ophaaldagen per container automatisch ophalen via GitHub Actions (bron uitzoeken: afvalkalender-API van de inzamelaar).\n- Op het Vandaag-scherm: 'morgen GFT'.\n- **Eerst checken:** of de bron vanuit GitHub Actions bereikbaar is."}, {"number": 9, "title": "Vaste lasten en abonnementen", "labels": ["huishouden", "idee"], "body": "- Overzicht van abonnementen en vaste lasten met bedrag, interval en opzegdatum.\n- Signaal een paar weken vóór een automatische verlenging.\n- Bewust zonder rekeningnummers of inloggegevens."}, {"number": 10, "title": "Nepkorting-check met prijsgeschiedenis", "labels": ["boodschappen", "idee"], "body": "- `data/weeks/` bewaart al elke week; daaruit per basisproduct de laagste prijs van de laatste 8 weken halen.\n- Label 'geen echte deal' als de actieprijs niet onder de gangbare prijs ligt.\n- Kleine prijslijn per product in het artefact."}, {"number": 11, "title": "Kwark-bonusritme voorspellen", "labels": ["boodschappen", "idee"], "body": "- Bijhouden hoe vaak Zaanse Hoeve magere kwark in de AH-bonus zit.\n- Melding 'volgende week waarschijnlijk bonus: nu niet inslaan' of juist 'inslaan, bonus is net geweest'.\n- Werkt pas na een aantal weken data."}, {"number": 12, "title": "Producten in schapvolgorde per winkel", "labels": ["boodschappen", "idee"], "body": "- Lijst per winkel sorteren in looproute (groente → vlees → zuivel → houdbaar → non-food).\n- Volgorde per keten configureerbaar in `profile.yaml`; PrijsProfeet-categorie als basis."}, {"number": 13, "title": "Winkelmodus voor de telefoon", "labels": ["boodschappen", "idee"], "body": "- Eén winkel tegelijk, grote letters, afvinken met één tik, afgevinkte items naar onderen.\n- Snelle wissel tussen winkels."}, {"number": 14, "title": "Duitsland-teller en statiegeldzak", "labels": ["boodschappen", "idee"], "body": "- Totaal bespaard met Duitse ritten dit jaar.\n- Teller voor blikjes met Duits statiegeld (€0,25) die bij de volgende rit mee moeten.\n- Advies combineert statiegeld terugbrengen met de volgende mega deal."}, {"number": 15, "title": "Kattenvoer-countdown", "labels": ["boodschappen", "idee"], "body": "- Op basis van gekochte hoeveelheid en verbruik per dag: 'nog ±9 dagen Perfect Fit'.\n- Kattenvoer op de lijst zetten als er een actie is én de voorraad binnen ~2 weken op is."}, {"number": 16, "title": "Eiwit per euro: ranglijst van de week", "labels": ["boodschappen", "idee"], "body": "- Per actie eiwit per euro berekenen (voedingswaarden nodig: PrijsProfeet product-detail of schatting).\n- Top 5 goedkoopste eiwitbronnen van de week in het artefact en als input voor recepten."}, {"number": 17, "title": "Samen afvinken en winkels verdelen", "labels": ["boodschappen", "idee"], "body": "- Artefact delen met je vriendin; live dezelfde lijst afvinken.\n- Per winkel aangeven wie gaat ('jij AH, ik Lidl').\n- Beoordelingen in het kookboek per persoon in plaats van één gedeelde score (optioneel)."}, {"number": 18, "title": "Productlijst aanleveren en profiel vullen", "labels": ["setup"], "body": "De basisproducten in `config/profile.yaml` (kipfilet, eieren, gehakt, havermout, diepvriesgroente) zijn nog voorbeelden. Vervangen door de echte lijst, met zoektermen, categorieën en uitsluitwoorden."}, {"number": 19, "title": "Drempels voor Duitsland bijstellen", "labels": ["setup"], "body": "`min_trip_saving_eur` (nu €25) en `trip_cost_eur` (nu €12) in `config/profile.yaml` zijn schattingen. Afstemmen op de echte rit (afstand, tijd, stroom)."}];
-const DLABEL = {go:'Oppakken', later:'Later', no:'Nee'};
-const PLABEL = {1:'Hoog', 2:'Midden', 3:'Laag'};
-let issues = SNAPSHOT, ideas = {}, ifilter = 'open', ilabel = '', openBodies = new Set(), live = false;
-
-function cleanBody(b) { return String(b||'').replace(/\n*---\n_Generated by[\s\S]*$/,'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/`([^`]+)`/g,'$1').trim(); }
-function parseIssues(payload) {
-  let p = payload;
-  if (p && Array.isArray(p.content)) { const t = p.content.find(c => c.type === 'text'); p = t ? t.text : p; }
-  if (typeof p === 'string') { try { p = JSON.parse(p); } catch { return null; } }
-  const arr = Array.isArray(p) ? p : p?.issues;
-  if (!Array.isArray(arr)) return null;
-  return arr.map(i => ({number:i.number, title:i.title, body:i.body, labels:(i.labels||[]).map(l => typeof l === 'string' ? l : l.name)}))
-            .filter(i => i.number);
-}
-
-function renderIdeas() {
-  const byNum = new Map(issues.map(i => [i.number, i]));
-  // gebouwde ideeën staan in de db als done; die tonen we ook als GitHub (of de momentopname) ze nog als open geeft
-  for (const [n, s] of Object.entries(ideas)) if (s.done && !byNum.has(+n)) byNum.set(+n, {number:+n, title:s.title||('#'+n), body:'', labels:[]});
-  const everything = [...byNum.values()].sort((a,b) => a.number - b.number);
-  const doneList = everything.filter(i => ideas[i.number]?.done);
-  const all = everything.filter(i => !ideas[i.number]?.done);
-  const decided = all.filter(i => ideas[i.number]?.decision).length;
-  $('#icount').textContent = all.length - decided ? `(${all.length - decided})` : '';
-  $('#imeter').style.width = all.length ? (decided / all.length * 100) + '%' : '0';
-  const cnt = k => all.filter(i => ideas[i.number]?.decision === k).length;
-  $('#itally').innerHTML = `<span><b class="num">${decided}/${all.length}</b>beoordeeld</span><span><b class="num">${cnt('go')}</b>oppakken</span><span><b class="num">${cnt('later')}</b>later</span><span><b class="num">${cnt('no')}</b>nee</span><span><b class="num">${doneList.length}</b>gebouwd</span>`;
-  const list = (ifilter === 'done' ? doneList : all).filter(i => {
-    if (ifilter === 'done') return !ilabel || i.labels.includes(ilabel);
-    const d = ideas[i.number]?.decision;
-    if (ifilter === 'open' && d) return false;
-    if (['go','later','no'].includes(ifilter) && d !== ifilter) return false;
-    return !ilabel || i.labels.includes(ilabel);
-  }).sort((a,b) => (ideas[a.number]?.priority||9) - (ideas[b.number]?.priority||9) || a.number - b.number);
-  $('#ilist').innerHTML = list.length ? list.map(ideaHTML).join('') :
-    `<div class="empty">${ifilter === 'open' ? 'Alles is beoordeeld. Zeg in de chat “pak de goedgekeurde ideeën op”.' : 'Niets in deze selectie.'}</div>`;
-}
-
-function ideaHTML(i) {
-  const s = ideas[i.number] || {};
-  if (s.done) return `<article class="idea" data-n="${esc(i.number)}" data-d="go"><div><h3><a href="#idee-${esc(i.number)}"><span class="inum">#${esc(i.number)}</span>${esc(i.title)}</a> <span class="chip">gebouwd${s.done_at ? ' ' + esc(s.done_at) : ''}</span></h3>${s.done_note ? `<p class="ibody">${esc(s.done_note)}</p>` : ''}</div><div></div></article>`;
-  const body = cleanBody(i.body), long = body.split('\n').length > 4 || body.length > 280;
-  const url = `https://github.com/${REPO.owner}/${REPO.repo}/issues/${i.number}`;
-  return `<article class="idea" data-n="${esc(i.number)}" data-d="${esc(s.decision||'')}">
-    <div>
-      <h3><a href="#idee-${esc(i.number)}"><span class="inum">#${esc(i.number)}</span>${esc(i.title)}</a>${openQ(i.number) ? `<span class="qbadge">${openQ(i.number)} vra${openQ(i.number)>1?'gen':'ag'} open</span>` : ''}</h3>
-      <div class="chips">${i.labels.filter(l => l !== 'idee').map(l => `<span class="chip">${esc(l)}</span>`).join('')}</div>
-      <p class="ibody ${long && !openBodies.has(i.number) ? 'clamp' : ''}">${esc(body)}</p>
-      ${long ? `<button class="more" type="button" data-act="more">${openBodies.has(i.number) ? 'Minder' : 'Meer lezen'}</button>` : ''}
-      ${props[i.number] ? `<div><a class="open-d" href="#idee-${esc(i.number)}" style="display:inline-block;text-decoration:none">Uitwerking en mockup →</a></div>` : ''}
-    </div>
-    <div class="decide">
-      <div class="seg" role="group" aria-label="Besluit">${Object.entries(DLABEL).map(([k,l]) => `<button type="button" data-act="decide" data-v="${k}" aria-pressed="${s.decision===k}">${l}</button>`).join('')}</div>
-      <div class="prio">Prioriteit ${[1,2,3].map(n => `<button class="pill" type="button" data-act="prio" data-v="${n}" aria-pressed="${s.priority===n}">${PLABEL[n]}</button>`).join('')}</div>
-      <textarea data-act="inote" rows="2" placeholder="Opmerking, bijv. alleen voor AH" aria-label="Opmerking bij #${esc(i.number)}">${esc(s.note||'')}</textarea>
-    </div>
-  </article>`;
-}
-
-async function saveIdea(n, patch) {
-  const i = issues.find(x => x.number === n);
-  ideas[n] = {...(ideas[n]||{}), ...patch, number:n, title:i?.title||'', updated:new Date().toISOString()};
-  if (!db) return;
-  try { await db.doc('ideas/' + n).set(ideas[n]); } catch (e) { console.warn(e); }
-}
-
-$('#v-ideeen').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const card = b.closest('.idea'), n = card ? +card.dataset.n : null;
-  if (b.dataset.act === 'decide') { const v = ideas[n]?.decision === b.dataset.v ? null : b.dataset.v; saveIdea(n, {decision:v}); renderIdeas(); return; }
-  if (b.dataset.act === 'prio') { const v = ideas[n]?.priority === +b.dataset.v ? null : +b.dataset.v; saveIdea(n, {priority:v}); renderIdeas(); return; }
-  if (b.dataset.act === 'more') { openBodies.has(n) ? openBodies.delete(n) : openBodies.add(n); renderIdeas(); return; }
-  if (b.closest('#ifilter')) { ifilter = b.dataset.f; for (const x of document.querySelectorAll('#ifilter button')) x.setAttribute('aria-pressed', x === b); renderIdeas(); return; }
-  if (b.closest('#ilabel')) { ilabel = b.dataset.l; for (const x of document.querySelectorAll('#ilabel button')) x.setAttribute('aria-pressed', x === b); renderIdeas(); return; }
-});
-$('#v-ideeen').addEventListener('change', e => {
-  if (e.target.dataset.act === 'inote') { const n = +e.target.closest('.idea').dataset.n; saveIdea(n, {note:e.target.value.trim()}); }
-});
-$('#icopy').addEventListener('click', async () => {
-  const line = k => issues.filter(i => ideas[i.number]?.decision === k).sort((a,b)=>(ideas[a.number].priority||9)-(ideas[b.number].priority||9))
-    .map(i => `#${i.number} ${i.title}${ideas[i.number].priority?` (${PLABEL[ideas[i.number].priority]})`:''}${ideas[i.number].note?` – ${ideas[i.number].note}`:''}`);
-  const ansLines = issues.filter(i => Object.keys(ideas[i.number]?.answers||{}).length).map(i => `#${i.number}: ` + Object.entries(ideas[i.number].answers).map(([k,v]) => `${k}=${v}`).join('; '));
-  const txt = ['OPPAKKEN', ...line('go'), '', 'LATER', ...line('later'), '', 'NEE', ...line('no'), '', 'ANTWOORDEN', ...ansLines].join('\n');
-  try { await navigator.clipboard.writeText(txt); $('#icopy').textContent = 'Gekopieerd'; } catch { $('#icopy').textContent = 'Kopiëren lukt niet'; }
-  setTimeout(() => $('#icopy').textContent = 'Kopieer besluiten', 1800);
-});
-
-
-let props = {};
-const openQ = n => { const q = props[n]?.questions || []; const a = ideas[n]?.answers || {}; return q.filter(x => !a[x.id]).length; };
-function decideHTML(n) {
-  const s = ideas[n] || {};
-  return `<div class="decide" data-n="${esc(n)}">
-      <div class="seg" role="group" aria-label="Besluit">${Object.entries(DLABEL).map(([k,l]) => `<button type="button" data-act="decide" data-v="${k}" aria-pressed="${s.decision===k}">${l}</button>`).join('')}</div>
-      <div class="prio">Prioriteit ${[1,2,3].map(x => `<button class="pill" type="button" data-act="prio" data-v="${x}" aria-pressed="${s.priority===x}">${PLABEL[x]}</button>`).join('')}</div>
-      <textarea data-act="inote" rows="2" placeholder="Opmerking" aria-label="Opmerking">${esc(s.note||'')}</textarea>
-    </div>`;
-}
-function renderDetail(n) {
-  const i = issues.find(x => x.number === n), pr = props[n];
-  const box = $('#ddetail');
-  if (!i) { box.innerHTML = '<div class="empty">Dit idee bestaat niet (meer).</div>'; return; }
-  const ans = ideas[n]?.answers || {};
-  const url = `https://github.com/${REPO.owner}/${REPO.repo}/issues/${n}`;
-  box.innerHTML = `<div class="dgrid idea-d" data-n="${esc(n)}">
-    <div>
-      <div class="chips">${i.labels.filter(l => l !== 'idee').map(l => `<span class="chip">${esc(l)}</span>`).join('')}<a class="chip" href="${esc(url)}" target="_blank" rel="noopener">#${esc(n)} op GitHub</a></div>
-      <h2>${esc(i.title)}</h2>
-      ${pr ? `<p class="dsum">${esc(pr.summary)}</p>
-      <h3>Inrichting</h3><ul class="dsetup">${pr.setup.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-      <h3>Vragen aan jou</h3>
-      <div class="qs">${pr.questions.map(q => `<div class="q ${ans[q.id] ? 'done' : ''}" data-q="${esc(q.id)}"><p>${esc(q.q)}</p>${q.options
-        ? `<div class="fb">${q.options.map(o => `<button class="pill" type="button" data-act="answer" data-v="${esc(o)}" aria-pressed="${ans[q.id]===o}">${esc(o)}</button>`).join('')}</div>`
-        : `<input type="text" data-act="answertext" value="${esc(ans[q.id]||'')}" placeholder="Jouw antwoord" aria-label="${esc(q.q)}">`}</div>`).join('')}</div>`
-      : `<p class="dsum">${esc(cleanBody(i.body))}</p><p class="small">Nog geen uitwerking. Vraag in de chat om dit idee uit te werken.</p>`}
-      <h3>Jouw besluit</h3>${decideHTML(n)}
-    </div>
-    <div class="mockwrap">${pr ? `<h3 style="margin-top:0">Mockup</h3>${pr.mock}<p class="cap">Schets met voorbeelddata; definitieve vormgeving volgt bij het bouwen.</p>` : ''}</div>
-  </div>`;
-}
-async function saveAnswer(n, qid, v) {
-  const answers = {...(ideas[n]?.answers || {})};
-  if (v) answers[qid] = v; else delete answers[qid];
-  await saveIdea(n, {answers});
-}
-$('#v-idee').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const n = +b.closest('[data-n]')?.dataset.n;
-  if (b.dataset.act === 'answer') { const qid = b.closest('.q').dataset.q; const cur = ideas[n]?.answers?.[qid]; saveAnswer(n, qid, cur === b.dataset.v ? null : b.dataset.v); renderDetail(n); renderIdeas(); }
-  if (b.dataset.act === 'decide') { const v = ideas[n]?.decision === b.dataset.v ? null : b.dataset.v; saveIdea(n, {decision:v}); renderDetail(n); renderIdeas(); }
-  if (b.dataset.act === 'prio') { const v = ideas[n]?.priority === +b.dataset.v ? null : +b.dataset.v; saveIdea(n, {priority:v}); renderDetail(n); renderIdeas(); }
-});
-$('#v-idee').addEventListener('change', e => {
-  const n = +e.target.closest('[data-n]')?.dataset.n;
-  if (e.target.dataset.act === 'answertext') { saveAnswer(n, e.target.closest('.q').dataset.q, e.target.value.trim()); e.target.closest('.q').classList.toggle('done', !!e.target.value.trim()); renderIdeas(); }
-  if (e.target.dataset.act === 'inote') saveIdea(n, {note:e.target.value.trim()});
-});
-async function loadProps() {
-  try { const r = await fetch('proposals.json', {cache:'no-cache'}); if (r.ok) { props = await r.json(); renderIdeas(); const h = location.hash.slice(1); if (/^idee-\d+$/.test(h)) renderDetail(+h.split('-')[1]); } }
-  catch (e) { console.warn(e); }
-}
-
-async function loadIdeas() {
-  loadProps();
-  renderIdeas();
-  $('#isrc').textContent = 'Momentopname van de issues. Live laden via GitHub…';
-  try {
-    if (db) { const snap = await db.collection('ideas').get(); for (const d of snap.docs) ideas[+d.id] = d.data(); renderIdeas(); const h = location.hash.slice(1); if (/^idee-\d+$/.test(h)) renderDetail(+h.split('-')[1]); }
-  } catch (e) { console.warn(e); }
-  try {
-    const mcp = await window.claude?.use?.('mcp');
-    if (!mcp) { $('#isrc').textContent = 'Momentopname van de issues (GitHub-koppeling niet beschikbaar in deze weergave).'; return; }
-    mcp.watchTool('Github', 'list_issues', {...REPO, state:'OPEN', perPage:100, fields:['number','title','body','labels']}, ev => {
-      if (ev.type === 'data') {
-        const got = parseIssues(ev.result?.payload);
-        if (got && got.length) { issues = got; live = true; renderIdeas(); const h = location.hash.slice(1); if (/^idee-\d+$/.test(h)) renderDetail(+h.split('-')[1]); }
-        const t = ev.result?.cache?.storedAt;
-        $('#isrc').textContent = 'Live uit GitHub' + (t ? ', bijgewerkt ' + new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}) : '') + '. Klik een titel om het issue te openen.';
-      } else if (ev.type === 'error') {
-        $('#isrc').textContent = 'GitHub niet bereikbaar; dit is een momentopname.';
-      }
-    });
-  } catch (e) { console.warn(e); $('#isrc').textContent = 'GitHub niet bereikbaar; dit is een momentopname.'; }
-}
 
 showTab();
 useSample();
@@ -1121,20 +742,18 @@ $('#sub').textContent = 'Laden… ' + $('#sub').textContent;
   try {
     db = await window.claude?.use?.('db');
     clearTimeout(timer);
-    if (!db) { useSample(); loadIdeas(); loadPantry(); loadAfval(); return; }
+    if (!db) { useSample(); loadPantry(); return; }
     const [ws, ps, rs] = await Promise.all([db.collection('weeks').get(), db.collection('prefs').get(), db.collection('recipes').get()]);
     for (const d of ps.docs) prefs[d.id] = d.data();
     weeks = ws.docs.map(d => d.id).sort().reverse();
-    if (!weeks.length) { useSample(); loadIdeas(); loadPantry(); loadAfval(); return; }
+    if (!weeks.length) { useSample(); loadPantry(); return; }
     sample = false;
     book = {};
     for (const d of rs.docs) book[d.id] = {...d.data()};
     $('#week').innerHTML = weeks.map(w => `<option value="${esc(w)}">${esc(w.replace('-W',' · week '))}</option>`).join('');
     await loadWeek(weeks[0]);
   } catch (err) { clearTimeout(timer); console.warn(err); useSample(); }
-  loadIdeas();
   loadPantry();
-  loadAfval();
 })();
 }
 </script>

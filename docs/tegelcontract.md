@@ -2,8 +2,13 @@
 
 Thuis: https://claude.ai/artifact/2MeNSdtnTkPHUFtbutL7sU (artefact `0afb0b40-468e-4eef-aef5-83702c4b61ef`), bron in `thuis/index.html`.
 
+Losse pagina's (elk een eigen artefact met eigen database):
+- Boodschappen-radar `4d0744d7-…` (bron `artifact/`): lijst, recepten, kookboek, voorraad.
+- Afval `899be85c-04ec-47d3-900a-3be1e552e228` (bron `afval/`): `afval/kalender`, gevuld door de wekelijkse taak.
+- Ideeën `49eae2f7-4bb3-4eff-a268-d2fcd41ab8a6` (bron `ideeen/`): `ideas/<n>` met besluit, antwoorden en done-markering.
+
 Wie schrijft wat:
-- Dagelijkse taak **Thuis bijwerken** (06:31): `tiles/boodschappen`, `tiles/vanavond`, `tiles/voorraad`, `afval/kalender`; ruimt verlopen `codes/*` op.
+- Dagelijkse taak **Thuis bijwerken** (06:31): `tiles/boodschappen`, `tiles/vanavond`, `tiles/voorraad`, en kopieert `afval/kalender` uit Afval; ruimt verlopen `codes/*` op.
 - Dagelijkse taak **Mail naar Thuis** (06:20): `mail/latest` en `codes/<code>`.
 - Thuis rekent de tegels Afval, Mail en Kortingscodes zelf uit die gegevens uit, zodat "morgen" en "verloopt over 2 dagen" altijd kloppen.
 

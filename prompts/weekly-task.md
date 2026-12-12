@@ -55,7 +55,7 @@ Tim rijdt alleen naar Duitsland voor Red Bull, Monster of Perfect Fit kattenvoer
 Leg in `reason` in één zin uit waarom.
 
 ## Afvalkalender
-Lees `data/afval.json` uit de repo (bestaat alleen als het adres als secret is ingesteld). Bestaat het, schrijf dan met `db_write` (op `set`) naar `afval/kalender` in het artefact: `{"source": "Avri", "fetched": <fetched uit het bestand>, "items": [de items vanaf vandaag t/m 90 dagen vooruit, ongewijzigd]}`. Bestaat het document al, lees het eerst met `db_get` en geef `ifVersion` mee. Bestaat het bestand niet, sla deze stap over.
+Lees `data/afval.json` uit de repo (bestaat alleen als het adres als secret is ingesteld). Bestaat het, schrijf dan met `db_write` (op `set`) naar `afval/kalender` in het artefact Afval (`899be85c-04ec-47d3-900a-3be1e552e228`, niet de boodschappen-radar): `{"source": "Avri", "fetched": <fetched uit het bestand>, "items": [de items vanaf vandaag t/m 90 dagen vooruit, ongewijzigd]}`. Bestaat het document al, lees het eerst met `db_get` en geef `ifVersion` mee. Bestaat het bestand niet, sla deze stap over.
 
 ## Schrijven
 Schrijf met `db_write` (op `set`) naar `weeks/<week>` in artefact `4d0744d7-1bed-4cec-a5c9-dba1db4d68a1`. Bestaat het document al, lees het dan eerst met `db_get` en geef `ifVersion` mee. Het schema:
@@ -87,4 +87,4 @@ Schrijf met `db_write` (op `set`) naar `weeks/<week>` in artefact `4d0744d7-1bed
 `total_saving_eur` is de som van `saving_eur` over alle items, rekening houdend met `qty_advice`. Items zonder actie tellen niet mee.
 
 ## Afronden
-Stuur via SendUserMessage een korte samenvatting (max. 5 regels): welke winkels, het geschatte voordeel, de recepten van de week (met welke dag), wat er vanwege de voorraad op de lijst staat, het Duitsland-oordeel, de ophaaldagen van deze week (afval) en eventuele health-waarschuwingen, met de link https://claude.ai/artifact/AWggFS194cx2NN7zDVRAYQ.
+Stuur via SendUserMessage een korte samenvatting (max. 5 regels): welke winkels, het geschatte voordeel, de recepten van de week (met welke dag), wat er vanwege de voorraad op de lijst staat, het Duitsland-oordeel, de ophaaldagen van deze week (afval, https://claude.ai/artifact/HzZvyYXxz6bW763hfn9GUX) en eventuele health-waarschuwingen, met de link https://claude.ai/artifact/AWggFS194cx2NN7zDVRAYQ.

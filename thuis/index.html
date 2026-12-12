@@ -126,6 +126,8 @@ const rel = n => n === 0 ? 'vandaag' : n === 1 ? 'morgen' : n < 7 ? `over ${n} d
 const DOW = ['zo','ma','di','wo','do','vr','za'];
 
 const RADAR = 'https://claude.ai/artifact/AWggFS194cx2NN7zDVRAYQ';
+const AFVAL = 'https://claude.ai/artifact/HzZvyYXxz6bW763hfn9GUX';
+const IDEEEN = 'https://claude.ai/artifact/A8QRHLhNxHp8zxuQkNdMhw';
 const ICONS = {
   cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11l2-8H6.2"/>',
   pan:'<path d="M3 12h13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M16 12h5"/><path d="M8 8c0-1.5 1-1.5 1-3M12 8c0-1.5 1-1.5 1-3"/>',
@@ -160,7 +162,7 @@ let db = null, sample = false, tiles = [], afval = null, mail = null, codes = []
 /* ---------- afgeleide tegels ---------- */
 function afvalTile() {
   const today = isoDate(new Date()), up = (afval?.items || []).filter(i => i.date >= today);
-  const t = {id:'afval', title:'Afval', icon:'bin', color:'green', order:30, link:RADAR+'#afval', alerts:[]};
+  const t = {id:'afval', title:'Afval', icon:'bin', color:'green', order:30, link:AFVAL, alerts:[]};
   if (!up.length) return {...t, headline:'Geen data', lines:['Kalender volgt van Avri'], status:'ok'};
   const first = up[0], same = up.filter(i => i.date === first.date), n = daysBetween(today, first.date);
   const next = up.find(i => i.date > first.date);
@@ -185,7 +187,7 @@ function codesTile() {
   return {...t, headline:`${v.length} code${v.length > 1 ? 's' : ''}`, lines:[soon ? `${soon.shop || 'Code'} verloopt ${rel(daysBetween(isoDate(new Date()), soon.valid_until))}` : 'Geen haast'], code:v[0].code};
 }
 const SOON = [{id:'financien', title:'Financiën', icon:'euro', order:90, soon:true}, {id:'energie', title:'Energie', icon:'bolt', order:91, soon:true}];
-const FIXED = [{id:'ideeen', title:'Ideeën', icon:'home', color:'grey', order:95, headline:'Backlog', lines:['Beoordelen en laten bouwen'], link:RADAR+'#ideeen'}];
+const FIXED = [{id:'ideeen', title:'Ideeën', icon:'home', color:'grey', order:95, headline:'Backlog', lines:['Beoordelen en laten bouwen'], link:IDEEEN}];
 
 /* ---------- render ---------- */
 function tileHTML(t) {
