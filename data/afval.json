@@ -1,6 +1,6 @@
 {
  "source": "Avri (Ximmio)",
- "fetched": "2026-12-10",
+ "fetched": "2026-12-14",
  "community": "West Betuwe",
  "items": [
   {
@@ -17,6 +17,271 @@
    "date": "2026-12-30",
    "type": "pmd",
    "label": "PMD"
+  },
+  {
+   "date": "2027-01-05",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-01-14",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-01-19",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-01-20",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-02-02",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-02-10",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-02-11",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-02-16",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-03-02",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-03-03",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-03-11",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-03-16",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-03-24",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-03-30",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-04-08",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-04-13",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-04-14",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-04-24",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-05-01",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-05-08",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-05-11",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-05-25",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-05-26",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-06-03",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-06-08",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-06-16",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-06-22",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-07-01",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-07-06",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-07-07",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-07-20",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-07-28",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-07-29",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-08-03",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-08-17",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-08-18",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-08-26",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-08-31",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-09-08",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-09-14",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-09-23",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-09-28",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-09-29",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-10-12",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-10-20",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-10-21",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-10-26",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-11-09",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-11-10",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-11-18",
+   "type": "papier",
+   "label": "Papier"
+  },
+  {
+   "date": "2027-11-23",
+   "type": "gft",
+   "label": "GFT"
+  },
+  {
+   "date": "2027-12-01",
+   "type": "pmd",
+   "label": "PMD"
+  },
+  {
+   "date": "2027-12-07",
+   "type": "gft",
+   "label": "GFT"
   }
  ]
 }
