@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-21T12:57:07+00:00",
+ "generated_at": "2026-12-28T14:12:34+00:00",
  "window": [
-  "2026-12-21",
-  "2026-12-27"
+  "2026-12-28",
+  "2027-01-03"
  ],
  "chains": {
-  "albert_heijn": 2623,
-  "jumbo": 1694,
-  "lidl": 143,
-  "aldi": 174,
-  "plus": 933
+  "albert_heijn": 2607,
+  "jumbo": 1816,
+  "lidl": 115,
+  "aldi": 170,
+  "plus": 1368
  },
  "errors": {},
  "de_errors": 0,
  "de_hits": {
   "rewe": 1,
-  "kaufland": 0
+  "kaufland": 2
  },
  "ok": true,
  "degraded": []
