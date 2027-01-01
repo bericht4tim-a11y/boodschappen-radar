@@ -32,7 +32,7 @@ const weekdayLabels = (locale, firstWeekday = 0, width = "narrow") => daysFrom(3
 const midnights = (now, n = 3) => Array.from({ length: n }, (_, i) => { const d = new Date(now); return { at: new Date(d.getFullYear(), d.getMonth(), d.getDate() + i + 1).getTime() + 1000, state: {} }; });
 
 const P = (light, dark) => ({ light, dark }), LEFT = { maxWidth: "infinity", frameAlign: "leading" };
-const S = system({ ground: P("#FFBFDC", "#3E162B"), well: P("#FFA3CF", "#53223B"), ink: P("#331123", "#FFECF4"), gray: P("#331123BF", "#FFECF4B8"), accent: P("#800953", "#FFA9D2"), muted: P("#331123B8", "#FFECF49E") });
+const S = system({ ground: P("#1E3A2A", "#11231A"), well: P("#2A4F3B", "#1B3427"), ink: P("#F1F7EE", "#EAF3E6"), gray: P("#F1F7EEBF", "#EAF3E6B8"), accent: P("#B6F03C", "#A6E22E"), muted: P("#F1F7EEA8", "#EAF3E69E") });
 const { t, second, round, hero, box, root: base } = S;
 const ACC = S.accent, OPEN = { color: S.accent, opacity: 0.22 }, BAR = { color: S.ink, opacity: 0.3 };
 const WATER = 8;   // 8 glazen van 250 ml = 2 liter
@@ -47,7 +47,8 @@ const weekInfo = ctx => {
   // The first week counts from the day the widget was first used, with a goal in proportion.
   const from = Math.max(days[0], Math.min(ctx.state.start ?? d, d)), avail = days.filter(x => x >= from).length;
   const goal = avail === 7 ? full : Math.max(1, Math.min(full, Math.round(full * avail / 7)));
-  const done = days.filter(x => entryOf(ctx, x).g).length, left = days.filter(x => x >= d).length;
+  // extra: sessions logged by hand for a week, without a day (week 53 of 2026: 3 before the widget came).
+  const done = days.filter(x => entryOf(ctx, x).g).length + (ctx.state.extra?.[String(days[0])] ?? 0), left = days.filter(x => x >= d).length;
   const open = days.filter(x => x >= d && !entryOf(ctx, x).g).length, need = Math.max(goal - done, 0);
   let say, level;
   let tiny;
@@ -92,14 +93,14 @@ const weekBlock = (ctx, w) => {
   return box({ spacing: 8, maxWidth: "infinity", margin: { horizontal: -4 } },
     t("Deze week", 15, "semibold"),
     HStack({ spacing: 8 }, Spacer({ minLength: 76, maxWidth: 76 }), HStack({ spacing: 0, maxWidth: "infinity" }, labels.map(l => t(l, 13, "regular", { color: S.muted, maxWidth: "infinity" })))),
-    line("Gym", w.days.map(x => (entryOf(ctx, x).g ? 1 : 0))),
+    line(ctx.state.extra?.[String(w.days[0])] ? "Gym +" + ctx.state.extra[String(w.days[0])] : "Gym", w.days.map(x => (entryOf(ctx, x).g ? 1 : 0))),
     line("Dagdoelen", w.days.map(x => (dayDone(entryOf(ctx, x)) ? 1 : 0))));
 };
 
 widget = {
   layout: 2,
   settings: { weeklyGoal: { title: "Gymdoel per week", type: "number", min: 1, max: 7, step: 1, default: 4 } },
-  initialState: { log: {}, start: null },
+  initialState: { log: {}, start: 20815, extra: { "20815": 3 } },   // 20815 is Monday Dec 28 2026: 3 gym sessions that week before the widget
   refreshMinutes: 720,
   timeline(ctx) { return midnights(ctx.now); },
   actions: {

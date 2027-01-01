@@ -1,1 +1,27 @@
-{"skill": "97be1c24.f2601c27", "harness": "1.1", "name": "Locked in", "prompt": "Dagdoelen om locked in te blijven: 4 keer per week gym (elke dag aangeven of ik ben geweest, en een uitdaging als ik het weekdoel niet lijk te halen), creatine en Zapply genomen, 10k stappen per dag, 2 liter water.", "look": {"level": 3, "style": "Plates on a bar", "idea": "Gym deze week en wat vandaag nog open staat", "hero": "Gymsessies deze week van het weekdoel", "archetype": "number", "palette": "flat pink, deep plum ink and plates, dark plum in dark mode", "type": "rounded, count bold"}, "hosts": [], "location": false, "settings": [], "input": true, "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]}
+{
+ "skill": "97be1c24.8a67237b",
+ "harness": "1.1",
+ "name": "Locked in",
+ "prompt": "Dagdoelen om locked in te blijven: 4 keer per week gym (elke dag aangeven of ik ben geweest, en een uitdaging als ik het weekdoel niet lijk te halen), creatine en Zapply genomen, 10k stappen per dag, 2 liter water.",
+ "look": {
+  "level": 3,
+  "style": "Plates on a bar",
+  "idea": "Gym deze week en wat vandaag nog open staat",
+  "hero": "Gymsessies deze week van het weekdoel",
+  "archetype": "number",
+  "palette": "deep forest green, off-white ink, lime plates and ticks, darker green in dark mode",
+  "type": "rounded, count bold"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "input": true,
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
