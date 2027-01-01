@@ -1,0 +1,7 @@
+Vat Tims homepagina Thuis samen. Alleen lezen, db-tools van claude-artifacts, artefact 0afb0b40-468e-4eef-aef5-83702c4b61ef: db_list "tiles", db_get "afval/kalender", db_list "events", db_get "lockedin/config", db_list "lockedin_days". Tijdzone Europe/Amsterdam. Nederlands, kort.
+Check-in vandaag uit lockedin_days/<vandaag>: gym, supps, steps (true/false, ontbreekt = false), water (getal, ontbreekt = 0); waterGoal = config.water_goal (8).
+Gym (week ma-zo): gymDone = dagen met gym true + config.extra[maandag]; gymGoal = weekly_goal. nodig = goal-done, open = dagen vanaf vandaag zonder gym. gymSay/gymWarn: nodig 0 "Weekdoel gehaald"/false; nodig>open "Niet haalbaar"/true; nodig=open "Vandaag moet"/true; nodig=open-1 "Geen rustdag"/true; anders "Nog <nodig> in <dagen over> dagen"/false.
+events: max 3 eerstvolgende afspraken vanaf vandaag, op datum en tijd; title; when = "Vandaag · HH:MM", "Morgen · HH:MM" of korte dag en datum (zonder tijd: "hele dag").
+rows, in deze volgorde: vanavond, boodschappen, afval, voorraad. Tegels: title, value = headline, note = eerste regel, link. afval: eerstvolgende datum vanaf vandaag, value = labels, note = dag en datum, link https://claude.ai/artifact/HzZvyYXxz6bW763hfn9GUX. alert true bij tegel-alerts of afval vandaag/morgen.
+Lengtes: title max 13, value max 14 (recept: korte naam), note max 25 (AH mag).
+alerts: max 4: tegel-alerts, afval vandaag/morgen, gymSay als gymWarn. Verzin niets; ontbreekt een bron, laat de rij weg.

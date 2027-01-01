@@ -1,0 +1,110 @@
+{
+ "small": {
+  "code": "MXF",
+  "sees": "Header 'Vandaag' with page arrows, a glass a quarter full, '1 van 4', 'Water 2/8' and 3 icons with the pill lit",
+  "worst": "glass and icons leave a gap under the text",
+  "fault": "none"
+ },
+ "medium": {
+  "code": "CBS",
+  "sees": "Left 'Check-in', quarter full glass, '1/4', '2/8' and 3 icons; right 'Vandaag' list with Kaufland in Kleve Morgen 09:00 and gym 3 van 4",
+  "worst": "'2/8' alone is terse next to the glass",
+  "fault": "none"
+ },
+ "large": {
+  "code": "VMD",
+  "sees": "Glass panel 'Check-in 1 van 4' with 3 icons and 'Water 2/8', list 'Vandaag' with 4 rows: Kaufland, Gym 3 van 4, Vanavond, Boodschappen",
+  "worst": "rows fairly close together",
+  "fault": "none"
+ },
+ "extraLarge": {
+  "code": "FYQ",
+  "sees": "Check-in panel 1 van 4, list of 5 rows Kaufland to Afval, box 'Aandacht' with 'Niets vraagt aandacht'",
+  "worst": "some air between rows",
+  "fault": "none"
+ },
+ "circular": {
+  "code": "KBW",
+  "sees": "Round gauge a quarter filled with the number 1 in the middle",
+  "worst": "no word says what the 1 counts",
+  "fault": "none"
+ },
+ "rectangular": {
+  "code": "NWM",
+  "sees": "Three lines 'Check-in 1 van 4', 'Water 2 van 8', 'Kaufland in Kleve' in gray",
+  "worst": "third line has no time",
+  "fault": "none"
+ },
+ "inline": {
+  "code": "CEV",
+  "sees": "One line of text 'Vandaag 1/4 · gym 3/4' in the inline slot above the clock",
+  "worst": "dense abbreviations",
+  "fault": "none"
+ },
+ "small-later": {
+  "code": "KRW",
+  "sees": "Header 'Oud' with arrows, glass, '1 van 4', 'Water 2/8', 3 icons",
+  "worst": "'Oud' header is terse and gives no age",
+  "fault": "none"
+ },
+ "medium-later": {
+  "code": "SSJ",
+  "sees": "Left check-in glass 1/4 2/8; right list header 'Oud' with Kaufland and gym rows",
+  "worst": "'Oud' header is terse",
+  "fault": "none"
+ },
+ "large-later": {
+  "code": "XED",
+  "sees": "Panel shows 'Oud' with a relative time, 1 van 4, icons, Water 2/8; list with 4 rows",
+  "worst": "relative time shows a preview value",
+  "fault": "none"
+ },
+ "extraLarge-later": {
+  "code": "CWC",
+  "sees": "As extraLarge with 'Oud' plus relative time in the panel, 5 rows and Aandacht box",
+  "worst": "relative time shows a preview value",
+  "fault": "none"
+ },
+ "circular-later": {
+  "code": "LRB",
+  "sees": "Round gauge a quarter filled with 1 in the middle, unchanged",
+  "worst": "no age shown on the lock screen",
+  "fault": "none"
+ },
+ "rectangular-later": {
+  "code": "ASF",
+  "sees": "'Check-in 1 van 4', 'Water 2 van 8', 'Kaufland in Kleve' in gray",
+  "worst": "no age of the data shown here",
+  "fault": "none"
+ },
+ "inline-later": {
+  "code": "RRU",
+  "sees": "One line of text 'Vandaag 1/4 · gym 3/4' in the inline slot, unchanged",
+  "worst": "no age of the data shown here",
+  "fault": "none"
+ },
+ "small-dark": {
+  "code": "AQK",
+  "sees": "Near black: header Vandaag, glass a quarter full, '1 van 4', 'Water 2/8', 3 icons with pill lit",
+  "worst": "gap below the texts",
+  "fault": "none"
+ },
+ "large-dark": {
+  "code": "UAZ",
+  "sees": "Dark large: check-in panel with glass 1 van 4, icons and Water 2/8, list of 4 rows with bright tiles",
+  "worst": "tiles bright on dark",
+  "fault": "none"
+ },
+ "extraWide": {
+  "code": "CQR",
+  "sees": "Left check-in panel and Aandacht box; right 'Vandaag' list of 5 rows with tiles and chevrons",
+  "worst": "empty space between the two left panels",
+  "fault": "none"
+ },
+ "extraWide-later": {
+  "code": "HHU",
+  "sees": "Left panel with 'Oud 3 sec', 1 van 4, Aandacht box; right 5 rows",
+  "worst": "empty space on the left",
+  "fault": "none"
+ }
+}
