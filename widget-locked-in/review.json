@@ -1,0 +1,22 @@
+{
+"small": {"code": "RUS", "sees": "Label 'Gym deze week', big '0/2' beside a bar with 2 faint plates, 'Geen rustdag', and a key 'Gym' with an empty ring", "worst": "the plates beside 0/2 are small but still read as a barbell", "fault": "none"},
+"medium": {"code": "WHY", "sees": "Left 'Gym', '0/2', 'Geen rustdag' and a bar with 2 faint plates; right box with 3 empty rings and 'Water 0/8' with minus and plus", "worst": "minus next to Water 0/8 is drawn at the same strength as plus", "fault": "none"},
+"large": {"code": "TSZ", "sees": "'Gym deze week' '0 van 2', 'Geen rustdag' with alert dot, a long bar with 2 faint plates, 4 rows: 3 'Nog niet' and Water 0 van 8 glazen", "worst": "space under the barbell is a bit generous compared to the rows", "fault": "none"},
+"extraLarge": {"code": "HZQ", "sees": "Header 0 van 2 with Geen rustdag, bar with 2 faint plates, 4 habit rows, box 'Deze week' with Mon-Sun, 2 rows of 7 empty dots, Fri ringed", "worst": "day labels show in English here, rows of dots are all empty on day 1", "fault": "none"},
+"circular": {"code": "NLJ", "sees": "Round gauge with an empty ring and the number 0 in the middle", "worst": "no word says Gym in the circle itself", "fault": "none"},
+"rectangular": {"code": "NRX", "sees": "Three lines: 'Gym 0 van 2', 'Geen rustdag meer', 'Vandaag 0 van 4' in gray", "worst": "third line in gray is a little faint", "fault": "none"},
+"inline": {"code": "RGX", "sees": "One line of text 'Gym 0/2 · let op' across the inline slot", "worst": "'let op' does not say what to watch", "fault": "none"},
+"small-later": {"code": "JDM", "sees": "Same as first: 'Gym deze week', '0/2', 2 faint plates, 'Geen rustdag', key 'Gym' with empty ring", "worst": "no visible change since gym was not ticked, key still Gym", "fault": "none"},
+"medium-later": {"code": "MDW", "sees": "Left 0/2 Geen rustdag with 2 faint plates; right: Gym open, Creatine+Zapply and 10k stappen ticked and dimmed, Water 0/8", "worst": "ticked rows dim a little much but remain readable", "fault": "none"},
+"large-later": {"code": "VVK", "sees": "0 van 2 with Geen rustdag, 2 faint plates, Gym Nog niet, Creatine + Zapply Genomen, 10k stappen Gehaald, Water 0 van 8 glazen", "worst": "ticked names are dimmed gray, readable", "fault": "none"},
+"extraLarge-later": {"code": "QLY", "sees": "As large-later plus week box with 2 rows of 7 empty dots, Fri ringed; day goals row empty since water 0 of 8", "worst": "Dagdoelen dot for Fri stays empty though 2 ticks done, as water is not full", "fault": "none"},
+"circular-later": {"code": "YFU", "sees": "Round gauge with empty ring and 0 in the middle", "worst": "same as before, no gym yet", "fault": "none"},
+"rectangular-later": {"code": "GQW", "sees": "'Gym 0 van 2', 'Geen rustdag meer', 'Vandaag 2 van 4' in gray", "worst": "gray line faint on dark ground", "fault": "none"},
+"inline-later": {"code": "BCB", "sees": "One line 'Gym 0/2 · let op' in the inline slot", "worst": "unchanged text, fine since gym not logged", "fault": "none"},
+"small-dark": {"code": "TTC", "sees": "Dark plum: 'Gym deze week', '0/2' in light ink, 2 dim plates on bar, 'Geen rustdag', key 'Gym' with ring", "worst": "plates are dim on the dark ground but visible", "fault": "none"},
+"large-dark": {"code": "FMB", "sees": "Dark plum large: 0 van 2, Geen rustdag with pink alert dot, 2 dim plates on bar, 4 rows with Nog niet and Water 0 van 8 glazen", "worst": "bar and plates low contrast in dark, still readable", "fault": "none"},
+"control": {"code": "PMF", "sees": "Three control layouts with a drop icon, 'Glas water' and '0 van 8'", "worst": "the 1x1 layout has only the drop icon", "fault": "none"},
+"control-later": {"code": "WWC", "sees": "Same three layouts: drop icon, 'Glas water', '0 van 8'", "worst": "value did not change as no water was added", "fault": "none"},
+"extraWide": {"code": "MAR", "sees": "Left: 0 van 2, Geen rustdag, bar with 2 faint plates, week box 2 rows of 7 dots; right: Vandaag with 4 rows Nog niet and Water 0 van 8", "worst": "right rows are spaced far apart", "fault": "none"},
+"extraWide-later": {"code": "GJD", "sees": "Left as before; right: Gym Nog niet, Creatine + Zapply Genomen, 10k stappen Gehaald, Water 0 van 8 glazen with minus and plus", "worst": "rows spaced wide on the right half", "fault": "none"}
+}
