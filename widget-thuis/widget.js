@@ -10,7 +10,7 @@ const P = (light, dark) => ({ light, dark });
 const S = system({ ground: P("#16301F", "#0F2016"), well: P("#22452F", "#18301F"), ink: P("#EEF6E8", "#E8F1E2"), gray: P("#EEF6E8BF", "#E8F1E2B8"), accent: P("#C6F432", "#B4E22A"), muted: P("#EEF6E8A8", "#E8F1E29E") });
 const { t, second, hero, box, root } = S;
 const ACC = S.accent, OPEN = { color: S.accent, opacity: 0.25 };
-const DAY = 86400000, OLD = 2 * DAY + 3600000, LEFT = { maxWidth: "infinity", frameAlign: "leading" };
+const DAY = 86400000, OLD = 25 * 3600000, LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 const THUIS = "https://claude.ai/artifact/2MeNSdtnTkPHUFtbutL7sU";
 // One tint and icon per module, like the tiles on Thuis.
 const MOD = { boodschappen: ["shopping-cart", "#F2795F"], vanavond: ["fork-knife", "#F2C14E"], afval: ["trash", "#7BD66A"], voorraad: ["package", "#7FB2FF"],
