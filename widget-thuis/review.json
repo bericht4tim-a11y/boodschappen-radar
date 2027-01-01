@@ -1,0 +1,110 @@
+{
+ "small": {
+  "code": "LTT",
+  "sees": "Header 'Thuis' with page arrows, then 'Gym deze week', '3 van 4' and at the bottom 'Nog 1 in 3 dagen'",
+  "worst": "empty band between the value and the bottom line",
+  "fault": "none"
+ },
+ "medium": {
+  "code": "JVL",
+  "sees": "Left 'Gym', '3/4', 'Nog 1 in 3 dagen' on 2 lines, 3 lime bars and 1 dark; right 'Thuis' list with cart tile 15 open Boodschappen and fork tile Niet koken Vanavond",
+  "worst": "the 4 bars are small next to the text",
+  "fault": "none"
+ },
+ "large": {
+  "code": "PFR",
+  "sees": "'Gym deze week' '3 van 4' with 4 bars (3 lime), 'Nog 1 in 3 dagen', list 'Thuis' with 4 rows: Boodschappen, Vanavond, Afval, Voorraad, each with colored tile and chevron",
+  "worst": "rows sit fairly close together",
+  "fault": "none"
+ },
+ "extraLarge": {
+  "code": "CWT",
+  "sees": "Gym 3 van 4 with 4 bars, list of 5 rows Boodschappen to Mail with tiles and chevrons, box 'Aandacht' with 'Niets vraagt aandacht'",
+  "worst": "some space between the rows, acceptable",
+  "fault": "none"
+ },
+ "circular": {
+  "code": "NER",
+  "sees": "Round gauge three quarters filled with the number 3 in the middle",
+  "worst": "no word Gym inside the circle",
+  "fault": "none"
+ },
+ "rectangular": {
+  "code": "RSM",
+  "sees": "Three lines: 'Gym 3 van 4', 'Nog 1 in 3 dagen', 'Vanavond: Niet koken' in gray",
+  "worst": "third line is faint gray",
+  "fault": "none"
+ },
+ "inline": {
+  "code": "HHR",
+  "sees": "One line of text 'Gym 3/4' centered in the inline slot above the clock",
+  "worst": "says nothing about the rest of Thuis",
+  "fault": "none"
+ },
+ "small-later": {
+  "code": "MWG",
+  "sees": "Header 'Thuis', 'Gym deze week', '3 van 4' and at the bottom 'Gegevens zijn oud'",
+  "worst": "the old data note is at the bottom, easy to miss",
+  "fault": "none"
+ },
+ "medium-later": {
+  "code": "DTV",
+  "sees": "Left Gym 3/4 with bars; right list header 'Oud' with 15 open Boodschappen and Niet koken Vanavond",
+  "worst": "'Oud' alone as header is terse",
+  "fault": "none"
+ },
+ "large-later": {
+  "code": "UAD",
+  "sees": "Gym 3 van 4 with bars, 'Bijgewerkt' plus a relative time, then 4 rows Boodschappen to Voorraad",
+  "worst": "relative time shows a preview value",
+  "fault": "none"
+ },
+ "extraLarge-later": {
+  "code": "NNM",
+  "sees": "As extraLarge with 'Bijgewerkt' plus relative time under the count, 5 rows and the Aandacht box",
+  "worst": "relative time shows a preview value",
+  "fault": "none"
+ },
+ "circular-later": {
+  "code": "GRE",
+  "sees": "Round gauge three quarters filled with 3 in the middle, same as first",
+  "worst": "unchanged, as expected for old data",
+  "fault": "none"
+ },
+ "rectangular-later": {
+  "code": "VCW",
+  "sees": "'Gym 3 van 4', 'Nog 1 in 3 dagen', 'Vanavond: Niet koken' in gray",
+  "worst": "no sign the data is old on the lock screen",
+  "fault": "none"
+ },
+ "inline-later": {
+  "code": "ZPE",
+  "sees": "One line of text 'Gym 3/4' centered in the inline slot, unchanged later",
+  "worst": "no sign of age in the inline line",
+  "fault": "none"
+ },
+ "small-dark": {
+  "code": "BKE",
+  "sees": "Near black green: header Thuis with arrows, 'Gym deze week', '3 van 4', 'Nog 1 in 3 dagen'",
+  "worst": "gap in the middle of the card",
+  "fault": "none"
+ },
+ "large-dark": {
+  "code": "TNP",
+  "sees": "Dark large: Gym 3 van 4 with 4 bars, Nog 1 in 3 dagen, 4 rows with bright tiles and chevrons",
+  "worst": "tiles are bright on the dark ground",
+  "fault": "none"
+ },
+ "extraWide": {
+  "code": "WNG",
+  "sees": "Left Gym 3 van 4 with bars and Aandacht box; right 'Thuis' list of 5 rows with tiles and chevrons",
+  "worst": "empty space on the left under the Aandacht box",
+  "fault": "none"
+ },
+ "extraWide-later": {
+  "code": "BNX",
+  "sees": "Left Gym 3 van 4 with 'Bijgewerkt' time and Aandacht box; right 5 rows Boodschappen to Mail",
+  "worst": "left column has empty space",
+  "fault": "none"
+ }
+}
